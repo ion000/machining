@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機械加工ビジュアル図鑑｜vizmock</title>
+<meta name="description" content="機械加工を動きで理解し、加工できる形を図面に描けるようになるための設計者向けビジュアル図鑑。">
+<style>
+:root{
+  --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
+  --tool:#2563eb;--tool-d:#1e40af;--work:#b8c0ca;--work-d:#8a94a0;
+  --ng:#d93025;--ok:#15803d;--chip:#d97706;--fig:#eef1f5;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);line-height:1.75;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  background:var(--bg);
+  background-image:linear-gradient(rgba(37,99,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.045) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+a{color:var(--tool)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.03em}
+.brand b{color:var(--tool)}
+header nav{display:flex;gap:18px;font-size:.88rem}
+header nav a{color:var(--sub);text-decoration:none}
+header nav a:hover{color:var(--tool)}
+
+.hero{padding:56px 0 28px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--tool)}
+h1{font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.25;margin:.3em 0 .4em;letter-spacing:.02em}
+.lead{max-width:640px;color:var(--sub);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;font-size:.82rem;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+
+.switch{display:flex;gap:6px;margin:30px 0 0;border-bottom:2px solid var(--ink)}
+.switch button{appearance:none;border:0;background:transparent;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer;color:var(--sub);border-radius:8px 8px 0 0}
+.switch button[aria-selected="true"]{background:var(--ink);color:#fff}
+
+.shape-panel{display:none;padding:18px 0 4px}
+.shape-panel.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{appearance:none;font:inherit;font-size:.88rem;border:1.5px solid var(--line);background:var(--paper);padding:6px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.chips button:hover{border-color:var(--tool)}
+.chips button[aria-pressed="true"]{background:var(--tool);border-color:var(--tool);color:#fff}
+.hint{margin:14px 0 0;padding:12px 16px;border-left:4px solid var(--chip);background:var(--paper);font-size:.92rem;display:none}
+.hint.on{display:block}
+.hint b{color:var(--chip)}
+
+.cat{margin:34px 0 0}
+.cat h2{font-size:1rem;display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.cat h2 small{font-family:var(--mono);font-weight:400;color:var(--sub);font-size:.72rem;letter-spacing:.12em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,opacity .25s,filter .25s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,35,48,.12)}
+.card-fig{background:var(--fig);aspect-ratio:16/10;border-bottom:1px solid var(--line)}
+.card-fig svg{width:100%;height:100%;display:block}
+.card-body{padding:12px 16px 16px}
+.card h3{margin:0;font-size:1.12rem}
+.card h3 rt{font-size:.6rem;color:var(--sub)}
+.card p{margin:4px 0 10px;font-size:.86rem;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{font-size:.72rem;padding:1px 8px;border-radius:4px;background:#e8edf6;color:var(--tool-d)}
+.badge{position:absolute;top:10px;right:10px;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.badge.open{background:var(--tool);color:#fff}
+.badge.soon{background:#fff;color:var(--sub);border:1px solid var(--line)}
+.card.soon{cursor:default}
+.card.dim{opacity:.28;filter:grayscale(1)}
+.card.hit{box-shadow:0 0 0 2px var(--chip)}
+
+.links{margin:56px 0 0;padding:22px;border:1px dashed var(--work-d);border-radius:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.links a{display:block;padding:14px 16px;background:var(--paper);border-radius:8px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.links a:hover{border-color:var(--tool)}
+.links small{display:block;color:var(--sub);font-size:.8rem}
+footer.site-foot{margin:64px 0 0;background:#111a20;color:#c3ccd4;font-size:.86rem;line-height:1.8}
+footer.site-foot .wrap{padding:26px 20px 30px}
+footer.site-foot p{margin:0}
+footer.site-foot .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0}
+footer.site-foot a{color:#9cc3ff}
+footer.site-foot a:hover{color:#fff}
+footer.site-foot .copy{color:#9aa5af}
+@media (prefers-reduced-motion:reduce){a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#">viz<b>mock</b> / 機械加工ビジュアル図鑑</a>
+    <nav>
+      <a href="#map">加工法マップ</a>
+      <a class="js-link-kikakousa" href="#">幾何公差</a>
+      <a class="js-link-arasa" href="#">表面粗さ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="map">
+  <section class="hero">
+    <div class="eyebrow">MACHINING VISUAL ENCYCLOPEDIA</div>
+    <h1>機械加工ビジュアル図鑑</h1>
+    <p class="lead">加工の動きを見て、「この形はどう作られるのか」をつかむ。設計者が<strong>加工できる形</strong>を図面に描けるようになるための図鑑です。</p>
+    <div class="legend" aria-label="図の色の決まり">
+      <span><i style="background:var(--tool)"></i>工具</span>
+      <span><i style="background:var(--work)"></i>工作物</span>
+      <span><i style="background:var(--chip)"></i>切りくず・火花・熱</span>
+      <span><i style="background:var(--ng)"></i>NG例</span>
+      <span><i style="background:var(--ok)"></i>OK例</span>
+    </div>
+  </section>
+
+  <div class="switch" role="tablist">
+    <button role="tab" aria-selected="true" data-view="process">加工法から探す</button>
+    <button role="tab" aria-selected="false" data-view="shape">形状から探す</button>
+  </div>
+
+  <div class="shape-panel" id="shapePanel">
+    <div class="chips" id="chips">
+      <button data-shape="round">丸物・段付き軸</button>
+      <button data-shape="bore">内径</button>
+      <button data-shape="hole">穴</button>
+      <button data-shape="thread">ねじ</button>
+      <button data-shape="groove">溝</button>
+      <button data-shape="pocket">ポケット</button>
+      <button data-shape="flat">平面</button>
+      <button data-shape="contour">板の輪郭</button>
+      <button data-shape="bend">曲げ形状</button>
+      <button data-shape="free">複雑な形・一体形状</button>
+      <button data-shape="gear">歯車</button>
+      <button data-shape="resin">樹脂部品</button>
+      <button data-shape="profile">断面が一定の長い形</button>
+      <button data-shape="join">部品をつなぐ</button>
+      <button data-shape="surface">硬さ・錆び対策</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <!-- 切削 -->
+  <section class="cat">
+    <h2>切削加工 <small>CUTTING</small></h2>
+    <div class="grid">
+      <a class="card" href="turning.html" data-shapes="round bore thread groove">
+        <span class="badge open">公開中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="6" y="20" width="20" height="60" rx="3" fill="#4b5563"/>
+            <rect x="26" y="34" width="112" height="32" fill="#b8c0ca"/>
+            <g stroke="#8a94a0" stroke-width="1.2">
+              <line x1="26" x2="138" y1="36" y2="36"><animate attributeName="y1" values="36;64" dur=".7s" repeatCount="indefinite"/><animate attributeName="y2" values="36;64" dur=".7s" repeatCount="indefinite"/></line>
+              <line x1="26" x2="138" y1="36" y2="36"><animate attributeName="y1" values="36;64" dur=".7s" begin="-.23s" repeatCount="indefinite"/><animate attributeName="y2" values="36;64" dur=".7s" begin="-.23s" repeatCount="indefinite"/></line>
+              <line x1="26" x2="138" y1="36" y2="36"><animate attributeName="y1" values="36;64" dur=".7s" begin="-.47s" repeatCount="indefinite"/><animate attributeName="y2" values="36;64" dur=".7s" begin="-.47s" repeatCount="indefinite"/></line>
+            </g>
+            <rect y="32" height="7" fill="#eef1f5"><animate attributeName="x" values="140;48;48" keyTimes="0;.85;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="width" values="0;92;92" keyTimes="0;.85;1" dur="3.2s" repeatCount="indefinite"/></rect>
+            <rect y="61" height="7" fill="#eef1f5"><animate attributeName="x" values="140;48;48" keyTimes="0;.85;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="width" values="0;92;92" keyTimes="0;.85;1" dur="3.2s" repeatCount="indefinite"/></rect>
+            <g><animateTransform attributeName="transform" type="translate" values="140 39;48 39;48 39" keyTimes="0;.85;1" dur="3.2s" repeatCount="indefinite"/>
+              <rect x="4" y="-32" width="12" height="24" fill="#1e40af"/><polygon points="0,0 4,-10 18,-10 13,0" fill="#2563eb"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3><ruby>旋削<rt>せんさく</rt></ruby></h3>
+          <p>工作物を回し、刃物を当てて丸く削る</p>
+          <div class="tags"><span>段付き軸</span><span>外ねじ</span><span>周溝</span></div>
+        </div>
+      </a>
+
+      <div class="card soon" data-shapes="pocket groove flat hole">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="14" y="58" width="132" height="30" fill="#b8c0ca"/>
+            <rect x="14" y="56" height="8" fill="#eef1f5"><animate attributeName="width" values="15;115;115" keyTimes="0;.85;1" dur="3.2s" repeatCount="indefinite"/></rect>
+            <g><animateTransform attributeName="transform" type="translate" values="14 64;114 64;114 64" keyTimes="0;.85;1" dur="3.2s" repeatCount="indefinite"/>
+              <rect x="0" y="-62" width="16" height="16" fill="#1e40af"/>
+              <rect x="1" y="-46" width="14" height="46" fill="#2563eb"/>
+              <line y1="-42" y2="-4" stroke="#bfdbfe" stroke-width="2"><animate attributeName="x1" values="2;14" dur=".3s" repeatCount="indefinite"/><animate attributeName="x2" values="4;14" dur=".3s" repeatCount="indefinite"/></line>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>フライス加工</h3>
+          <p>回転する刃物を動かし、平面や溝を削る</p>
+          <div class="tags"><span>平面</span><span>ポケット</span><span>キー溝</span></div>
+        </div>
+      </div>
+
+      <div class="card soon" data-shapes="hole thread">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="30" y="52" width="100" height="38" fill="#b8c0ca"/>
+            <rect x="73" y="52" width="14" fill="#eef1f5"><animate attributeName="height" values="0;28;28;0" keyTimes="0;.5;.92;1" dur="2.8s" repeatCount="indefinite"/></rect>
+            <g><animateTransform attributeName="transform" type="translate" values="80 50;80 78;80 40;80 50" keyTimes="0;.5;.85;1" dur="2.8s" repeatCount="indefinite"/>
+              <rect x="-9" y="-58" width="18" height="16" fill="#1e40af"/>
+              <rect x="-7" y="-42" width="14" height="36" fill="#2563eb"/>
+              <polygon points="-7,-6 7,-6 0,2" fill="#2563eb"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>穴加工</h3>
+          <p>ドリル・リーマ・タップで穴とめねじを作る</p>
+          <div class="tags"><span>通し穴</span><span>止まり穴</span><span>めねじ</span></div>
+        </div>
+      </div>
+      <div class="card soon" data-shapes="gear">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <g><animateTransform attributeName="transform" type="rotate" from="0 80 66" to="360 80 66" dur="9s" repeatCount="indefinite"/>
+              <path d="M105.7,62.3 L111.9,63.4 L111.9,68.6 L105.7,69.7 L104.8,73.8 L109.9,77.5 L107.6,82.2 L101.6,80.5 L99.0,83.8 L101.9,89.3 L97.9,92.5 L93.1,88.4 L89.4,90.3 L89.6,96.5 L84.6,97.7 L82.1,91.9 L77.9,91.9 L75.4,97.7 L70.4,96.5 L70.6,90.3 L66.9,88.4 L62.1,92.5 L58.1,89.3 L61.0,83.8 L58.4,80.5 L52.4,82.2 L50.1,77.5 L55.2,73.8 L54.3,69.7 L48.1,68.6 L48.1,63.4 L54.3,62.3 L55.2,58.2 L50.1,54.5 L52.4,49.8 L58.4,51.5 L61.0,48.2 L58.1,42.7 L62.1,39.5 L66.9,43.6 L70.6,41.7 L70.4,35.5 L75.4,34.3 L77.9,40.1 L82.1,40.1 L84.6,34.3 L89.6,35.5 L89.4,41.7 L93.1,43.6 L97.9,39.5 L101.9,42.7 L99.0,48.2 L101.6,51.5 L107.6,49.8 L109.9,54.5 L104.8,58.2 Z" fill="#b8c0ca" stroke="#8a94a0"/><circle cx="80" cy="66" r="7" fill="#eef1f5" stroke="#8a94a0"/></g>
+            <defs><clipPath id="cpHob"><rect x="40" y="16" width="80" height="22" rx="4"/></clipPath></defs>
+            <rect x="40" y="16" width="80" height="22" rx="4" fill="#2563eb"/>
+            <g clip-path="url(#cpHob)" stroke="#bfdbfe" stroke-width="2.5"><g><animateTransform attributeName="transform" type="translate" values="0 0;12 0" dur=".35s" repeatCount="indefinite"/>
+              <line x1="28" y1="40" x2="36" y2="14"/><line x1="40" y1="40" x2="48" y2="14"/><line x1="52" y1="40" x2="60" y2="14"/><line x1="64" y1="40" x2="72" y2="14"/><line x1="76" y1="40" x2="84" y2="14"/><line x1="88" y1="40" x2="96" y2="14"/><line x1="100" y1="40" x2="108" y2="14"/><line x1="112" y1="40" x2="120" y2="14"/></g></g>
+            <rect x="30" y="22" width="10" height="10" fill="#1e40af"/><rect x="120" y="22" width="10" height="10" fill="#1e40af"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>歯切り</h3>
+          <p>ホブなどの専用工具で歯車の歯を削る</p>
+          <div class="tags"><span>平歯車</span><span>はすば歯車</span><span>スプライン</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 研削・特殊 -->
+  <section class="cat">
+    <h2>研削・特殊加工 <small>GRINDING / NON-TRADITIONAL</small></h2>
+    <div class="grid">
+      <div class="card soon" data-shapes="round flat">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="10" y="66" width="140" height="22" fill="#b8c0ca"/>
+            <g><animateTransform attributeName="transform" type="translate" values="40 44;120 44;40 44" dur="3s" repeatCount="indefinite"/>
+              <circle r="22" fill="#2563eb"/>
+              <circle r="15" fill="none" stroke="#bfdbfe" stroke-width="3" stroke-dasharray="6 6"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".6s" repeatCount="indefinite"/></circle>
+              <circle r="4" fill="#1e40af"/>
+              <g stroke="#d97706" stroke-width="1.6" stroke-linecap="round">
+                <line x1="6" y1="22" x2="18" y2="15"><animate attributeName="opacity" values="1;0;1" dur=".22s" repeatCount="indefinite"/></line>
+                <line x1="3" y1="22" x2="20" y2="22"><animate attributeName="opacity" values="0;1;0" dur=".22s" repeatCount="indefinite"/></line>
+                <line x1="-6" y1="22" x2="-18" y2="15"><animate attributeName="opacity" values="1;0;1" dur=".3s" repeatCount="indefinite"/></line>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>研削</h3>
+          <p>砥石で少しずつ削り、高精度に仕上げる</p>
+          <div class="tags"><span>軸の仕上げ</span><span>平面度</span><span>焼入れ後</span></div>
+        </div>
+      </div>
+
+      <div class="card soon" data-shapes="contour pocket">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="16" y="14" width="128" height="72" rx="2" fill="#b8c0ca"/>
+            <path d="M50,30 L70,30 L76,42 L96,42 L102,30 L118,30 L118,70 L50,70 Z" fill="none" stroke="#eef1f5" stroke-width="3" stroke-dasharray="232" stroke-dashoffset="232"><animate attributeName="stroke-dashoffset" values="232;0;0" keyTimes="0;.9;1" dur="4s" repeatCount="indefinite"/></path>
+            <circle r="7" fill="none" stroke="#d97706" stroke-width="1.5"><animate attributeName="opacity" values="1;.15;1" dur=".2s" repeatCount="indefinite"/><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.9;1" calcMode="linear" path="M50,30 L70,30 L76,42 L96,42 L102,30 L118,30 L118,70 L50,70 Z"/></circle>
+            <circle r="3.5" fill="#2563eb"><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.9;1" calcMode="linear" path="M50,30 L70,30 L76,42 L96,42 L102,30 L118,30 L118,70 L50,70 Z"/></circle>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>ワイヤ放電加工</h3>
+          <p>細いワイヤの放電で、硬い材料も輪郭どおりに切る</p>
+          <div class="tags"><span>抜き型</span><span>ピン角</span><span>焼入れ材</span></div>
+        </div>
+      </div>
+
+      <div class="card soon" data-shapes="contour hole">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="16" y="14" width="128" height="72" rx="2" fill="#b8c0ca"/>
+            <path d="M80,30 a20,20 0 1,1 0,40 a20,20 0 1,1 0,-40" fill="none" stroke="#4b5563" stroke-width="2" stroke-dasharray="126" stroke-dashoffset="126"><animate attributeName="stroke-dashoffset" values="126;0;0" keyTimes="0;.85;1" dur="3s" repeatCount="indefinite"/></path>
+            <g><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear" path="M80,30 a20,20 0 1,1 0,40 a20,20 0 1,1 0,-40"/>
+              <circle r="9" fill="#d97706" opacity=".35"><animate attributeName="r" values="7;10;7" dur=".3s" repeatCount="indefinite"/></circle>
+              <circle r="4.5" fill="#2563eb"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>レーザー加工</h3>
+          <p>レーザー光で板を溶かして切る</p>
+          <div class="tags"><span>薄板</span><span>試作</span><span>輪郭切断</span></div>
+        </div>
+      </div>
+      <div class="card soon" data-shapes="round bore flat">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <defs><pattern id="xh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,0 L8,8 M8,0 L0,8" stroke="#6b7480" stroke-width=".8"/></pattern></defs>
+            <rect x="30" y="10" width="26" height="82" fill="#b8c0ca"/><rect x="104" y="10" width="26" height="82" fill="#b8c0ca"/>
+            <rect x="50" y="10" width="6" height="82" fill="url(#xh)"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.8;.95;1" dur="4s" repeatCount="indefinite"/></rect>
+            <rect x="104" y="10" width="6" height="82" fill="url(#xh)"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.8;.95;1" dur="4s" repeatCount="indefinite"/></rect>
+            <g><animateTransform attributeName="transform" type="translate" values="0 -18;0 18;0 -18" dur=".9s" repeatCount="indefinite"/>
+              <rect x="76" y="0" width="8" height="40" fill="#1e40af"/>
+              <rect x="58" y="34" width="44" height="34" rx="3" fill="#2563eb"/>
+              <rect x="56" y="38" width="4" height="26" fill="#93c5fd"/><rect x="100" y="38" width="4" height="26" fill="#93c5fd"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>精密仕上げ</h3>
+          <p>ホーニング・ラッピング・研磨で、研削よりさらに細かく仕上げる</p>
+          <div class="tags"><span>シリンダー内面</span><span>摺動面</span><span>鏡面</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成形 -->
+  <section class="cat">
+    <h2>成形加工 <small>FORMING</small></h2>
+    <div class="grid">
+      <div class="card soon" data-shapes="bend contour">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <polygon points="40,70 70,70 80,84 90,70 120,70 120,92 40,92" fill="#4b5563"/>
+            <polyline fill="none" stroke="#8a94a0" stroke-width="4" stroke-linejoin="round" points="20,66 80,66 140,66"><animate attributeName="points" values="20,66 80,66 140,66;27,49 80,80 133,49;27,49 80,80 133,49;20,66 80,66 140,66" keyTimes="0;.45;.75;1" dur="3s" repeatCount="indefinite"/></polyline>
+            <g><animateTransform attributeName="transform" type="translate" values="80 30;80 64;80 64;80 30" keyTimes="0;.45;.75;1" dur="3s" repeatCount="indefinite"/>
+              <rect x="-8" y="-30" width="16" height="22" fill="#1e40af"/><polygon points="-8,-8 8,-8 0,14" fill="#2563eb"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>板金（抜き・曲げ）</h3>
+          <p>板を打ち抜き、型で押し曲げて形にする</p>
+          <div class="tags"><span>ブラケット</span><span>カバー</span><span>箱物</span></div>
+        </div>
+      </div>
+      <div class="card soon" data-shapes="free">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="30" y="34" width="100" height="56" fill="#2563eb"/>
+            <path d="M48,48 H112 V62 H96 V78 H64 V62 H48 Z" fill="#eef1f5"/>
+            <rect x="76" y="34" width="8" height="14" fill="#eef1f5"/>
+            <defs><clipPath id="cpCast"><path d="M48,48 H112 V62 H96 V78 H64 V62 H48 Z M76,34 H84 V48 H76 Z"/></clipPath></defs>
+            <g clip-path="url(#cpCast)"><rect x="40" width="80"><animate attributeName="y" values="80;34;34;80" keyTimes="0;.55;.95;1" dur="4s" repeatCount="indefinite"/><animate attributeName="height" values="0;46;46;0" keyTimes="0;.55;.95;1" dur="4s" repeatCount="indefinite"/><animate attributeName="fill" values="#f97316;#f97316;#b8c0ca;#b8c0ca" keyTimes="0;.55;.85;1" dur="4s" repeatCount="indefinite"/></rect></g>
+            <g transform="translate(96 8) rotate(30)"><path d="M0,0 H22 V14 Q11,20 0,14 Z" fill="#4b5563"/></g>
+            <line x1="84" y1="20" x2="80" y2="36" stroke="#f97316" stroke-width="4" stroke-linecap="round"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.55;.56;1" dur="4s" repeatCount="indefinite"/></line>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3><ruby>鋳造<rt>ちゅうぞう</rt></ruby></h3>
+          <p>溶かした金属を型に流し込み、固めて形にする</p>
+          <div class="tags"><span>複雑な外形</span><span>ハウジング</span><span>量産</span></div>
+        </div>
+      </div>
+      <div class="card soon" data-shapes="round">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="30" y="82" width="100" height="10" fill="#1e40af"/>
+            <rect fill="#f59e0b"><animate attributeName="x" values="62;46;46;62" keyTimes="0;.4;.8;1" dur="2.4s" repeatCount="indefinite"/><animate attributeName="width" values="36;68;68;36" keyTimes="0;.4;.8;1" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y" values="46;66;66;46" keyTimes="0;.4;.8;1" dur="2.4s" repeatCount="indefinite"/><animate attributeName="height" values="36;16;16;36" keyTimes="0;.4;.8;1" dur="2.4s" repeatCount="indefinite"/></rect>
+            <g><animateTransform attributeName="transform" type="translate" values="0 0;0 20;0 20;0 0" keyTimes="0;.4;.8;1" dur="2.4s" repeatCount="indefinite"/>
+              <rect x="66" y="6" width="28" height="22" fill="#1e40af"/><rect x="40" y="28" width="80" height="18" fill="#2563eb"/>
+            </g>
+            <g stroke="#d97706" stroke-width="1.5" stroke-linecap="round"><line x1="40" y1="70" x2="30" y2="64"/><line x1="120" y1="70" x2="130" y2="64"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.38;.42;.55;1" dur="2.4s" repeatCount="indefinite"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3><ruby>鍛造<rt>たんぞう</rt></ruby></h3>
+          <p>熱した金属を型や工具で叩いて形を作る。強い部品になる</p>
+          <div class="tags"><span>高強度</span><span>フランジ</span><span>クランク軸</span></div>
+        </div>
+      </div>
+      <div class="card soon" data-shapes="resin free">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="10" y="44" width="34" height="16" fill="#4b5563"/><polygon points="44,47 52,52 44,57" fill="#4b5563"/>
+            <rect x="18" y="47" height="10" fill="#1e40af"><animate attributeName="width" values="4;22;22;4" keyTimes="0;.4;.9;1" dur="4s" repeatCount="indefinite"/></rect>
+            <rect x="52" y="22" width="40" height="60" fill="#2563eb"/>
+            <rect x="80" y="36" width="12" height="32" fill="#eef1f5"/>
+            <rect x="80" y="36" height="32" fill="#b8c0ca"><animate attributeName="width" values="0;12;12;12" keyTimes="0;.4;.9;1" dur="4s" repeatCount="indefinite"/></rect>
+            <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;24 0;24 0;0 0" keyTimes="0;.45;.6;.9;1" dur="4s" repeatCount="indefinite"/>
+              <path d="M92,22 H132 V82 H92 V68 H112 V36 H92 Z" fill="#1e40af"/>
+              <rect x="92" y="36" width="20" height="32" fill="#eef1f5"/>
+              <rect x="92" y="36" height="32" fill="#b8c0ca"><animate attributeName="width" values="0;0;20;20;20" keyTimes="0;.2;.4;.9;1" dur="4s" repeatCount="indefinite"/></rect>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>射出成形</h3>
+          <p>溶かした樹脂を金型に押し込み、冷やして取り出す</p>
+          <div class="tags"><span>樹脂部品</span><span>ケース</span><span>大量生産</span></div>
+        </div>
+      </div>
+      <div class="card soon" data-shapes="thread round">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="30" y="36" width="100" height="28" fill="#b8c0ca"/>
+            <defs><clipPath id="cpRoll"><rect x="30" y="20" height="60"><animate attributeName="width" values="0;100;100" keyTimes="0;.8;1" dur="3.6s" repeatCount="indefinite"/></rect></clipPath></defs>
+            <g clip-path="url(#cpRoll)"><rect x="30" y="28" width="100" height="44" fill="#eef1f5"/><polygon points="30,30 35,36 40,30 45,36 50,30 55,36 60,30 65,36 70,30 75,36 80,30 85,36 90,30 95,36 100,30 105,36 110,30 115,36 120,30 125,36 130,30 130,70 125,64 120,70 115,64 110,70 105,64 100,70 95,64 90,70 85,64 80,70 75,64 70,70 65,64 60,70 55,64 50,70 45,64 40,70 35,64 30,70" fill="#b8c0ca" stroke="#8a94a0"/></g>
+            <rect x="20" y="8" width="120" height="18" fill="#2563eb"/><rect x="20" y="74" width="120" height="18" fill="#2563eb"/>
+            <g stroke="#bfdbfe" stroke-width="2"><line x1="20" x2="140" y1="17" y2="17" stroke-dasharray="4 6"><animate attributeName="stroke-dashoffset" values="0;-20" dur=".5s" repeatCount="indefinite"/></line>
+              <line x1="20" x2="140" y1="83" y2="83" stroke-dasharray="4 6"><animate attributeName="stroke-dashoffset" values="0;20" dur=".5s" repeatCount="indefinite"/></line></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>転造</h3>
+          <p>ダイスで押し付けて転がし、削らずにねじ山を作る</p>
+          <div class="tags"><span>量産ねじ</span><span>ローレット</span><span>高強度</span></div>
+        </div>
+      </div>
+      <div class="card soon" data-shapes="profile">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="8" y="34" height="32" fill="#b8c0ca"><animate attributeName="x" values="20;54;54" keyTimes="0;.85;1" dur="3.6s" repeatCount="indefinite"/><animate attributeName="width" values="44;10;10" keyTimes="0;.85;1" dur="3.6s" repeatCount="indefinite"/></rect>
+            <g><animateTransform attributeName="transform" type="translate" values="0 0;34 0;34 0" keyTimes="0;.85;1" dur="3.6s" repeatCount="indefinite"/><rect x="4" y="38" width="16" height="24" fill="#1e40af"/></g>
+            <rect x="64" y="22" width="10" height="20" fill="#2563eb"/><rect x="64" y="58" width="10" height="20" fill="#2563eb"/>
+            <rect x="74" y="42" height="16" fill="#b8c0ca"><animate attributeName="width" values="0;76;76" keyTimes="0;.85;1" dur="3.6s" repeatCount="indefinite"/></rect>
+            <g transform="translate(122 68)"><rect width="30" height="26" rx="3" fill="#fff" stroke="#dcd6ca"/><path d="M7,6 H23 V10 H17 V16 H23 V20 H7 V16 H13 V10 H7 Z" fill="#8a94a0"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>押出し・引抜き</h3>
+          <p>型の穴から材料を押し出し、同じ断面の長い材料を作る</p>
+          <div class="tags"><span>アルミフレーム</span><span>パイプ</span><span>異形材</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 付加・接合 -->
+  <section class="cat">
+    <h2>付加加工・接合 <small>ADDITIVE / JOINING</small></h2>
+    <div class="grid">
+      <div class="card soon" data-shapes="free">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <defs><clipPath id="cp3"><rect x="40" width="80"><animate attributeName="y" values="86;46;46" keyTimes="0;.85;1" dur="4s" repeatCount="indefinite"/><animate attributeName="height" values="0;40;40" keyTimes="0;.85;1" dur="4s" repeatCount="indefinite"/></rect></clipPath></defs>
+            <rect x="20" y="86" width="120" height="5" fill="#4b5563"/>
+            <g clip-path="url(#cp3)">
+              <polygon points="50,86 110,86 100,46 60,46" fill="#b8c0ca"/>
+              <g stroke="#8a94a0" stroke-width="1"><line x1="40" x2="120" y1="51" y2="51"/><line x1="40" x2="120" y1="56" y2="56"/><line x1="40" x2="120" y1="61" y2="61"/><line x1="40" x2="120" y1="66" y2="66"/><line x1="40" x2="120" y1="71" y2="71"/><line x1="40" x2="120" y1="76" y2="76"/><line x1="40" x2="120" y1="81" y2="81"/></g>
+            </g>
+            <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -40;0 -40" keyTimes="0;.85;1" dur="4s" repeatCount="indefinite"/>
+              <g><animateTransform attributeName="transform" type="translate" values="54 86;106 86;54 86" dur=".8s" repeatCount="indefinite"/>
+                <rect x="-8" y="-28" width="16" height="14" fill="#1e40af"/><polygon points="-6,-14 6,-14 0,-2" fill="#2563eb"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>3Dプリント</h3>
+          <p>材料を一層ずつ積み上げて形を作る</p>
+          <div class="tags"><span>内部流路</span><span>一体化</span><span>試作</span></div>
+        </div>
+      </div>
+      <div class="card soon" data-shapes="join">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="16" y="58" width="62" height="20" fill="#b8c0ca"/><rect x="82" y="58" width="62" height="20" fill="#b8c0ca"/>
+            <rect x="16" y="54" height="8" rx="3"><animate attributeName="width" values="0;124;124" keyTimes="0;.85;1" dur="3.6s" repeatCount="indefinite"/><animate attributeName="fill" values="#f97316;#c2410c;#8a94a0" keyTimes="0;.6;1" dur="3.6s" repeatCount="indefinite"/></rect>
+            <g><animateTransform attributeName="transform" type="translate" values="16 52;140 52;140 52" keyTimes="0;.85;1" dur="3.6s" repeatCount="indefinite"/>
+              <polygon points="-4,-6 4,-6 1,0 -1,0" fill="#2563eb"/><rect x="-6" y="-34" width="12" height="28" rx="2" fill="#1e40af" transform="rotate(-20)"/>
+              <circle r="6" fill="#fbbf24" opacity=".5"><animate attributeName="r" values="4;8;4" dur=".2s" repeatCount="indefinite"/></circle>
+              <g stroke="#d97706" stroke-width="1.4" stroke-linecap="round"><line x1="2" y1="-2" x2="10" y2="-12"/><line x1="-2" y1="-2" x2="-9" y2="-10"/><animate attributeName="opacity" values="1;0;1" dur=".25s" repeatCount="indefinite"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>溶接・接合</h3>
+          <p>部品どうしを溶かしたり、ろう材や接着でつなぐ</p>
+          <div class="tags"><span>溶接</span><span>ろう付け</span><span>フレーム</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 熱処理・表面処理 -->
+  <section class="cat">
+    <h2>熱処理・表面処理 <small>HEAT / SURFACE TREATMENT</small></h2>
+    <div class="grid">
+      <div class="card soon" data-shapes="surface">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <rect x="22" y="18" width="78" height="66" rx="4" fill="none" stroke="#4b5563" stroke-width="4"/>
+            <rect x="38" y="46" width="46" height="22" rx="2"><animate attributeName="fill" values="#b8c0ca;#f97316;#f97316;#b8c0ca;#b8c0ca" keyTimes="0;.4;.6;.7;1" dur="4s" repeatCount="indefinite"/></rect>
+            <g stroke="#f97316" stroke-width="1.6" fill="none"><path d="M44,40 q3,-5 0,-10 q-3,-5 0,-10"/><path d="M60,40 q3,-5 0,-10 q-3,-5 0,-10"/><path d="M76,40 q3,-5 0,-10 q-3,-5 0,-10"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.3;.6;.65;1" dur="4s" repeatCount="indefinite"/></g>
+            <g stroke="#2563eb" stroke-width="2" stroke-linecap="round"><line x1="46" y1="74" x2="46" y2="80"/><line x1="60" y1="74" x2="60" y2="80"/><line x1="74" y1="74" x2="74" y2="80"/><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.62;.7;.85" dur="4s" repeatCount="indefinite"/></g>
+            <rect x="116" y="20" width="10" height="64" rx="5" fill="#fff" stroke="#4b5563"/>
+            <rect x="118" width="6" rx="3" fill="#d93025"><animate attributeName="y" values="74;26;26;74;74" keyTimes="0;.4;.6;.7;1" dur="4s" repeatCount="indefinite"/><animate attributeName="height" values="8;56;56;8;8" keyTimes="0;.4;.6;.7;1" dur="4s" repeatCount="indefinite"/></rect>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>熱処理</h3>
+          <p>加熱と冷却で、硬さや粘り強さを変える</p>
+          <div class="tags"><span>焼入れ</span><span>焼戻し</span><span>焼なまし</span></div>
+        </div>
+      </div>
+      <div class="card soon" data-shapes="surface">
+        <span class="badge soon">準備中</span>
+        <div class="card-fig">
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <path d="M30,46 V88 H130 V46" fill="none" stroke="#4b5563" stroke-width="4"/>
+            <rect x="32" y="56" width="96" height="30" fill="#bfdbfe"/>
+            <g><animateTransform attributeName="transform" type="translate" values="0 0;0 34;0 34;0 0;0 0" keyTimes="0;.3;.6;.85;1" dur="4s" repeatCount="indefinite"/>
+              <line x1="80" y1="0" x2="80" y2="22" stroke="#4b5563" stroke-width="2"/>
+              <rect x="62" y="22" width="36" height="20" rx="2" fill="#b8c0ca"/>
+              <rect x="62" y="22" width="36" height="20" rx="2" fill="none" stroke="#ca8a04" stroke-width="3"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.3;.6;.95;1" dur="4s" repeatCount="indefinite"/></rect>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>表面処理</h3>
+          <p>めっき・アルマイト・塗装などで表面に膜を作る</p>
+          <div class="tags"><span>防錆</span><span>耐摩耗</span><span>外観</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="links" aria-label="関連する図鑑">
+    <a class="js-link-kikakousa" href="#"><strong>幾何公差ビジュアル図鑑</strong><small>加工法ごとに得意な幾何公差が違います</small></a>
+    <a class="js-link-arasa" href="#"><strong>表面粗さの決め方</strong><small>加工法と到達できるRaの目安</small></a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>JIS B 0401（はめあい）・JIS B 0405（普通公差）・JIS B 0601（表面粗さ）などの考え方に沿った、設計のための目安です。精度・粗さ・コストは一般的な例で、材料や機械、加工先によって変わります。実務では最新の規格と社内基準、加工先の見解を確認してください。</p>
+    <nav class="foot-links">
+      <a href="https://vizmock.com/contact/index.html?site=kakou">お問い合わせ</a>
+      <a href="https://vizmock.com/profile/index.html">プロフィール</a>
+      <a href="https://vizmock.com/index.html">vizmock トップ</a>
+    </nav>
+    <p class="copy">© 2026 Kazuki Suzawa. All rights reserved. 本サイトの文章・図・プログラムの無断転載・複製を禁じます。</p>
+  </div>
+</footer>
+
+<script>
+// 関連サイトのURL（vizmockの構成に合わせてここだけ書き換えてください）
+const LINKS = {
+  kikakousa: "https://vizmock.com/kikakousa/",
+  arasa: "https://vizmock.com/arasa/"
+};
+document.querySelectorAll(".js-link-kikakousa").forEach(a => a.href = LINKS.kikakousa);
+document.querySelectorAll(".js-link-arasa").forEach(a => a.href = LINKS.arasa);
+
+// 形状から探す：選んだ形状のヒント（設計の注意点）
+const HINTS = {
+  round:   "回転体はまず<b>旋削</b>。強度が必要な軸やフランジは<b>鍛造</b>で素材を作ることもあります。軸受けのはめあい面など高精度な円筒面は<b>研削</b>で仕上げます。",
+  bore:    "内径は旋盤の<b>中ぐり</b>で削れます。深い内径はバイトが長く突き出てびびりやすくなります。",
+  hole:    "穴はドリル・リーマ・ボーリング。<b>止まり穴の底</b>にはドリル先端の円すい形（118°など）が残ります。",
+  thread:  "おねじは旋削、量産なら<b>転造</b>。めねじはタップが基本。ねじの終わりには<b>不完全ねじ部</b>ができます。",
+  groove:  "周方向の溝は旋削、直線の溝・キー溝はフライス。溝幅を<b>よく使われる工具幅</b>に合わせると安くなります。",
+  pocket:  "ポケットの内角には<b>工具半径ぶんのR</b>が残ります。ピン角が必要ならワイヤ放電などを検討します。",
+  flat:    "平面はフライス。高い平面度や小さい粗さが必要なら<b>研削</b>、さらに細かく仕上げるなら<b>ラッピング</b>です。",
+  contour: "厚板・高精度なら<b>ワイヤ放電</b>、薄板を速く切るなら<b>レーザー</b>が候補です。",
+  bend:    "板金曲げは<b>内側R</b>と<b>最小フランジ長さ</b>（曲げられる最短の立ち上がり）に注意します。",
+  free:    "複雑な外形を量産するなら<b>鋳造</b>、少量で内部流路などがあるなら<b>3Dプリント</b>が候補です。",
+  gear:    "歯車は<b>歯切り</b>（ホブ盤など）で削ります。高精度・焼入れ後は歯車研削で仕上げます。",
+  resin:   "樹脂部品の量産は<b>射出成形</b>。抜き勾配と均一な肉厚がないとヒケや変形の原因になります。",
+  profile: "フレームやレールなど断面が一定の長い形は<b>押出し材</b>を買って切るのが安上がりです。",
+  join:    "溶接は<b>熱でひずみ</b>が出るため、精度が必要な面は溶接後に機械加工します。",
+  surface: "硬さは<b>熱処理</b>、錆び・摩耗・外観は<b>表面処理</b>。めっき等は<b>膜厚ぶん寸法が変わる</b>点に注意します。"
+};
+
+const cards = [...document.querySelectorAll(".card")];
+const hint = document.getElementById("hint");
+const panel = document.getElementById("shapePanel");
+const chipBtns = [...document.querySelectorAll("#chips button")];
+
+function clearFilter(){
+  chipBtns.forEach(b => b.setAttribute("aria-pressed","false"));
+  cards.forEach(c => c.classList.remove("dim","hit"));
+  hint.classList.remove("on");
+}
+chipBtns.forEach(btn => {
+  btn.setAttribute("aria-pressed","false");
+  btn.addEventListener("click", () => {
+    const already = btn.getAttribute("aria-pressed") === "true";
+    clearFilter();
+    if (already) return;
+    const s = btn.dataset.shape;
+    btn.setAttribute("aria-pressed","true");
+    cards.forEach(c => {
+      const match = c.dataset.shapes.split(" ").includes(s);
+      c.classList.toggle("dim", !match);
+      c.classList.toggle("hit", match);
+    });
+    hint.innerHTML = "💡 " + HINTS[s];
+    hint.classList.add("on");
+  });
+});
+
+document.querySelectorAll(".switch button").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".switch button").forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+    const shape = tab.dataset.view === "shape";
+    panel.classList.toggle("on", shape);
+    if (!shape) clearFilter();
+  });
+});
+</script>
+</body>
+</html>
