@@ -27,6 +27,7 @@ header.site{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.9);bac
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
 .brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.03em;white-space:nowrap}
 .brand b{color:var(--tool)}
+.brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline}
 .toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
 .toc a{color:var(--sub);text-decoration:none}
 .toc a:hover{color:var(--tool)}
@@ -191,7 +192,7 @@ footer.site-foot .copy{color:#9aa5af}
 </defs></svg>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">viz<b>mock</b> / 機械加工ビジュアル図鑑</a>
+    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a> / <a href="index.html">機械加工ビジュアル図鑑</a></span>
     <nav class="toc">
       <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
     </nav>
@@ -246,7 +247,7 @@ footer.site-foot .copy{color:#9aa5af}
 
   <section class="block" id="accuracy">
     <div class="sec-head"><span class="no">03</span><h2>形状精度と表面粗さの目安</h2><span class="en">ACCURACY</span></div>
-    <table><thead><tr><th>加工方法</th><th>形状精度の目安</th><th>Raの目安(μm)</th></tr></thead><tbody><tr><td>ホーニング</td><td class=num>真円度・円筒度 数µm</td><td class=num>0.1〜0.4</td></tr><tr><td>ラッピング</td><td class=num>平面度 1µm以下も可</td><td class=num>0.05〜0.2</td></tr><tr><td>超仕上げ</td><td class=num>軸の真円度を維持・改善</td><td class=num>0.05〜0.2</td></tr><tr><td>バフ研磨</td><td class=num>形状精度は上がらない（外観用）</td><td class=num>0.1以下も</td></tr></tbody></table><p class="note">一般的な目安です。前工程の精度・材料・条件で変わります。Raだけでなく、Rz（最大高さ）や負荷長さ率で指示することもあります。Raの決め方は <a class="js-link-arasa" href="#">表面粗さの決め方</a> へ。</p>
+    <table><thead><tr><th>加工方法</th><th>形状精度の目安</th><th>Raの目安(μm)</th></tr></thead><tbody><tr><td>ホーニング</td><td class=num>真円度・円筒度 数µm</td><td class=num>0.1〜0.4</td></tr><tr><td>ラッピング</td><td class=num>平面度 1µm以下も可</td><td class=num>0.05〜0.2</td></tr><tr><td>超仕上げ</td><td class=num>軸の真円度を維持・改善</td><td class=num>0.05〜0.2</td></tr><tr><td>バフ研磨</td><td class=num>形状精度は上がらない（外観用）</td><td class=num>0.1以下も</td></tr></tbody></table><p class="note">一般的な目安です。前工程の精度・材料・条件で変わります。Raだけでなく、Rz（最大高さ）や負荷長さ率で指示することもあります。Raの決め方は <a class="js-link-arasa" href="#">表面粗さNAVI</a> へ。</p>
   </section>
 
   <section class="block" id="gdt">

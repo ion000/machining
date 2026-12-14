@@ -27,6 +27,7 @@ header.site{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.9);bac
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
 .brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.03em;white-space:nowrap}
 .brand b{color:var(--tool)}
+.brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline}
 .toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
 .toc a{color:var(--sub);text-decoration:none}
 .toc a:hover{color:var(--tool)}
@@ -191,7 +192,7 @@ footer.site-foot .copy{color:#9aa5af}
 </defs></svg>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">viz<b>mock</b> / 機械加工ビジュアル図鑑</a>
+    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a> / <a href="index.html">機械加工ビジュアル図鑑</a></span>
     <nav class="toc">
       <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
     </nav>
@@ -250,7 +251,7 @@ footer.site-foot .copy{color:#9aa5af}
 
   <section class="block" id="accuracy">
     <div class="sec-head"><span class="no">03</span><h2>精度と表面粗さの目安</h2><span class="en">ACCURACY</span></div>
-    <table><thead><tr><th>加工方法</th><th>寸法・形状の目安</th><th>Raの目安(μm)</th></tr></thead><tbody><tr><td>平面研削</td><td class=num>平行度・寸法 数µm〜10µm程度</td><td class=num>0.2〜0.8</td></tr><tr><td>円筒研削</td><td class=num>IT5〜6</td><td class=num>0.2〜0.8</td></tr><tr><td>内面研削</td><td class=num>IT6〜7</td><td class=num>0.4〜0.8</td></tr></tbody></table><p class="note">一般的な目安です。機械・砥石・条件で変わります。これより細かい粗さが必要な面は、ホーニング・ラッピングなどの精密仕上げを使います。Raの決め方は <a class="js-link-arasa" href="#">表面粗さの決め方</a> へ。</p>
+    <table><thead><tr><th>加工方法</th><th>寸法・形状の目安</th><th>Raの目安(μm)</th></tr></thead><tbody><tr><td>平面研削</td><td class=num>平行度・寸法 数µm〜10µm程度</td><td class=num>0.2〜0.8</td></tr><tr><td>円筒研削</td><td class=num>IT5〜6</td><td class=num>0.2〜0.8</td></tr><tr><td>内面研削</td><td class=num>IT6〜7</td><td class=num>0.4〜0.8</td></tr></tbody></table><p class="note">一般的な目安です。機械・砥石・条件で変わります。これより細かい粗さが必要な面は、ホーニング・ラッピングなどの精密仕上げを使います。Raの決め方は <a class="js-link-arasa" href="#">表面粗さNAVI</a> へ。</p>
   </section>
 
   <section class="block" id="gdt">

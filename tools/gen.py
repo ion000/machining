@@ -141,7 +141,7 @@ def build(P, prev, nxt):
 {DEFS}
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">viz<b>mock</b> / 機械加工ビジュアル図鑑</a>
+    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a> / <a href="index.html">機械加工ビジュアル図鑑</a></span>
     <nav class="toc">
       <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">{P.get("acc_toc","精度・粗さ")}</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
     </nav>

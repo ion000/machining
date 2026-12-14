@@ -27,6 +27,8 @@ header.site{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.9);bac
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
 .brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.03em}
 .brand b{color:var(--tool)}
+.brand{white-space:nowrap}.brand a{color:inherit;text-decoration:none}
+@media (max-width:600px){header.site nav{display:none}}.brand a:hover{text-decoration:underline}
 header nav{display:flex;gap:18px;font-size:.88rem}
 header nav a{color:var(--sub);text-decoration:none}
 header nav a:hover{color:var(--tool)}
@@ -91,7 +93,7 @@ footer.site-foot .copy{color:#9aa5af}
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#">viz<b>mock</b> / 機械加工ビジュアル図鑑</a>
+    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a> / <a href="index.html">機械加工ビジュアル図鑑</a></span>
     <nav>
       <a href="#map">加工法マップ</a>
       <a class="js-link-kikakousa" href="#">幾何公差</a>
@@ -512,7 +514,7 @@ footer.site-foot .copy{color:#9aa5af}
 
   <section class="links" aria-label="関連する図鑑">
     <a class="js-link-kikakousa" href="#"><strong>幾何公差ビジュアル図鑑</strong><small>加工法ごとに得意な幾何公差が違います</small></a>
-    <a class="js-link-arasa" href="#"><strong>表面粗さの決め方</strong><small>加工法と到達できるRaの目安</small></a>
+    <a class="js-link-arasa" href="#"><strong>表面粗さNAVI</strong><small>加工法と到達できるRaの目安</small></a>
   </section>
 </main>
 
