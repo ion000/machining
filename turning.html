@@ -28,6 +28,9 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.03em;white-space:nowrap}
 .brand b{color:var(--tool)}
 .brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline}
+/* 左上の vizmock の位置を vizmock.com のほかのページとそろえる（左右の余白・高さ・行の高さ） */
+header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}
+@media (max-width:600px){header.site .wrap{height:auto;min-height:56px;align-items:flex-start;padding-top:10px}}
 .toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
 .toc a{color:var(--sub);text-decoration:none}
 .toc a:hover{color:var(--tool)}
@@ -169,6 +172,7 @@ footer.site-foot .copy{color:#9aa5af}
   .mode-desc,.two,.notes,.next{grid-template-columns:1fr}
   .mode-desc > div + div{border-left:0;border-top:1px dashed var(--line)}
   .cost-grid{grid-template-columns:1fr}
+  .yen-table td:first-child{white-space:normal}
   .ctrl{grid-template-columns:90px 1fr 70px}
 }
 </style>
