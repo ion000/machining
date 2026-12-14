@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>転造｜機械加工ビジュアル図鑑｜vizmock</title>
+<meta name="description" content="転造（ねじ転造）を動きで理解する。転造前の素材径、不完全ねじ部、強度と精度、コストの目安。">
+<style>
+:root{
+  --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
+  --tool:#2563eb;--tool-d:#1e40af;--work:#b8c0ca;--work-d:#8a94a0;
+  --ng:#d93025;--ok:#15803d;--chip:#d97706;--fig:#eef1f5;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);line-height:1.8;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  background:var(--bg);
+  background-image:linear-gradient(rgba(37,99,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.045) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+a{color:var(--tool)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.03em;white-space:nowrap}
+.brand b{color:var(--tool)}
+.toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
+.toc a{color:var(--sub);text-decoration:none}
+.toc a:hover{color:var(--tool)}
+
+.crumb{font-size:.84rem;margin:22px 0 0}
+.crumb a{text-decoration:none}
+.hero{padding:10px 0 8px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--tool)}
+h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.2;margin:.2em 0 .3em}
+h1 small{font-size:.42em;color:var(--sub);font-weight:400;margin-left:.5em}
+.lead{max-width:680px;margin:0;color:var(--sub)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 0}
+.facts div{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--tool);border-radius:8px;padding:10px 14px}
+@media (max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.facts{grid-template-columns:1fr}}
+.facts dt{font-size:.7rem;font-family:var(--mono);letter-spacing:.1em;color:var(--sub)}
+.facts dt b{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:.78rem;letter-spacing:.04em;color:var(--ink)}
+.facts dd{margin:0;font-weight:700}
+
+section.block{margin:64px 0 0;scroll-margin-top:70px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:18px}
+.sec-head .no{font-family:var(--mono);font-size:.82rem;color:#fff;background:var(--ink);padding:1px 8px;border-radius:3px}
+.sec-head h2{margin:0;font-size:1.35rem}
+.sec-head .en{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--sub);letter-spacing:.14em}
+.note{font-size:.8rem;color:var(--sub)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+
+/* 01 stage */
+.stage-wrap{overflow:hidden}
+.modes{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--line);align-items:center}
+.modes button,.btn{appearance:none;font:inherit;font-size:.9rem;border:1.5px solid var(--line);background:#fff;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.modes button[aria-selected="true"]{background:var(--tool);border-color:var(--tool);color:#fff;font-weight:700}
+.modes .spacer{flex:1}
+#stage{display:block;width:100%;height:auto;background:#f9fafb}
+.mode-desc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border-top:1px solid var(--line)}
+.mode-desc > div{padding:16px 18px}
+.mode-desc > div + div{border-left:1px dashed var(--line);background:#fbfaf6}
+.mode-desc h3{margin:0 0 4px;font-size:1.05rem}
+.mode-desc p{margin:0;font-size:.92rem}
+.mode-desc .pt-label{font-size:.75rem;font-weight:700;color:var(--chip);letter-spacing:.08em}
+.terms{display:flex;flex-wrap:wrap;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--sub)}
+.terms b{font-family:var(--mono);color:var(--ink)}
+
+/* 02 shapes */
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.shape{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+.shape svg{width:100%;height:76px;display:block;background:var(--fig);border-radius:6px;margin-bottom:8px}
+.shape h3{margin:0;font-size:.98rem}
+.shape p{margin:2px 0 0;font-size:.82rem;color:var(--sub)}
+.mark{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1rem;color:#fff}
+.mark.good{background:var(--ok)}
+.mark.so{background:var(--chip)}
+.mark.bad{background:var(--ng)}
+
+/* 03 accuracy */
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#ece8df;font-size:.8rem}
+td.num{font-family:var(--mono)}
+.sim{padding:16px 18px}
+.sim h3{margin:0 0 2px;font-size:1.05rem}
+.ctrl{display:grid;grid-template-columns:110px 1fr 84px;align-items:center;gap:10px;margin:10px 0 0;font-size:.88rem}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--tool)}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;appearance:none;font:inherit;font-family:var(--mono);font-size:.85rem;border:1.5px solid var(--line);background:#fff;padding:3px 0;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--tool);color:#fff;border-color:var(--tool)}
+#prof{width:100%;height:auto;display:block;margin:12px 0 0;background:#f9fafb;border:1px solid var(--line);border-radius:6px}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.result div{background:#f2efe7;border-radius:8px;padding:8px 10px}
+.result small{display:block;font-size:.72rem;color:var(--sub)}
+.result b{font-family:var(--mono);font-size:1.15rem}
+.result .call b{color:var(--tool)}
+
+/* 04 gdt */
+.gdt{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gdt .item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.gdt h3{margin:0 0 4px;font-size:1rem;display:flex;gap:8px;align-items:center}
+.gdt p{margin:0;font-size:.88rem;color:var(--sub)}
+.lv{font-size:.72rem;padding:1px 8px;border-radius:999px;color:#fff}
+.lv.good{background:var(--ok)}.lv.so{background:var(--chip)}
+.chuckfig{margin:14px 0 0;padding:12px}
+.chuckfig svg{width:100%;height:auto;display:block}
+
+/* 05 ng/ok */
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.cmp .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp .head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cmp h3{margin:0;font-size:1rem}
+.tog{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.tog button{appearance:none;border:0;font:inherit;font-size:.8rem;font-weight:700;padding:3px 12px;cursor:pointer;background:#fff;color:var(--sub)}
+.tog button.ng[aria-pressed="true"]{background:var(--ng);color:#fff}
+.tog button.okb[aria-pressed="true"]{background:var(--ok);color:#fff}
+.cmp svg{display:block;width:100%;height:auto;background:#f9fafb}
+.cmp .cap{padding:10px 14px;font-size:.88rem;min-height:5.2em;border-top:4px solid var(--ng)}
+.cmp .card.is-ok .cap{border-top-color:var(--ok)}
+.cmp .card:not(.is-ok) .v-ok, .cmp .card.is-ok .v-ng{display:none}
+
+/* 06 drawing notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check{list-style:none;margin:0;padding:0}
+.check li{padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);position:relative;font-size:.92rem}
+.check li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;border:2px solid var(--tool);border-radius:3px}
+.check li b{display:block}
+.check li span{color:var(--sub);font-size:.84rem}
+.titleblock{border:2px solid var(--ink);background:var(--paper);font-size:.9rem}
+.titleblock .tb-h{border-bottom:1.5px solid var(--ink);padding:4px 12px;font-weight:700;font-size:.8rem;letter-spacing:.2em;background:#ece8df}
+.titleblock ol{margin:0;padding:12px 14px 12px 34px}
+.titleblock li{margin:0 0 6px}
+.titleblock .why{display:block;font-size:.78rem;color:var(--sub)}
+
+/* 07 cost */
+.cost-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.cost-card{padding:14px 16px}
+.cost-card h3{margin:0 0 8px;font-size:1rem}
+.yen-table{background:transparent;font-size:.86rem}
+.yen-table td{border:0;border-bottom:1px dashed var(--line);padding:8px 6px;vertical-align:middle}
+.yen-table td:first-child{font-weight:700;white-space:nowrap}
+.yen-table td:last-child{color:var(--sub);font-size:.8rem}
+.yen{display:inline-flex;gap:1px;font-family:var(--mono);font-weight:700;font-size:1.05rem;white-space:nowrap}
+.yen i{font-style:normal;color:#d8d2c6}
+.yen i.on{color:var(--ink)}
+.yen i.add{color:var(--ng)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0}
+.next a,.next div{display:block;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:var(--ink)}
+.next small{display:block;color:var(--sub);font-size:.78rem}
+.next .soon{opacity:.6}
+footer.site-foot{margin:64px 0 0;background:#111a20;color:#c3ccd4;font-size:.86rem;line-height:1.8}
+footer.site-foot .wrap{padding:26px 20px 30px}
+footer.site-foot p{margin:0}
+footer.site-foot .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0}
+footer.site-foot a{color:#9cc3ff}
+footer.site-foot a:hover{color:#fff}
+footer.site-foot .copy{color:#9aa5af}
+
+@media (max-width:760px){
+  .toc{display:none}
+  .mode-desc,.two,.notes,.next{grid-template-columns:1fr}
+  .mode-desc > div + div{border-left:0;border-top:1px dashed var(--line)}
+  .cost-grid{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:90px 1fr 70px}
+}
+
+.scene{display:block;width:100%;height:auto;background:#f9fafb}
+.scene[hidden]{display:none}
+.extra{margin:14px 0 0}
+.hero h1 ruby rt{font-size:.3em;letter-spacing:.1em}
+.hero .eyebrow{margin-bottom:6px}
+@media (max-width:760px){.yen-table td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah-tool" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker>
+<marker id="ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1c2330"/></marker>
+<marker id="ah-ng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#d93025"/></marker>
+<marker id="ah-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker>
+<pattern id="xh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,0 L8,8 M8,0 L0,8" stroke="#6b7480" stroke-width=".8"/></pattern>
+<pattern id="sand" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d8c7a3"/><circle cx="2" cy="2" r=".9" fill="#b9a47c"/><circle cx="5" cy="4.5" r=".7" fill="#c6b28a"/></pattern>
+<pattern id="powder" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#d6dbe1"/><circle cx="2.5" cy="2.5" r="1" fill="#aab3bd"/></pattern>
+</defs></svg>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">viz<b>mock</b> / 機械加工図鑑</a>
+    <nav class="toc">
+      <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">← 加工法マップ</a> ／ 成形加工</p>
+
+  <section class="hero">
+    <div class="eyebrow">THREAD ROLLING</div>
+    <h1>転造<small>てんぞう</small></h1>
+    <p class="lead">ねじ山の形をしたダイスで材料をはさんで転がし、材料を押し盛り上げてねじ山を作る加工です。<strong>削らないので材料の繊維が切れず、切削ねじより強くなります</strong>。市販の量産ボルトのねじは、ほとんどが転造です。</p>
+    <dl class="facts"><div><dt><b>使う機械</b> / MACHINE</dt><dd>転造盤（平ダイス・丸ダイス）</dd></div><div><dt><b>得意な形</b> / GOOD AT</dt><dd>おねじ・ローレット・セレーション</dd></div><div><dt><b>ねじ精度</b> / ACCURACY</dt><dd>6g など（ねじの等級）</dd></div><div><dt><b>表面粗さ</b> / ROUGHNESS</dt><dd>Ra 0.4〜1.6 程度（なめらか）</dd></div></dl>
+  </section>
+
+  <section class="block" id="motion">
+    <div class="sec-head"><span class="no">01</span><h2>動きで見る</h2><span class="en">MOTION</span></div>
+    <div class="panel stage-wrap">
+      <div class="modes" role="tablist" id="modes"><button role="tab" data-mode="flat" aria-selected="true">平ダイス</button><button role="tab" data-mode="round" aria-selected="false">丸ダイス</button><span class="spacer"></span><button class="btn" id="play" aria-label="一時停止">❚❚ 停止</button></div>
+      <div id="scenes"><svg class="scene" data-mode="flat" viewBox="0 0 800 340" role="img" aria-label="平ダイスのアニメーション"><text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">模式図（平ダイス）</text>
+<defs><clipPath id="rclip"><rect x="250" y="110" height="130"><animate attributeName="width" values="0;300;300" dur="5s" keyTimes="0;.85;1" repeatCount="indefinite"/></rect></clipPath></defs>
+<rect x="250" y="135" width="300" height="80" fill="#b8c0ca"/>
+<g clip-path="url(#rclip)"><rect x="250" y="120" width="300" height="110" fill="#f9fafb"/><polygon points="250.0,128 257.0,142 264.0,128 271.0,142 278.0,128 285.0,142 292.0,128 299.0,142 306.0,128 313.0,142 320.0,128 327.0,142 334.0,128 341.0,142 348.0,128 355.0,142 362.0,128 369.0,142 376.0,128 383.0,142 390.0,128 397.0,142 404.0,128 411.0,142 418.0,128 425.0,142 432.0,128 439.0,142 446.0,128 453.0,142 460.0,128 467.0,142 474.0,128 481.0,142 488.0,128 495.0,142 502.0,128 509.0,142 516.0,128 523.0,142 530.0,128 537.0,142 544.0,128 550.0,222 543.0,208 536.0,222 529.0,208 522.0,222 515.0,208 508.0,222 501.0,208 494.0,222 487.0,208 480.0,222 473.0,208 466.0,222 459.0,208 452.0,222 445.0,208 438.0,222 431.0,208 424.0,222 417.0,208 410.0,222 403.0,208 396.0,222 389.0,208 382.0,222 375.0,208 368.0,222 361.0,208 354.0,222 347.0,208 340.0,222 333.0,208 326.0,222 319.0,208 312.0,222 305.0,208 298.0,222 291.0,208 284.0,222 277.0,208 270.0,222 263.0,208 256.0,222" fill="#b8c0ca" stroke="#8a94a0"/></g>
+<rect x="100" y="70" width="600" height="56" fill="#2563eb"/><rect x="100" y="224" width="600" height="56" fill="#2563eb"/>
+<line x1="100" x2="700" y1="98" y2="98" stroke="#bfdbfe" stroke-width="3" stroke-dasharray="10 12"><animate attributeName="stroke-dashoffset" values="0;-44" dur="1s" repeatCount="indefinite"/></line>
+<line x1="100" x2="700" y1="252" y2="252" stroke="#bfdbfe" stroke-width="3" stroke-dasharray="10 12"><animate attributeName="stroke-dashoffset" values="0;44" dur="1s" repeatCount="indefinite"/></line>
+<line x1="560" y1="60" x2="660" y2="60" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah-tool)" /><line x1="240" y1="292" x2="140" y2="292" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah-tool)" /><text x="110" y="60" font-size="13" fill="#1e40af" text-anchor="start">ダイス（ねじ山の形の溝が付いている）</text>
+<text x="400" y="326" font-size="12" fill="#5b6472" text-anchor="middle">2枚のダイスで材料をはさんで転がすと、材料が押されて盛り上がり、ねじ山になる（削りくずが出ない）</text></svg><svg class="scene" data-mode="round" viewBox="0 0 800 340" role="img" aria-label="丸ダイスのアニメーション" hidden><text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">端面から見た図（丸ダイス）</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;30 0;30 0;0 0" dur="5s" keyTimes="0;.6;.9;1" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" from="0 220 175" to="360 220 175" dur="4s" repeatCount="indefinite"/><path d="M319.9,170.0 L328.0,171.9 L328.0,178.1 L319.9,180.0 L319.4,185.7 L327.1,188.9 L326.2,194.9 L317.9,195.6 L316.5,201.1 L323.6,205.5 L321.7,211.3 L313.4,210.6 L311.3,215.9 L317.6,221.3 L314.8,226.7 L306.7,224.8 L303.8,229.6 L309.1,236.0 L305.5,240.9 L297.8,237.8 L294.2,242.1 L298.5,249.2 L294.2,253.5 L287.1,249.2 L282.8,252.8 L285.9,260.5 L281.0,264.1 L274.6,258.8 L269.8,261.7 L271.7,269.8 L266.3,272.6 L260.9,266.3 L255.6,268.4 L256.3,276.7 L250.5,278.6 L246.1,271.5 L240.6,272.9 L239.9,281.2 L233.9,282.1 L230.7,274.4 L225.0,274.9 L223.1,283.0 L216.9,283.0 L215.0,274.9 L209.3,274.4 L206.1,282.1 L200.1,281.2 L199.4,272.9 L193.9,271.5 L189.5,278.6 L183.7,276.7 L184.4,268.4 L179.1,266.3 L173.7,272.6 L168.3,269.8 L170.2,261.7 L165.4,258.8 L159.0,264.1 L154.1,260.5 L157.2,252.8 L152.9,249.2 L145.8,253.5 L141.5,249.2 L145.8,242.1 L142.2,237.8 L134.5,240.9 L130.9,236.0 L136.2,229.6 L133.3,224.8 L125.2,226.7 L122.4,221.3 L128.7,215.9 L126.6,210.6 L118.3,211.3 L116.4,205.5 L123.5,201.1 L122.1,195.6 L113.8,194.9 L112.9,188.9 L120.6,185.7 L120.1,180.0 L112.0,178.1 L112.0,171.9 L120.1,170.0 L120.6,164.3 L112.9,161.1 L113.8,155.1 L122.1,154.4 L123.5,148.9 L116.4,144.5 L118.3,138.7 L126.6,139.4 L128.7,134.1 L122.4,128.7 L125.2,123.3 L133.3,125.2 L136.2,120.4 L130.9,114.0 L134.5,109.1 L142.2,112.2 L145.8,107.9 L141.5,100.8 L145.8,96.5 L152.9,100.8 L157.2,97.2 L154.1,89.5 L159.0,85.9 L165.4,91.2 L170.2,88.3 L168.3,80.2 L173.7,77.4 L179.1,83.7 L184.4,81.6 L183.7,73.3 L189.5,71.4 L193.9,78.5 L199.4,77.1 L200.1,68.8 L206.1,67.9 L209.3,75.6 L215.0,75.1 L216.9,67.0 L223.1,67.0 L225.0,75.1 L230.7,75.6 L233.9,67.9 L239.9,68.8 L240.6,77.1 L246.1,78.5 L250.5,71.4 L256.3,73.3 L255.6,81.6 L260.9,83.7 L266.3,77.4 L271.7,80.2 L269.8,88.3 L274.6,91.2 L281.0,85.9 L285.9,89.5 L282.8,97.2 L287.1,100.8 L294.2,96.5 L298.5,100.8 L294.2,107.9 L297.8,112.2 L305.5,109.1 L309.1,114.0 L303.8,120.4 L306.7,125.2 L314.8,123.3 L317.6,128.7 L311.3,134.1 L313.4,139.4 L321.7,138.7 L323.6,144.5 L316.5,148.9 L317.9,154.4 L326.2,155.1 L327.1,161.1 L319.4,164.3 Z" fill="#2563eb"/><circle cx="220" cy="175" r="20" fill="#1e40af"/></g></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;-30 0;-30 0;0 0" dur="5s" keyTimes="0;.6;.9;1" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" from="0 580 175" to="360 580 175" dur="4s" repeatCount="indefinite"/><path d="M679.9,170.0 L688.0,171.9 L688.0,178.1 L679.9,180.0 L679.4,185.7 L687.1,188.9 L686.2,194.9 L677.9,195.6 L676.5,201.1 L683.6,205.5 L681.7,211.3 L673.4,210.6 L671.3,215.9 L677.6,221.3 L674.8,226.7 L666.7,224.8 L663.8,229.6 L669.1,236.0 L665.5,240.9 L657.8,237.8 L654.2,242.1 L658.5,249.2 L654.2,253.5 L647.1,249.2 L642.8,252.8 L645.9,260.5 L641.0,264.1 L634.6,258.8 L629.8,261.7 L631.7,269.8 L626.3,272.6 L620.9,266.3 L615.6,268.4 L616.3,276.7 L610.5,278.6 L606.1,271.5 L600.6,272.9 L599.9,281.2 L593.9,282.1 L590.7,274.4 L585.0,274.9 L583.1,283.0 L576.9,283.0 L575.0,274.9 L569.3,274.4 L566.1,282.1 L560.1,281.2 L559.4,272.9 L553.9,271.5 L549.5,278.6 L543.7,276.7 L544.4,268.4 L539.1,266.3 L533.7,272.6 L528.3,269.8 L530.2,261.7 L525.4,258.8 L519.0,264.1 L514.1,260.5 L517.2,252.8 L512.9,249.2 L505.8,253.5 L501.5,249.2 L505.8,242.1 L502.2,237.8 L494.5,240.9 L490.9,236.0 L496.2,229.6 L493.3,224.8 L485.2,226.7 L482.4,221.3 L488.7,215.9 L486.6,210.6 L478.3,211.3 L476.4,205.5 L483.5,201.1 L482.1,195.6 L473.8,194.9 L472.9,188.9 L480.6,185.7 L480.1,180.0 L472.0,178.1 L472.0,171.9 L480.1,170.0 L480.6,164.3 L472.9,161.1 L473.8,155.1 L482.1,154.4 L483.5,148.9 L476.4,144.5 L478.3,138.7 L486.6,139.4 L488.7,134.1 L482.4,128.7 L485.2,123.3 L493.3,125.2 L496.2,120.4 L490.9,114.0 L494.5,109.1 L502.2,112.2 L505.8,107.9 L501.5,100.8 L505.8,96.5 L512.9,100.8 L517.2,97.2 L514.1,89.5 L519.0,85.9 L525.4,91.2 L530.2,88.3 L528.3,80.2 L533.7,77.4 L539.1,83.7 L544.4,81.6 L543.7,73.3 L549.5,71.4 L553.9,78.5 L559.4,77.1 L560.1,68.8 L566.1,67.9 L569.3,75.6 L575.0,75.1 L576.9,67.0 L583.1,67.0 L585.0,75.1 L590.7,75.6 L593.9,67.9 L599.9,68.8 L600.6,77.1 L606.1,78.5 L610.5,71.4 L616.3,73.3 L615.6,81.6 L620.9,83.7 L626.3,77.4 L631.7,80.2 L629.8,88.3 L634.6,91.2 L641.0,85.9 L645.9,89.5 L642.8,97.2 L647.1,100.8 L654.2,96.5 L658.5,100.8 L654.2,107.9 L657.8,112.2 L665.5,109.1 L669.1,114.0 L663.8,120.4 L666.7,125.2 L674.8,123.3 L677.6,128.7 L671.3,134.1 L673.4,139.4 L681.7,138.7 L683.6,144.5 L676.5,148.9 L677.9,154.4 L686.2,155.1 L687.1,161.1 L679.4,164.3 Z" fill="#2563eb"/><circle cx="580" cy="175" r="20" fill="#1e40af"/></g></g>
+<g><animateTransform attributeName="transform" type="rotate" from="360 400 175" to="0 400 175" dur="1.4s" repeatCount="indefinite"/><path d="M433.7,170.7 L438.9,172.2 L438.9,177.8 L433.7,179.3 L432.8,184.0 L437.0,187.3 L434.9,192.4 L429.5,191.8 L426.9,195.8 L429.5,200.6 L425.6,204.5 L420.8,201.9 L416.8,204.5 L417.4,209.9 L412.3,212.0 L409.0,207.8 L404.3,208.7 L402.8,213.9 L397.2,213.9 L395.7,208.7 L391.0,207.8 L387.7,212.0 L382.6,209.9 L383.2,204.5 L379.2,201.9 L374.4,204.5 L370.5,200.6 L373.1,195.8 L370.5,191.8 L365.1,192.4 L363.0,187.3 L367.2,184.0 L366.3,179.3 L361.1,177.8 L361.1,172.2 L366.3,170.7 L367.2,166.0 L363.0,162.7 L365.1,157.6 L370.5,158.2 L373.1,154.2 L370.5,149.4 L374.4,145.5 L379.2,148.1 L383.2,145.5 L382.6,140.1 L387.7,138.0 L391.0,142.2 L395.7,141.3 L397.2,136.1 L402.8,136.1 L404.3,141.3 L409.0,142.2 L412.3,138.0 L417.4,140.1 L416.8,145.5 L420.8,148.1 L425.6,145.5 L429.5,149.4 L426.9,154.2 L429.5,158.2 L434.9,157.6 L437.0,162.7 L432.8,166.0 Z" fill="#b8c0ca" stroke="#8a94a0"/><line x1="400" y1="150" x2="400" y2="200" stroke="#8a94a0" stroke-width="3"/></g>
+<line x1="300" y1="60" x2="350" y2="60" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah-tool)" /><line x1="500" y1="60" x2="450" y2="60" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah-tool)" /><text x="400" y="50" font-size="13" fill="#1c2330" text-anchor="middle">ダイスが近づきながら押し付ける</text>
+<text x="220" y="300" font-size="13" fill="#1e40af" text-anchor="middle">丸ダイス</text><text x="580" y="300" font-size="13" fill="#1e40af" text-anchor="middle">丸ダイス</text><text x="400" y="250" font-size="13" fill="#1c2330" text-anchor="middle">材料</text></svg></div>
+      <div class="mode-desc">
+        <div><h3 id="mName"></h3><p id="mText"></p></div>
+        <div><div class="pt-label">設計のポイント</div><p id="mPoint"></p></div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="block" id="shapes">
+    <div class="sec-head"><span class="no">02</span><h2>得意な形・苦手な形</h2><span class="en">GOOD / BAD SHAPES</span></div>
+    <div class="shapes"><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><rect x="10" y="16" width="20" height="28" fill="#b8c0ca" stroke="#5b6472"/><polygon points="30,24 30.0,20 33.0,24 36.0,20 39.0,24 42.0,20 45.0,24 48.0,20 51.0,24 54.0,20 57.0,24 60.0,20 63.0,24 66.0,20 69.0,24 72.0,20 75.0,24 78.0,20 81.0,24 84.0,20 87.0,24 90.0,20 93.0,24 96.0,20 99.0,24 102.0,20 105.0,24 108.0,20 110,24 110,36 110.0,40 107.0,36 104.0,40 101.0,36 98.0,40 95.0,36 92.0,40 89.0,36 86.0,40 83.0,36 80.0,40 77.0,36 74.0,40 71.0,36 68.0,40 65.0,36 62.0,40 59.0,36 56.0,40 53.0,36 50.0,40 47.0,36 44.0,40 41.0,36 38.0,40 35.0,36 32.0,40 30,36" fill="#b8c0ca" stroke="#5b6472"/></svg><h3>量産のおねじ</h3><p>ボルト・小ねじの大半は転造です。</p></div><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><rect x="20" y="14" width="80" height="32" fill="#b8c0ca" stroke="#5b6472"/><line x1="22" y1="14" x2="30" y2="46" stroke="#5b6472"/><line x1="30" y1="14" x2="22" y2="46" stroke="#5b6472"/><line x1="30" y1="14" x2="38" y2="46" stroke="#5b6472"/><line x1="38" y1="14" x2="30" y2="46" stroke="#5b6472"/><line x1="38" y1="14" x2="46" y2="46" stroke="#5b6472"/><line x1="46" y1="14" x2="38" y2="46" stroke="#5b6472"/><line x1="46" y1="14" x2="54" y2="46" stroke="#5b6472"/><line x1="54" y1="14" x2="46" y2="46" stroke="#5b6472"/><line x1="54" y1="14" x2="62" y2="46" stroke="#5b6472"/><line x1="62" y1="14" x2="54" y2="46" stroke="#5b6472"/><line x1="62" y1="14" x2="70" y2="46" stroke="#5b6472"/><line x1="70" y1="14" x2="62" y2="46" stroke="#5b6472"/><line x1="70" y1="14" x2="78" y2="46" stroke="#5b6472"/><line x1="78" y1="14" x2="70" y2="46" stroke="#5b6472"/><line x1="78" y1="14" x2="86" y2="46" stroke="#5b6472"/><line x1="86" y1="14" x2="78" y2="46" stroke="#5b6472"/><line x1="86" y1="14" x2="94" y2="46" stroke="#5b6472"/><line x1="94" y1="14" x2="86" y2="46" stroke="#5b6472"/><line x1="94" y1="14" x2="102" y2="46" stroke="#5b6472"/><line x1="102" y1="14" x2="94" y2="46" stroke="#5b6472"/></svg><h3>ローレット</h3><p>工具のつまみなど、すべり止めの模様です。</p></div><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><path d="M77.9,28.0 L82.0,28.6 L82.0,31.4 L77.9,32.0 L77.5,34.2 L81.1,36.2 L80.2,38.8 L76.1,38.0 L75.0,40.0 L77.7,43.1 L75.9,45.2 L72.4,43.0 L70.7,44.5 L72.2,48.3 L69.8,49.7 L67.2,46.5 L65.1,47.3 L65.2,51.4 L62.5,51.9 L61.1,48.0 L58.9,48.0 L57.5,51.9 L54.8,51.4 L54.9,47.3 L52.8,46.5 L50.2,49.7 L47.8,48.3 L49.3,44.5 L47.6,43.0 L44.1,45.2 L42.3,43.1 L45.0,40.0 L43.9,38.0 L39.8,38.8 L38.9,36.2 L42.5,34.2 L42.1,32.0 L38.0,31.4 L38.0,28.6 L42.1,28.0 L42.5,25.8 L38.9,23.8 L39.8,21.2 L43.9,22.0 L45.0,20.0 L42.3,16.9 L44.1,14.8 L47.6,17.0 L49.3,15.5 L47.8,11.7 L50.2,10.3 L52.8,13.5 L54.9,12.7 L54.8,8.6 L57.5,8.1 L58.9,12.0 L61.1,12.0 L62.5,8.1 L65.2,8.6 L65.1,12.7 L67.2,13.5 L69.8,10.3 L72.2,11.7 L70.7,15.5 L72.4,17.0 L75.9,14.8 L77.7,16.9 L75.0,20.0 L76.1,22.0 L80.2,21.2 L81.1,23.8 L77.5,25.8 Z" fill="#b8c0ca" stroke="#5b6472"/></svg><h3>セレーション・小さなスプライン</h3><p>軸の回り止めを、削らずに作れます。</p></div><div class="shape"><span class="mark so">△</span><svg viewBox="0 0 120 60"><rect x="10" y="10" width="30" height="40" fill="#b8c0ca" stroke="#5b6472"/><polygon points="40,24 40.0,20 43.0,24 46.0,20 49.0,24 52.0,20 55.0,24 58.0,20 61.0,24 64.0,20 67.0,24 70.0,20 73.0,24 76.0,20 79.0,24 82.0,20 85.0,24 88.0,20 91.0,24 94.0,20 97.0,24 100.0,20 103.0,24 106.0,20 109.0,24 110,24 110,36 110.0,40 107.0,36 104.0,40 101.0,36 98.0,40 95.0,36 92.0,40 89.0,36 86.0,40 83.0,36 80.0,40 77.0,36 74.0,40 71.0,36 68.0,40 65.0,36 62.0,40 59.0,36 56.0,40 53.0,36 50.0,40 47.0,36 44.0,40 41.0,36 40,36" fill="#b8c0ca" stroke="#5b6472"/><circle cx="44" cy="22" r="6" fill="none" stroke="#d93025"/></svg><h3>肩の近くまでのねじ</h3><p>ダイスの食い付き部ぶん、不完全ねじ部が残ります。</p></div><div class="shape"><span class="mark so">△</span><svg viewBox="0 0 120 60"><rect x="20" y="10" width="80" height="40" fill="#b8c0ca" stroke="#5b6472"/><rect x="48" y="10" width="24" height="40" fill="#eef1f5" stroke="#5b6472"/></svg><h3>めねじ</h3><p>通常のタップは切削です。盛上げタップなら転造に近い方法で作れます。</p></div><div class="shape"><span class="mark bad">×</span><svg viewBox="0 0 120 60"><rect x="20" y="14" width="80" height="32" fill="#b8c0ca" stroke="#5b6472"/><text x="60" y="35" font-size="12" fill="#1c2330" text-anchor="middle">HRC50</text></svg><h3>焼入れ後の硬い材料</h3><p>材料が延びないので転造できません。</p></div></div>
+  </section>
+
+  <section class="block" id="accuracy">
+    <div class="sec-head"><span class="no">03</span><h2>精度と表面の目安</h2><span class="en">ACCURACY</span></div>
+    <table><thead><tr><th>項目</th><th>目安</th><th>備考</th></tr></thead><tbody><tr><td>ねじ精度</td><td>6g 程度（一般的なボルト）</td><td>より精密な等級も可能</td></tr><tr><td>転造前の素材径</td><td>ねじの有効径に近い径</td><td>切削ねじより細い素材から作る</td></tr><tr><td>表面粗さ</td><td>Ra 0.4〜1.6</td><td>押し固められて、なめらかで硬い面になる</td></tr></tbody></table><p class="note">一般的な目安です。ねじの等級は JIS B 0209（一般用メートルねじ－公差）などで指示します。</p>
+  </section>
+
+  <section class="block" id="gdt">
+    <div class="sec-head"><span class="no">04</span><h2>幾何公差との相性</h2><span class="en">GD&amp;T</span></div>
+    <div class="gdt"><div class="item"><h3>有効径・ねじ精度 <span class="lv good">得意</span></h3><p>ダイスの形がそのまま転写されるので、ねじの形がそろいます。</p></div><div class="item"><h3>素材径の管理 <span class="lv so">注意</span></h3><p>転造前の素材径がずれると、外径・有効径がずれます。前工程の寸法が大切です。</p></div><div class="item"><h3>ねじ部とほかの直径の同軸 <span class="lv so">注意</span></h3><p>ねじは転造、ほかの直径は切削と工程が分かれる場合、振れに注意します。</p></div></div>
+    <p class="note">幾何公差の意味と図示方法は <a class="js-link-kikakousa" href="#">幾何公差ビジュアル図鑑</a> へ。</p>
+  </section>
+
+  <section class="block" id="ngok">
+    <div class="sec-head"><span class="no">05</span><h2>設計 NG → OK</h2><span class="en">DESIGN FOR MANUFACTURING</span></div>
+    <div class="cmp"><div class="card" data-cmp>
+        <div class="head"><h3>転造前の素材は細くする</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
+        <svg viewBox="0 0 300 150"><g class="v-ng"><path d="M20,130 V40 H120 V40" fill="none"/><path d="M20,130 V40 H280 V130 Z" fill="#b8c0ca" stroke="#5b6472"/><polygon points="120,40 120.0,26 127.0,40 134.0,26 141.0,40 148.0,26 155.0,40 162.0,26 169.0,40 176.0,26 183.0,40 190.0,26 197.0,40 204.0,26 211.0,40 218.0,26 225.0,40 232.0,26 239.0,40 246.0,26 253.0,40 260.0,26 267.0,40 274.0,26 280,40" fill="none" stroke="#d93025" stroke-width="2" stroke-dasharray="4 2"/><text x="200" y="20" font-size="12" fill="#d93025" text-anchor="middle">外径の素材から転造 → 山が太りすぎる</text></g><g class="v-ok"><path d="M20,130 V40 H120 V52 H280 V130 Z" fill="#b8c0ca" stroke="#5b6472"/><polygon points="120,52 120.0,40 127.0,62 134.0,40 141.0,62 148.0,40 155.0,62 162.0,40 169.0,62 176.0,40 183.0,62 190.0,40 197.0,62 204.0,40 211.0,62 218.0,40 225.0,62 232.0,40 239.0,62 246.0,40 253.0,62 260.0,40 267.0,62 274.0,40 280,52" fill="none" stroke="#15803d" stroke-width="2"/><text x="200" y="20" font-size="12" fill="#15803d" text-anchor="middle">有効径くらいの素材から盛り上げる</text></g></svg>
+        <div class="cap"><span class="v-ng">切削ねじと同じ感覚で外径の太さの素材を転造すると、盛り上がった山が外径をこえてしまい、ねじが入りません。</span><span class="v-ok">ねじ部は、転造前に有効径に近い直径まで細くしておきます。図面に「転造前径」を指示するか、加工先に任せる旨を書きます。</span></div></div><div class="card" data-cmp>
+        <div class="head"><h3>不完全ねじ部を見込む</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
+        <svg viewBox="0 0 300 150"><g class="v-ng"><path d="M20,130 V30 H90 V60 H280 V130 Z" fill="#b8c0ca" stroke="#5b6472"/><polyline points="90.0,52 96.0,60 102.0,52 108.0,60 114.0,52 120.0,60 126.0,52 132.0,60 138.0,52 144.0,60 150.0,52 156.0,60 162.0,52 168.0,60 174.0,52 180.0,60 186.0,52 192.0,60 198.0,52 204.0,60 210.0,52 216.0,60 222.0,52 228.0,60 234.0,52 240.0,60 246.0,52 252.0,60 258.0,52 264.0,60 270.0,52 276.0,60" fill="none" stroke="#d93025" stroke-width="2"/><circle cx="96" cy="58" r="12" fill="none" stroke="#d93025" stroke-width="2"/><text x="150" y="145" font-size="12" fill="#d93025" text-anchor="middle">肩までねじが必要な設計</text></g><g class="v-ok"><path d="M20,130 V30 H90 V60 H280 V130 Z" fill="#b8c0ca" stroke="#5b6472"/><polyline points="126.0,52 132.0,60 138.0,52 144.0,60 150.0,52 156.0,60 162.0,52 168.0,60 174.0,52 180.0,60 186.0,52 192.0,60 198.0,52 204.0,60 210.0,52 216.0,60 222.0,52 228.0,60 234.0,52 240.0,60 246.0,52 252.0,60 258.0,52 264.0,60 270.0,52 276.0,60" fill="none" stroke="#15803d" stroke-width="2"/><line x1="90" y1="44" x2="126" y2="44" stroke="#15803d" marker-start="url(#ah-ok)" marker-end="url(#ah-ok)"/><text x="150" y="145" font-size="12" fill="#15803d" text-anchor="middle">肩の手前に不完全ねじ部を確保</text></g></svg>
+        <div class="cap"><span class="v-ng">ダイスの端には食い付きのための傾きがあるので、肩の近くまで完全なねじ山を作ることはできません。</span><span class="v-ok">肩の手前に、数ピッチ分の不完全ねじ部を見込みます。肩まで締め込みたい場合は、相手側に座ぐりを付けるなどで逃がします。</span></div></div></div>
+  </section>
+
+  <section class="block" id="drawing">
+    <div class="sec-head"><span class="no">06</span><h2>図面で決めておくこと</h2><span class="en">DRAWING NOTES</span></div>
+    <div class="notes">
+      <ul class="check"><li><b>ねじの呼びと等級</b><span>M8×1.25 6g のように指示します。</span></li><li><b>ねじ長さと不完全ねじ部</b><span>完全ねじが必要な長さを指示します。</span></li><li><b>転造前の素材径</b><span>必要なら指示し、通常は加工先に任せます。</span></li><li><b>材料</b><span>延びのよい材料が転造に向いています。</span></li><li><b>熱処理の順番</b><span>転造してから熱処理するのが一般的です。</span></li></ul>
+      <div class="titleblock"><div class="tb-h">注記の例</div><ol><li>ねじ部は転造とする。<span class="why">← 強度と量産性を求める場合</span></li><li>M8×1.25 6g、完全ねじ部長さ20以上<span class="why">← 必要な長さを示す</span></li><li>転造後、焼入れ焼戻しとする。<span class="why">← 加工の順番</span></li></ol></div>
+    </div>
+  </section>
+
+  <section class="block" id="cost">
+    <div class="sec-head"><span class="no">07</span><h2>コストの目安</h2><span class="en">COST</span></div>
+    <p class="note" style="margin-top:0">￥の数はコストの相対的な目安です（多いほど高い）。M8の量産ボルトを例にしています。右の表の<span style="color:var(--ng);font-weight:700">赤い￥</span>は、その指示で増える分です。</p>
+    <div class="cost-grid">
+      <div class="panel cost-card"><h3>個数で1個あたりの値段が変わる</h3><table class="yen-table"><tr><td>1個（試作）</td><td><span class="yen" data-v="4"></span></td><td>段取りを1個で負担する（試作は切削ねじが一般的）</td></tr><tr><td>100個</td><td><span class="yen" data-v="3"></span></td><td>段取りを分け合う</td></tr><tr><td>1,000個</td><td><span class="yen" data-v="2"></span></td><td>高速で連続して転造できる</td></tr><tr><td>10,000個以上</td><td><span class="yen" data-v="1"></span></td><td>1本あたり数秒で作れる</td></tr></table></div>
+      <div class="panel cost-card"><h3>図面の指示で値段が上がるもの</h3><table class="yen-table"><tr><td>基準：標準のねじ</td><td><span class="yen" data-v="1"></span></td><td>手持ちのダイスが使える</td></tr><tr><td>長いねじ・太いねじ</td><td><span class="yen" data-v="1" data-plus="1"></span></td><td>丸ダイスでの加工になる</td></tr><tr><td>特殊なねじ・歯形</td><td><span class="yen" data-v="1" data-plus="2"></span></td><td>専用のダイスを作る必要がある</td></tr></table></div>
+    </div>
+    <p class="note">標準のボルトは市販品を使うのが最も安上がりです。専用品が必要な場合だけ、転造で作ることを検討します。</p>
+  </section>
+
+  <nav class="next"><a href="injection-molding.html"><small>← 前の図鑑</small>射出成形</a><a href="extrusion.html"><small>次の図鑑 →</small>押出し・引抜き</a></nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>JIS B 0401（はめあい）・JIS B 0405（普通公差）・JIS B 0601（表面粗さ）などの考え方に沿った、設計のための目安です。精度・粗さ・コストは一般的な例で、材料や機械、加工先によって変わります。実務では最新の規格と社内基準、加工先の見解を確認してください。</p>
+    <nav class="foot-links">
+      <a href="https://vizmock.com/contact/index.html?site=kakou">お問い合わせ</a>
+      <a href="https://vizmock.com/profile/index.html">プロフィール</a>
+      <a href="https://vizmock.com/index.html">vizmock トップ</a>
+    </nav>
+    <p class="copy">© 2026 Kazuki Suzawa. All rights reserved. 本サイトの文章・図・プログラムの無断転載・複製を禁じます。</p>
+  </div>
+</footer>
+
+<script>
+const LINKS = { kikakousa:"https://vizmock.com/kikakousa/", arasa:"https://vizmock.com/arasa/" };
+document.querySelectorAll(".js-link-kikakousa").forEach(a=>a.href=LINKS.kikakousa);
+document.querySelectorAll(".js-link-arasa").forEach(a=>a.href=LINKS.arasa);
+
+// 01 動き：モード切り替えと再生・停止（SVGのSMILアニメーション）
+const MODES = {"flat": {"name": "平ダイス", "text": "ねじ山の形の溝が付いた2枚の平らなダイスで材料をはさみ、ダイスを逆向きにすべらせて材料を転がします。1回の往復で、ねじ山ができあがります。", "point": "材料が押されて盛り上がるので、転造前の素材径は「ねじの外径」ではなく「有効径」に近い細さにします。"}, "round": {"name": "丸ダイス", "text": "2つの丸いダイスを同じ向きに回し、材料に押し付けて転がします。太いねじや長いねじ、軸の途中のねじに使います。", "point": "焼入れした硬い材料は転造できません。熱処理が必要な部品は、転造してから熱処理するのが一般的です。"}};
+const scenes=[...document.querySelectorAll("#scenes .scene")];
+const playBtn=document.getElementById("play");
+let playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function applyPlay(){scenes.forEach(s=>{try{playing?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});
+  playBtn.textContent=playing?"❚❚ 停止":"▶ 再生";playBtn.setAttribute("aria-label",playing?"一時停止":"再生");}
+playBtn.onclick=()=>{playing=!playing;applyPlay();};
+function setMode(id){
+  document.querySelectorAll("#modes [data-mode]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.mode===id)));
+  scenes.forEach(s=>{const on=s.dataset.mode===id;s.toggleAttribute("hidden",!on);if(on){try{s.setCurrentTime(0);}catch(e){}}});
+  const m=MODES[id];document.getElementById("mName").textContent=m.name;
+  document.getElementById("mText").textContent=m.text;document.getElementById("mPoint").textContent=m.point;}
+document.querySelectorAll("#modes [data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+setMode(scenes[0].dataset.mode);applyPlay();
+
+// 05 NG/OK
+document.querySelectorAll("[data-cmp]").forEach(card=>{
+  const [ng,ok]=card.querySelectorAll(".tog button");
+  const set=isOk=>{card.classList.toggle("is-ok",isOk);ng.setAttribute("aria-pressed",String(!isOk));ok.setAttribute("aria-pressed",String(isOk));};
+  ng.onclick=()=>set(false);ok.onclick=()=>set(true);});
+
+// 07 ￥表示（黒＝基準、赤＝指示で増える分、薄い＝5段階の残り）
+document.querySelectorAll(".yen").forEach(y=>{const v=+y.dataset.v,a=+(y.dataset.plus||0);
+  for(let i=0;i<5;i++){const e=document.createElement("i");e.textContent="￥";if(i<v)e.className="on";else if(i<v+a)e.className="add";y.appendChild(e);}
+  y.setAttribute("aria-label",`5段階中${v+a}`);});
+</script>
+</body>
+</html>

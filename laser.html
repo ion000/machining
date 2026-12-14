@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レーザー加工｜機械加工ビジュアル図鑑｜vizmock</title>
+<meta name="description" content="レーザー切断を動きで理解する。板厚と穴径の関係、細い部分の注意点、精度とコストの目安、設計のNG→OK例。">
+<style>
+:root{
+  --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
+  --tool:#2563eb;--tool-d:#1e40af;--work:#b8c0ca;--work-d:#8a94a0;
+  --ng:#d93025;--ok:#15803d;--chip:#d97706;--fig:#eef1f5;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);line-height:1.8;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  background:var(--bg);
+  background-image:linear-gradient(rgba(37,99,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.045) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+a{color:var(--tool)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.03em;white-space:nowrap}
+.brand b{color:var(--tool)}
+.toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
+.toc a{color:var(--sub);text-decoration:none}
+.toc a:hover{color:var(--tool)}
+
+.crumb{font-size:.84rem;margin:22px 0 0}
+.crumb a{text-decoration:none}
+.hero{padding:10px 0 8px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--tool)}
+h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.2;margin:.2em 0 .3em}
+h1 small{font-size:.42em;color:var(--sub);font-weight:400;margin-left:.5em}
+.lead{max-width:680px;margin:0;color:var(--sub)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 0}
+.facts div{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--tool);border-radius:8px;padding:10px 14px}
+@media (max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.facts{grid-template-columns:1fr}}
+.facts dt{font-size:.7rem;font-family:var(--mono);letter-spacing:.1em;color:var(--sub)}
+.facts dt b{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:.78rem;letter-spacing:.04em;color:var(--ink)}
+.facts dd{margin:0;font-weight:700}
+
+section.block{margin:64px 0 0;scroll-margin-top:70px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:18px}
+.sec-head .no{font-family:var(--mono);font-size:.82rem;color:#fff;background:var(--ink);padding:1px 8px;border-radius:3px}
+.sec-head h2{margin:0;font-size:1.35rem}
+.sec-head .en{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--sub);letter-spacing:.14em}
+.note{font-size:.8rem;color:var(--sub)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+
+/* 01 stage */
+.stage-wrap{overflow:hidden}
+.modes{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--line);align-items:center}
+.modes button,.btn{appearance:none;font:inherit;font-size:.9rem;border:1.5px solid var(--line);background:#fff;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.modes button[aria-selected="true"]{background:var(--tool);border-color:var(--tool);color:#fff;font-weight:700}
+.modes .spacer{flex:1}
+#stage{display:block;width:100%;height:auto;background:#f9fafb}
+.mode-desc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border-top:1px solid var(--line)}
+.mode-desc > div{padding:16px 18px}
+.mode-desc > div + div{border-left:1px dashed var(--line);background:#fbfaf6}
+.mode-desc h3{margin:0 0 4px;font-size:1.05rem}
+.mode-desc p{margin:0;font-size:.92rem}
+.mode-desc .pt-label{font-size:.75rem;font-weight:700;color:var(--chip);letter-spacing:.08em}
+.terms{display:flex;flex-wrap:wrap;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--sub)}
+.terms b{font-family:var(--mono);color:var(--ink)}
+
+/* 02 shapes */
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.shape{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+.shape svg{width:100%;height:76px;display:block;background:var(--fig);border-radius:6px;margin-bottom:8px}
+.shape h3{margin:0;font-size:.98rem}
+.shape p{margin:2px 0 0;font-size:.82rem;color:var(--sub)}
+.mark{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1rem;color:#fff}
+.mark.good{background:var(--ok)}
+.mark.so{background:var(--chip)}
+.mark.bad{background:var(--ng)}
+
+/* 03 accuracy */
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#ece8df;font-size:.8rem}
+td.num{font-family:var(--mono)}
+.sim{padding:16px 18px}
+.sim h3{margin:0 0 2px;font-size:1.05rem}
+.ctrl{display:grid;grid-template-columns:110px 1fr 84px;align-items:center;gap:10px;margin:10px 0 0;font-size:.88rem}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--tool)}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;appearance:none;font:inherit;font-family:var(--mono);font-size:.85rem;border:1.5px solid var(--line);background:#fff;padding:3px 0;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--tool);color:#fff;border-color:var(--tool)}
+#prof{width:100%;height:auto;display:block;margin:12px 0 0;background:#f9fafb;border:1px solid var(--line);border-radius:6px}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.result div{background:#f2efe7;border-radius:8px;padding:8px 10px}
+.result small{display:block;font-size:.72rem;color:var(--sub)}
+.result b{font-family:var(--mono);font-size:1.15rem}
+.result .call b{color:var(--tool)}
+
+/* 04 gdt */
+.gdt{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gdt .item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.gdt h3{margin:0 0 4px;font-size:1rem;display:flex;gap:8px;align-items:center}
+.gdt p{margin:0;font-size:.88rem;color:var(--sub)}
+.lv{font-size:.72rem;padding:1px 8px;border-radius:999px;color:#fff}
+.lv.good{background:var(--ok)}.lv.so{background:var(--chip)}
+.chuckfig{margin:14px 0 0;padding:12px}
+.chuckfig svg{width:100%;height:auto;display:block}
+
+/* 05 ng/ok */
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.cmp .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp .head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cmp h3{margin:0;font-size:1rem}
+.tog{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.tog button{appearance:none;border:0;font:inherit;font-size:.8rem;font-weight:700;padding:3px 12px;cursor:pointer;background:#fff;color:var(--sub)}
+.tog button.ng[aria-pressed="true"]{background:var(--ng);color:#fff}
+.tog button.okb[aria-pressed="true"]{background:var(--ok);color:#fff}
+.cmp svg{display:block;width:100%;height:auto;background:#f9fafb}
+.cmp .cap{padding:10px 14px;font-size:.88rem;min-height:5.2em;border-top:4px solid var(--ng)}
+.cmp .card.is-ok .cap{border-top-color:var(--ok)}
+.cmp .card:not(.is-ok) .v-ok, .cmp .card.is-ok .v-ng{display:none}
+
+/* 06 drawing notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check{list-style:none;margin:0;padding:0}
+.check li{padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);position:relative;font-size:.92rem}
+.check li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;border:2px solid var(--tool);border-radius:3px}
+.check li b{display:block}
+.check li span{color:var(--sub);font-size:.84rem}
+.titleblock{border:2px solid var(--ink);background:var(--paper);font-size:.9rem}
+.titleblock .tb-h{border-bottom:1.5px solid var(--ink);padding:4px 12px;font-weight:700;font-size:.8rem;letter-spacing:.2em;background:#ece8df}
+.titleblock ol{margin:0;padding:12px 14px 12px 34px}
+.titleblock li{margin:0 0 6px}
+.titleblock .why{display:block;font-size:.78rem;color:var(--sub)}
+
+/* 07 cost */
+.cost-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.cost-card{padding:14px 16px}
+.cost-card h3{margin:0 0 8px;font-size:1rem}
+.yen-table{background:transparent;font-size:.86rem}
+.yen-table td{border:0;border-bottom:1px dashed var(--line);padding:8px 6px;vertical-align:middle}
+.yen-table td:first-child{font-weight:700;white-space:nowrap}
+.yen-table td:last-child{color:var(--sub);font-size:.8rem}
+.yen{display:inline-flex;gap:1px;font-family:var(--mono);font-weight:700;font-size:1.05rem;white-space:nowrap}
+.yen i{font-style:normal;color:#d8d2c6}
+.yen i.on{color:var(--ink)}
+.yen i.add{color:var(--ng)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0}
+.next a,.next div{display:block;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:var(--ink)}
+.next small{display:block;color:var(--sub);font-size:.78rem}
+.next .soon{opacity:.6}
+footer.site-foot{margin:64px 0 0;background:#111a20;color:#c3ccd4;font-size:.86rem;line-height:1.8}
+footer.site-foot .wrap{padding:26px 20px 30px}
+footer.site-foot p{margin:0}
+footer.site-foot .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0}
+footer.site-foot a{color:#9cc3ff}
+footer.site-foot a:hover{color:#fff}
+footer.site-foot .copy{color:#9aa5af}
+
+@media (max-width:760px){
+  .toc{display:none}
+  .mode-desc,.two,.notes,.next{grid-template-columns:1fr}
+  .mode-desc > div + div{border-left:0;border-top:1px dashed var(--line)}
+  .cost-grid{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:90px 1fr 70px}
+}
+
+.scene{display:block;width:100%;height:auto;background:#f9fafb}
+.scene[hidden]{display:none}
+.extra{margin:14px 0 0}
+.hero h1 ruby rt{font-size:.3em;letter-spacing:.1em}
+.hero .eyebrow{margin-bottom:6px}
+@media (max-width:760px){.yen-table td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah-tool" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker>
+<marker id="ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1c2330"/></marker>
+<marker id="ah-ng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#d93025"/></marker>
+<marker id="ah-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker>
+<pattern id="xh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,0 L8,8 M8,0 L0,8" stroke="#6b7480" stroke-width=".8"/></pattern>
+<pattern id="sand" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d8c7a3"/><circle cx="2" cy="2" r=".9" fill="#b9a47c"/><circle cx="5" cy="4.5" r=".7" fill="#c6b28a"/></pattern>
+<pattern id="powder" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#d6dbe1"/><circle cx="2.5" cy="2.5" r="1" fill="#aab3bd"/></pattern>
+</defs></svg>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">viz<b>mock</b> / 機械加工図鑑</a>
+    <nav class="toc">
+      <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">← 加工法マップ</a> ／ 研削・特殊加工</p>
+
+  <section class="hero">
+    <div class="eyebrow">LASER CUTTING</div>
+    <h1>レーザー加工<small>れーざーかこう</small></h1>
+    <p class="lead">細く絞ったレーザー光で板を溶かし、アシストガスで吹き飛ばして切る加工です。<strong>型がいらないので、1枚からでも複雑な外形をすぐ切れます</strong>。板金部品の展開形状の切り出しによく使います。</p>
+    <dl class="facts"><div><dt><b>使う機械</b> / MACHINE</dt><dd>ファイバーレーザー加工機など</dd></div><div><dt><b>得意な形</b> / GOOD AT</dt><dd>薄〜中板の外形・穴</dd></div><div><dt><b>寸法精度</b> / ACCURACY</dt><dd>±0.1mm 程度（薄板）</dd></div><div><dt><b>切断面</b> / SURFACE</dt><dd>すじ状の跡・わずかなテーパ</dd></div></dl>
+  </section>
+
+  <section class="block" id="motion">
+    <div class="sec-head"><span class="no">01</span><h2>動きで見る</h2><span class="en">MOTION</span></div>
+    <div class="panel stage-wrap">
+      <div class="modes" role="tablist" id="modes"><button role="tab" data-mode="top" aria-selected="true">輪郭の切断</button><button role="tab" data-mode="side" aria-selected="false">切断のしくみ</button><span class="spacer"></span><button class="btn" id="play" aria-label="一時停止">❚❚ 停止</button></div>
+      <div id="scenes"><svg class="scene" data-mode="top" viewBox="0 0 800 340" role="img" aria-label="輪郭の切断のアニメーション"><text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">上から見た図</text>
+<rect x="170" y="50" width="460" height="250" rx="3" fill="#b8c0ca"/>
+<path d="M250,90 L550,90 L550,150 L470,150 L470,260 L330,260 L330,150 L250,150 L250,90" fill="none" stroke="#4b5563" stroke-width="3" stroke-dasharray="940" stroke-dashoffset="940"><animate attributeName="stroke-dashoffset" values="940;0;0;0" dur="6s" keyTimes="0;.7;.95;1" repeatCount="indefinite"/></path>
+<circle cx="290" cy="120" r="13" fill="none" stroke="#4b5563" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" dur="6s" keyTimes="0;0.74;0.75;.95;1" repeatCount="indefinite"/></circle><circle cx="510" cy="120" r="13" fill="none" stroke="#4b5563" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" dur="6s" keyTimes="0;0.8;0.81;.95;1" repeatCount="indefinite"/></circle><circle cx="400" cy="215" r="13" fill="none" stroke="#4b5563" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" dur="6s" keyTimes="0;0.86;0.87;.95;1" repeatCount="indefinite"/></circle>
+<g><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="M250,90 L550,90 L550,150 L470,150 L470,260 L330,260 L330,150 L250,150 L250,90"/>
+  <circle r="16" fill="#f97316" opacity=".35"><animate attributeName="r" values="12;18;12" dur=".25s" repeatCount="indefinite"/></circle><circle r="7" fill="#2563eb"/></g>
+<text x="170" y="326" font-size="12" fill="#5b6472" text-anchor="start">青い点＝ノズル（レーザーの焦点）。外形を一筆書きで切ったあと、穴を切る</text></svg><svg class="scene" data-mode="side" viewBox="0 0 800 340" role="img" aria-label="切断のしくみのアニメーション" hidden><text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">断面図（切断の進む方向を横から）</text>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;-240 0;0 0" dur="6s" repeatCount="indefinite"/><rect x="160" y="200" width="600" height="28" fill="#b8c0ca"/></g>
+<polygon points="370,80 430,80 412,178 388,178" fill="#2563eb"/><rect x="380" y="40" width="40" height="40" fill="#1e40af"/>
+<line x1="400" y1="178" x2="400" y2="232" stroke="#f97316" stroke-width="6"><animate attributeName="opacity" values="1;.6;1" dur=".15s" repeatCount="indefinite"/></line>
+<line x1="400" y1="230" x2="390" y2="280" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"><animate attributeName="opacity" values="1;0;1" dur="0.2s" begin="-0s" repeatCount="indefinite"/></line><line x1="400" y1="230" x2="412" y2="290" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"><animate attributeName="opacity" values="1;0;1" dur="0.25s" begin="-0.08s" repeatCount="indefinite"/></line><line x1="400" y1="230" x2="376" y2="274" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"><animate attributeName="opacity" values="1;0;1" dur="0.22s" begin="-0.12s" repeatCount="indefinite"/></line><line x1="400" y1="230" x2="428" y2="278" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"><animate attributeName="opacity" values="1;0;1" dur="0.18s" begin="-0.05s" repeatCount="indefinite"/></line>
+<line x1="440" y1="130" x2="410" y2="170" stroke="#1c2330" stroke-width="1.5" marker-end="url(#ah-ink)" /><text x="448" y="128" font-size="13" fill="#1c2330" text-anchor="start">アシストガス</text>
+<text x="440" y="300" font-size="13" fill="#5b6472" text-anchor="start">溶けた金属をガスで下へ吹き飛ばす</text><text x="170" y="190" font-size="13" fill="#1c2330" text-anchor="start">工作物（板）</text></svg></div>
+      <div class="mode-desc">
+        <div><h3 id="mName"></h3><p id="mText"></p></div>
+        <div><div class="pt-label">設計のポイント</div><p id="mPoint"></p></div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="block" id="shapes">
+    <div class="sec-head"><span class="no">02</span><h2>得意な形・苦手な形</h2><span class="en">GOOD / BAD SHAPES</span></div>
+    <div class="shapes"><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><path d="M10,50 V20 L30,10 H70 L80,22 H110 V50 Z" fill="#b8c0ca" stroke="#5b6472"/></svg><h3>薄板の複雑な外形</h3><p>型なしで、どんな輪郭でも切れます。</p></div><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><rect x="10" y="10" width="100" height="40" fill="#b8c0ca" stroke="#5b6472"/><circle cx="35" cy="30" r="9" fill="#eef1f5" stroke="#5b6472"/><rect x="62" y="20" width="30" height="20" rx="4" fill="#eef1f5" stroke="#5b6472"/></svg><h3>穴・切り欠き</h3><p>板厚以上の直径なら、穴もきれいに切れます。</p></div><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><path d="M30,8 H90 V22 H110 V38 H90 V52 H30 V38 H10 V22 H30 Z" fill="#b8c0ca" stroke="#5b6472"/><path d="M30,22 V38 M90,22 V38" stroke="#5b6472" stroke-dasharray="3 2"/></svg><h3>板金の展開形状</h3><p>曲げ前の平らな形を切り出します。</p></div><div class="shape"><span class="mark so">△</span><svg viewBox="0 0 120 60"><rect x="10" y="10" width="100" height="40" fill="#b8c0ca" stroke="#5b6472"/><circle cx="35" cy="30" r="3" fill="#eef1f5" stroke="#d93025"/><circle cx="60" cy="30" r="3" fill="#eef1f5" stroke="#d93025"/><circle cx="85" cy="30" r="3" fill="#eef1f5" stroke="#d93025"/></svg><h3>板厚より小さい穴</h3><p>穴の形がくずれやすくなります。→ ドリルで追加工</p></div><div class="shape"><span class="mark so">△</span><svg viewBox="0 0 120 60"><polygon points="20,10 100,10 104,50 16,50" fill="#b8c0ca" stroke="#5b6472"/></svg><h3>厚板</h3><p>切断面のテーパ・粗さ・熱の影響が大きくなります。</p></div><div class="shape"><span class="mark bad">×</span><svg viewBox="0 0 120 60"><rect x="10" y="10" width="100" height="40" fill="#b8c0ca" stroke="#5b6472"/><circle cx="60" cy="30" r="12" fill="#eef1f5" stroke="#d93025"/><text x="60" y="34" font-size="11" fill="#d93025" text-anchor="middle">H7</text></svg><h3>はめあい穴（H7など）</h3><p>切断のままでは精度が足りません。→ リーマで追加工</p></div></div>
+  </section>
+
+  <section class="block" id="accuracy">
+    <div class="sec-head"><span class="no">03</span><h2>精度と切断面の目安</h2><span class="en">ACCURACY</span></div>
+    <table><thead><tr><th>板厚</th><th>寸法精度の目安</th><th>切断面</th></tr></thead><tbody><tr><td>〜3mm（薄板）</td><td>±0.05〜0.1mm</td><td>きれい・テーパはほぼなし</td></tr><tr><td>3〜12mm（中板）</td><td>±0.1〜0.2mm</td><td>すじ状の跡が目立つ</td></tr><tr><td>12mm〜（厚板）</td><td>±0.2mm〜</td><td>テーパ・粗さ・熱影響が大きい</td></tr></tbody></table><p class="note">材料（鋼・ステンレス・アルミ）と機械の出力で変わる目安です。精度が必要な穴や面は、切断後に機械加工で仕上げます。</p>
+  </section>
+
+  <section class="block" id="gdt">
+    <div class="sec-head"><span class="no">04</span><h2>幾何公差との相性</h2><span class="en">GD&amp;T</span></div>
+    <div class="gdt"><div class="item"><h3>輪郭・穴の位置 <span class="lv good">得意</span></h3><p>同じ板の中の形状どうしの位置は、プログラムで正確に決まります。</p></div><div class="item"><h3>切断面の直角度 <span class="lv so">注意</span></h3><p>厚い板ほど、切り口に小さなテーパがつきます。</p></div><div class="item"><h3>平面度（熱ひずみ） <span class="lv so">注意</span></h3><p>切断の熱で薄くて長い部品は反ることがあります。</p></div></div>
+    <p class="note">幾何公差の意味と図示方法は <a class="js-link-kikakousa" href="#">幾何公差ビジュアル図鑑</a> へ。</p>
+  </section>
+
+  <section class="block" id="ngok">
+    <div class="sec-head"><span class="no">05</span><h2>設計 NG → OK</h2><span class="en">DESIGN FOR MANUFACTURING</span></div>
+    <div class="cmp"><div class="card" data-cmp>
+        <div class="head"><h3>穴は板厚以上の直径に</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
+        <svg viewBox="0 0 300 150"><g class="v-ng"><rect x="30" y="25" width="240" height="90" fill="#b8c0ca" stroke="#5b6472"/><circle cx="80" cy="70" r="4" fill="#eef1f5" stroke="#d93025" stroke-width="2"/><circle cx="130" cy="70" r="4" fill="#eef1f5" stroke="#d93025" stroke-width="2"/><circle cx="180" cy="70" r="4" fill="#eef1f5" stroke="#d93025" stroke-width="2"/><circle cx="230" cy="70" r="4" fill="#eef1f5" stroke="#d93025" stroke-width="2"/><text x="150" y="142" font-size="12" fill="#d93025" text-anchor="middle">板厚6mmにφ3の穴</text></g><g class="v-ok"><rect x="30" y="25" width="240" height="90" fill="#b8c0ca" stroke="#5b6472"/><circle cx="80" cy="70" r="11" fill="#eef1f5" stroke="#15803d" stroke-width="2"/><circle cx="130" cy="70" r="11" fill="#eef1f5" stroke="#15803d" stroke-width="2"/><circle cx="180" cy="70" r="11" fill="#eef1f5" stroke="#15803d" stroke-width="2"/><circle cx="230" cy="70" r="11" fill="#eef1f5" stroke="#15803d" stroke-width="2"/><text x="150" y="142" font-size="12" fill="#15803d" text-anchor="middle">穴径を板厚以上に（小さい穴はドリル）</text></g></svg>
+        <div class="cap"><span class="v-ng">板厚より小さい穴は、熱がこもって形がくずれたり、ドロス（溶けた金属のかたまり）が残ったりします。</span><span class="v-ok">レーザーで切る穴は、直径を板厚以上にするのが目安です。小さい穴が必要なら、下穴だけ切ってドリルで仕上げます。</span></div></div><div class="card" data-cmp>
+        <div class="head"><h3>細すぎる部分を作らない</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
+        <svg viewBox="0 0 300 150"><g class="v-ng"><path d="M30,120 V30 H50 V100 H60 V30 H80 V100 H90 V30 H110 V100 H120 V30 H140 V120 Z" fill="#b8c0ca" stroke="#d93025" stroke-width="2"/><text x="160" y="80" font-size="12" fill="#d93025" text-anchor="start">板厚より細い歯</text><text x="160" y="96" font-size="12" fill="#d93025" text-anchor="start">→ 熱で溶ける・反る</text></g><g class="v-ok"><path d="M30,120 V30 H60 V90 H80 V30 H110 V90 H130 V30 H160 V120 Z" fill="#b8c0ca" stroke="#15803d" stroke-width="2"/><text x="180" y="80" font-size="12" fill="#15803d" text-anchor="start">幅を板厚以上に</text></g></svg>
+        <div class="cap"><span class="v-ng">板厚より細い部分や細長い突起は、切断の熱で溶けたり、反ったりします。</span><span class="v-ok">細い部分の幅は板厚以上にし、熱がこもらない形にします。</span></div></div></div>
+  </section>
+
+  <section class="block" id="drawing">
+    <div class="sec-head"><span class="no">06</span><h2>図面で決めておくこと</h2><span class="en">DRAWING NOTES</span></div>
+    <div class="notes">
+      <ul class="check"><li><b>板厚と材質</b><span>切断条件と精度がこれで決まります。</span></li><li><b>切断面のままでよいか</b><span>仕上げが必要な面を区別します。</span></li><li><b>穴径と板厚</b><span>小さい穴はドリルなど追加工にします。</span></li><li><b>ドロス・バリ</b><span>除去の要否を指示します。</span></li><li><b>熱の影響</b><span>焼入れ部品や熱に弱い部品は避けます。</span></li></ul>
+      <div class="titleblock"><div class="tb-h">注記の例</div><ol><li>外形・穴はレーザー切断とする。切断面の仕上げは不要。<span class="why">← 切断面のままでよいことを伝える</span></li><li>ドロス・バリは除去のこと。<span class="why">← 組立・安全のため</span></li><li>φ6H7は切断後リーマ仕上げとする。<span class="why">← 精度穴は追加工</span></li></ol></div>
+    </div>
+  </section>
+
+  <section class="block" id="cost">
+    <div class="sec-head"><span class="no">07</span><h2>コストの目安</h2><span class="en">COST</span></div>
+    <p class="note" style="margin-top:0">￥の数はコストの相対的な目安です（多いほど高い）。板厚3mmの鋼板ブラケット（展開形状）を例にしています。右の表の<span style="color:var(--ng);font-weight:700">赤い￥</span>は、その指示で増える分です。</p>
+    <div class="cost-grid">
+      <div class="panel cost-card"><h3>個数で1個あたりの値段が変わる</h3><table class="yen-table"><tr><td>1個（試作）</td><td><span class="yen" data-v="2"></span></td><td>型がいらないので、1個でも安い</td></tr><tr><td>10個</td><td><span class="yen" data-v="2"></span></td><td>1枚の板に並べて切れる</td></tr><tr><td>100個</td><td><span class="yen" data-v="1"></span></td><td>板取りを工夫して材料のムダを減らせる</td></tr><tr><td>1,000個以上</td><td><span class="yen" data-v="1"></span></td><td>量産ではプレスの抜き型が安くなることも</td></tr></table></div>
+      <div class="panel cost-card"><h3>図面の指示で値段が上がるもの</h3><table class="yen-table"><tr><td>基準：単純な外形</td><td><span class="yen" data-v="1"></span></td><td>切断長さが短い</td></tr><tr><td>穴・切り欠きが多い</td><td><span class="yen" data-v="1" data-plus="1"></span></td><td>切断長さと穴あけ回数が増える</td></tr><tr><td>厚板</td><td><span class="yen" data-v="1" data-plus="1"></span></td><td>切る速度が遅くなる</td></tr><tr><td>精度穴の追加工</td><td><span class="yen" data-v="1" data-plus="1"></span></td><td>リーマ・タップの工程が増える</td></tr></table></div>
+    </div>
+    <p class="note">値段は「切断長さ」と「穴の数」でほぼ決まります。材料費は、1枚の板からどれだけ取れるか（板取り）で変わります。</p>
+  </section>
+
+  <nav class="next"><a href="wire-edm.html"><small>← 前の図鑑</small>ワイヤ放電加工</a><a href="finishing.html"><small>次の図鑑 →</small>精密仕上げ</a></nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>JIS B 0401（はめあい）・JIS B 0405（普通公差）・JIS B 0601（表面粗さ）などの考え方に沿った、設計のための目安です。精度・粗さ・コストは一般的な例で、材料や機械、加工先によって変わります。実務では最新の規格と社内基準、加工先の見解を確認してください。</p>
+    <nav class="foot-links">
+      <a href="https://vizmock.com/contact/index.html?site=kakou">お問い合わせ</a>
+      <a href="https://vizmock.com/profile/index.html">プロフィール</a>
+      <a href="https://vizmock.com/index.html">vizmock トップ</a>
+    </nav>
+    <p class="copy">© 2026 Kazuki Suzawa. All rights reserved. 本サイトの文章・図・プログラムの無断転載・複製を禁じます。</p>
+  </div>
+</footer>
+
+<script>
+const LINKS = { kikakousa:"https://vizmock.com/kikakousa/", arasa:"https://vizmock.com/arasa/" };
+document.querySelectorAll(".js-link-kikakousa").forEach(a=>a.href=LINKS.kikakousa);
+document.querySelectorAll(".js-link-arasa").forEach(a=>a.href=LINKS.arasa);
+
+// 01 動き：モード切り替えと再生・停止（SVGのSMILアニメーション）
+const MODES = {"top": {"name": "輪郭の切断", "text": "ノズルがプログラムどおりに動き、外形と穴を切っていきます。型が不要なので、図面のデータからすぐに加工できます。", "point": "切断幅（カーフ）は0.1〜0.3mm程度です。細かい溝やすき間は、この幅より広くないと切れません。"}, "side": {"name": "切断のしくみ", "text": "レーザーで板を局所的に溶かし、ノズルから吹き出すアシストガス（窒素・酸素など）で溶けた金属を下へ飛ばしながら切り進みます。", "point": "熱で切るので、切り口の近くは熱の影響を受けます。焼入れした部品や、熱で反りやすい薄くて長い形は注意が必要です。"}};
+const scenes=[...document.querySelectorAll("#scenes .scene")];
+const playBtn=document.getElementById("play");
+let playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function applyPlay(){scenes.forEach(s=>{try{playing?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});
+  playBtn.textContent=playing?"❚❚ 停止":"▶ 再生";playBtn.setAttribute("aria-label",playing?"一時停止":"再生");}
+playBtn.onclick=()=>{playing=!playing;applyPlay();};
+function setMode(id){
+  document.querySelectorAll("#modes [data-mode]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.mode===id)));
+  scenes.forEach(s=>{const on=s.dataset.mode===id;s.toggleAttribute("hidden",!on);if(on){try{s.setCurrentTime(0);}catch(e){}}});
+  const m=MODES[id];document.getElementById("mName").textContent=m.name;
+  document.getElementById("mText").textContent=m.text;document.getElementById("mPoint").textContent=m.point;}
+document.querySelectorAll("#modes [data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+setMode(scenes[0].dataset.mode);applyPlay();
+
+// 05 NG/OK
+document.querySelectorAll("[data-cmp]").forEach(card=>{
+  const [ng,ok]=card.querySelectorAll(".tog button");
+  const set=isOk=>{card.classList.toggle("is-ok",isOk);ng.setAttribute("aria-pressed",String(!isOk));ok.setAttribute("aria-pressed",String(isOk));};
+  ng.onclick=()=>set(false);ok.onclick=()=>set(true);});
+
+// 07 ￥表示（黒＝基準、赤＝指示で増える分、薄い＝5段階の残り）
+document.querySelectorAll(".yen").forEach(y=>{const v=+y.dataset.v,a=+(y.dataset.plus||0);
+  for(let i=0;i<5;i++){const e=document.createElement("i");e.textContent="￥";if(i<v)e.className="on";else if(i<v+a)e.className="add";y.appendChild(e);}
+  y.setAttribute("aria-label",`5段階中${v+a}`);});
+</script>
+</body>
+</html>

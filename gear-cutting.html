@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歯切り｜機械加工ビジュアル図鑑｜vizmock</title>
+<meta name="description" content="歯切り（ホブ切り・ギヤシェーピング）を動きで理解する。歯車の図面に必要な要目表、段との逃げ、精度とコストの目安。">
+<style>
+:root{
+  --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
+  --tool:#2563eb;--tool-d:#1e40af;--work:#b8c0ca;--work-d:#8a94a0;
+  --ng:#d93025;--ok:#15803d;--chip:#d97706;--fig:#eef1f5;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);line-height:1.8;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  background:var(--bg);
+  background-image:linear-gradient(rgba(37,99,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.045) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+a{color:var(--tool)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.03em;white-space:nowrap}
+.brand b{color:var(--tool)}
+.toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
+.toc a{color:var(--sub);text-decoration:none}
+.toc a:hover{color:var(--tool)}
+
+.crumb{font-size:.84rem;margin:22px 0 0}
+.crumb a{text-decoration:none}
+.hero{padding:10px 0 8px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--tool)}
+h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.2;margin:.2em 0 .3em}
+h1 small{font-size:.42em;color:var(--sub);font-weight:400;margin-left:.5em}
+.lead{max-width:680px;margin:0;color:var(--sub)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 0}
+.facts div{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--tool);border-radius:8px;padding:10px 14px}
+@media (max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.facts{grid-template-columns:1fr}}
+.facts dt{font-size:.7rem;font-family:var(--mono);letter-spacing:.1em;color:var(--sub)}
+.facts dt b{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:.78rem;letter-spacing:.04em;color:var(--ink)}
+.facts dd{margin:0;font-weight:700}
+
+section.block{margin:64px 0 0;scroll-margin-top:70px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:18px}
+.sec-head .no{font-family:var(--mono);font-size:.82rem;color:#fff;background:var(--ink);padding:1px 8px;border-radius:3px}
+.sec-head h2{margin:0;font-size:1.35rem}
+.sec-head .en{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--sub);letter-spacing:.14em}
+.note{font-size:.8rem;color:var(--sub)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+
+/* 01 stage */
+.stage-wrap{overflow:hidden}
+.modes{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--line);align-items:center}
+.modes button,.btn{appearance:none;font:inherit;font-size:.9rem;border:1.5px solid var(--line);background:#fff;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.modes button[aria-selected="true"]{background:var(--tool);border-color:var(--tool);color:#fff;font-weight:700}
+.modes .spacer{flex:1}
+#stage{display:block;width:100%;height:auto;background:#f9fafb}
+.mode-desc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border-top:1px solid var(--line)}
+.mode-desc > div{padding:16px 18px}
+.mode-desc > div + div{border-left:1px dashed var(--line);background:#fbfaf6}
+.mode-desc h3{margin:0 0 4px;font-size:1.05rem}
+.mode-desc p{margin:0;font-size:.92rem}
+.mode-desc .pt-label{font-size:.75rem;font-weight:700;color:var(--chip);letter-spacing:.08em}
+.terms{display:flex;flex-wrap:wrap;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--sub)}
+.terms b{font-family:var(--mono);color:var(--ink)}
+
+/* 02 shapes */
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.shape{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+.shape svg{width:100%;height:76px;display:block;background:var(--fig);border-radius:6px;margin-bottom:8px}
+.shape h3{margin:0;font-size:.98rem}
+.shape p{margin:2px 0 0;font-size:.82rem;color:var(--sub)}
+.mark{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1rem;color:#fff}
+.mark.good{background:var(--ok)}
+.mark.so{background:var(--chip)}
+.mark.bad{background:var(--ng)}
+
+/* 03 accuracy */
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#ece8df;font-size:.8rem}
+td.num{font-family:var(--mono)}
+.sim{padding:16px 18px}
+.sim h3{margin:0 0 2px;font-size:1.05rem}
+.ctrl{display:grid;grid-template-columns:110px 1fr 84px;align-items:center;gap:10px;margin:10px 0 0;font-size:.88rem}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--tool)}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;appearance:none;font:inherit;font-family:var(--mono);font-size:.85rem;border:1.5px solid var(--line);background:#fff;padding:3px 0;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--tool);color:#fff;border-color:var(--tool)}
+#prof{width:100%;height:auto;display:block;margin:12px 0 0;background:#f9fafb;border:1px solid var(--line);border-radius:6px}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.result div{background:#f2efe7;border-radius:8px;padding:8px 10px}
+.result small{display:block;font-size:.72rem;color:var(--sub)}
+.result b{font-family:var(--mono);font-size:1.15rem}
+.result .call b{color:var(--tool)}
+
+/* 04 gdt */
+.gdt{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gdt .item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.gdt h3{margin:0 0 4px;font-size:1rem;display:flex;gap:8px;align-items:center}
+.gdt p{margin:0;font-size:.88rem;color:var(--sub)}
+.lv{font-size:.72rem;padding:1px 8px;border-radius:999px;color:#fff}
+.lv.good{background:var(--ok)}.lv.so{background:var(--chip)}
+.chuckfig{margin:14px 0 0;padding:12px}
+.chuckfig svg{width:100%;height:auto;display:block}
+
+/* 05 ng/ok */
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.cmp .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp .head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cmp h3{margin:0;font-size:1rem}
+.tog{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.tog button{appearance:none;border:0;font:inherit;font-size:.8rem;font-weight:700;padding:3px 12px;cursor:pointer;background:#fff;color:var(--sub)}
+.tog button.ng[aria-pressed="true"]{background:var(--ng);color:#fff}
+.tog button.okb[aria-pressed="true"]{background:var(--ok);color:#fff}
+.cmp svg{display:block;width:100%;height:auto;background:#f9fafb}
+.cmp .cap{padding:10px 14px;font-size:.88rem;min-height:5.2em;border-top:4px solid var(--ng)}
+.cmp .card.is-ok .cap{border-top-color:var(--ok)}
+.cmp .card:not(.is-ok) .v-ok, .cmp .card.is-ok .v-ng{display:none}
+
+/* 06 drawing notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check{list-style:none;margin:0;padding:0}
+.check li{padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);position:relative;font-size:.92rem}
+.check li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;border:2px solid var(--tool);border-radius:3px}
+.check li b{display:block}
+.check li span{color:var(--sub);font-size:.84rem}
+.titleblock{border:2px solid var(--ink);background:var(--paper);font-size:.9rem}
+.titleblock .tb-h{border-bottom:1.5px solid var(--ink);padding:4px 12px;font-weight:700;font-size:.8rem;letter-spacing:.2em;background:#ece8df}
+.titleblock ol{margin:0;padding:12px 14px 12px 34px}
+.titleblock li{margin:0 0 6px}
+.titleblock .why{display:block;font-size:.78rem;color:var(--sub)}
+
+/* 07 cost */
+.cost-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.cost-card{padding:14px 16px}
+.cost-card h3{margin:0 0 8px;font-size:1rem}
+.yen-table{background:transparent;font-size:.86rem}
+.yen-table td{border:0;border-bottom:1px dashed var(--line);padding:8px 6px;vertical-align:middle}
+.yen-table td:first-child{font-weight:700;white-space:nowrap}
+.yen-table td:last-child{color:var(--sub);font-size:.8rem}
+.yen{display:inline-flex;gap:1px;font-family:var(--mono);font-weight:700;font-size:1.05rem;white-space:nowrap}
+.yen i{font-style:normal;color:#d8d2c6}
+.yen i.on{color:var(--ink)}
+.yen i.add{color:var(--ng)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0}
+.next a,.next div{display:block;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:var(--ink)}
+.next small{display:block;color:var(--sub);font-size:.78rem}
+.next .soon{opacity:.6}
+footer.site-foot{margin:64px 0 0;background:#111a20;color:#c3ccd4;font-size:.86rem;line-height:1.8}
+footer.site-foot .wrap{padding:26px 20px 30px}
+footer.site-foot p{margin:0}
+footer.site-foot .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0}
+footer.site-foot a{color:#9cc3ff}
+footer.site-foot a:hover{color:#fff}
+footer.site-foot .copy{color:#9aa5af}
+
+@media (max-width:760px){
+  .toc{display:none}
+  .mode-desc,.two,.notes,.next{grid-template-columns:1fr}
+  .mode-desc > div + div{border-left:0;border-top:1px dashed var(--line)}
+  .cost-grid{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:90px 1fr 70px}
+}
+
+.scene{display:block;width:100%;height:auto;background:#f9fafb}
+.scene[hidden]{display:none}
+.extra{margin:14px 0 0}
+.hero h1 ruby rt{font-size:.3em;letter-spacing:.1em}
+.hero .eyebrow{margin-bottom:6px}
+@media (max-width:760px){.yen-table td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah-tool" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker>
+<marker id="ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1c2330"/></marker>
+<marker id="ah-ng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#d93025"/></marker>
+<marker id="ah-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker>
+<pattern id="xh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,0 L8,8 M8,0 L0,8" stroke="#6b7480" stroke-width=".8"/></pattern>
+<pattern id="sand" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d8c7a3"/><circle cx="2" cy="2" r=".9" fill="#b9a47c"/><circle cx="5" cy="4.5" r=".7" fill="#c6b28a"/></pattern>
+<pattern id="powder" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#d6dbe1"/><circle cx="2.5" cy="2.5" r="1" fill="#aab3bd"/></pattern>
+</defs></svg>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">viz<b>mock</b> / 機械加工図鑑</a>
+    <nav class="toc">
+      <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">← 加工法マップ</a> ／ 切削加工</p>
+
+  <section class="hero">
+    <div class="eyebrow">GEAR CUTTING</div>
+    <h1>歯切り<small>はぎり</small></h1>
+    <p class="lead">歯車の歯を、ホブやピニオンカッターなどの専用工具で削り出す加工です。歯の形は工具で決まるので、<strong>図面には歯の絵ではなく「要目表」で歯車の仕様を書く</strong>のが基本です。</p>
+    <dl class="facts"><div><dt><b>使う機械</b> / MACHINE</dt><dd>ホブ盤・ギヤシェーパ・歯車研削盤</dd></div><div><dt><b>得意な形</b> / GOOD AT</dt><dd>平歯車・はすば歯車・スプライン</dd></div><div><dt><b>精度</b> / ACCURACY</dt><dd>JIS B 1702 の精度等級で指示</dd></div><div><dt><b>表面粗さ</b> / ROUGHNESS</dt><dd>Ra 1.6〜3.2 程度（ホブ切り）</dd></div></dl>
+  </section>
+
+  <section class="block" id="motion">
+    <div class="sec-head"><span class="no">01</span><h2>動きで見る</h2><span class="en">MOTION</span></div>
+    <div class="panel stage-wrap">
+      <div class="modes" role="tablist" id="modes"><button role="tab" data-mode="hob" aria-selected="true">ホブ切り</button><button role="tab" data-mode="shaper" aria-selected="false">ギヤシェーピング</button><span class="spacer"></span><button class="btn" id="play" aria-label="一時停止">❚❚ 停止</button></div>
+      <div id="scenes"><svg class="scene" data-mode="hob" viewBox="0 0 800 340" role="img" aria-label="ホブ切りのアニメーション"><defs><clipPath id="hclip"><rect x="260" y="70" width="280" height="44" rx="6"/></clipPath></defs>
+<g><animateTransform attributeName="transform" type="rotate" from="0 400 222" to="360 400 222" dur="24s" repeatCount="indefinite"/><path d="M483.8,216.4 L497.9,218.3 L497.9,225.7 L483.8,227.6 L483.1,233.9 L496.6,238.7 L495.0,246.0 L480.8,244.9 L478.9,251.0 L491.0,258.5 L488.0,265.2 L474.3,261.2 L471.1,266.7 L481.4,276.6 L477.1,282.6 L464.5,275.8 L460.3,280.5 L468.3,292.3 L462.8,297.2 L451.9,288.0 L446.8,291.8 L452.2,305.0 L445.8,308.7 L437.0,297.4 L431.2,300.0 L433.8,314.0 L426.7,316.3 L420.5,303.4 L414.4,304.8 L413.9,319.0 L406.6,319.8 L403.2,305.9 L396.8,305.9 L393.4,319.8 L386.1,319.0 L385.6,304.8 L379.5,303.4 L373.3,316.3 L366.2,314.0 L368.8,300.0 L363.0,297.4 L354.2,308.7 L347.8,305.0 L353.2,291.8 L348.1,288.0 L337.2,297.2 L331.7,292.3 L339.7,280.5 L335.5,275.8 L322.9,282.6 L318.6,276.6 L328.9,266.7 L325.7,261.2 L312.0,265.2 L309.0,258.5 L321.1,251.0 L319.2,244.9 L305.0,246.0 L303.4,238.7 L316.9,233.9 L316.2,227.6 L302.1,225.7 L302.1,218.3 L316.2,216.4 L316.9,210.1 L303.4,205.3 L305.0,198.0 L319.2,199.1 L321.1,193.0 L309.0,185.5 L312.0,178.8 L325.7,182.8 L328.9,177.3 L318.6,167.4 L322.9,161.4 L335.5,168.2 L339.7,163.5 L331.7,151.7 L337.2,146.8 L348.1,156.0 L353.2,152.2 L347.8,139.0 L354.2,135.3 L363.0,146.6 L368.8,144.0 L366.2,130.0 L373.3,127.7 L379.5,140.6 L385.6,139.2 L386.1,125.0 L393.4,124.2 L396.8,138.1 L403.2,138.1 L406.6,124.2 L413.9,125.0 L414.4,139.2 L420.5,140.6 L426.7,127.7 L433.8,130.0 L431.2,144.0 L437.0,146.6 L445.8,135.3 L452.2,139.0 L446.8,152.2 L451.9,156.0 L462.8,146.8 L468.3,151.7 L460.3,163.5 L464.5,168.2 L477.1,161.4 L481.4,167.4 L471.1,177.3 L474.3,182.8 L488.0,178.8 L491.0,185.5 L478.9,193.0 L480.8,199.1 L495.0,198.0 L496.6,205.3 L483.1,210.1 Z" fill="#b8c0ca" stroke="#8a94a0"/><circle cx="400" cy="222" r="22" fill="#f9fafb" stroke="#8a94a0"/></g>
+<g transform="rotate(-4 400 92)">
+  <rect x="220" y="84" width="40" height="16" fill="#1e40af"/><rect x="540" y="84" width="40" height="16" fill="#1e40af"/>
+  <rect x="260" y="70" width="280" height="44" rx="6" fill="#2563eb"/>
+  <g clip-path="url(#hclip)" stroke="#bfdbfe" stroke-width="4"><g><animateTransform attributeName="transform" type="translate" values="0 0;18 0" dur=".35s" repeatCount="indefinite"/><line x1="240" y1="116" x2="252" y2="68"/><line x1="258" y1="116" x2="270" y2="68"/><line x1="276" y1="116" x2="288" y2="68"/><line x1="294" y1="116" x2="306" y2="68"/><line x1="312" y1="116" x2="324" y2="68"/><line x1="330" y1="116" x2="342" y2="68"/><line x1="348" y1="116" x2="360" y2="68"/><line x1="366" y1="116" x2="378" y2="68"/><line x1="384" y1="116" x2="396" y2="68"/><line x1="402" y1="116" x2="414" y2="68"/><line x1="420" y1="116" x2="432" y2="68"/><line x1="438" y1="116" x2="450" y2="68"/><line x1="456" y1="116" x2="468" y2="68"/><line x1="474" y1="116" x2="486" y2="68"/><line x1="492" y1="116" x2="504" y2="68"/><line x1="510" y1="116" x2="522" y2="68"/><line x1="528" y1="116" x2="540" y2="68"/><line x1="546" y1="116" x2="558" y2="68"/></g></g>
+</g>
+<line x1="400" y1="124" x2="386.1" y2="116.0" stroke="#d97706" stroke-width="2" stroke-linecap="round"><animate attributeName="opacity" values="1;0;1" dur=".25s" begin="-0.00s" repeatCount="indefinite"/></line><line x1="400" y1="124" x2="400.0" y2="108.0" stroke="#d97706" stroke-width="2" stroke-linecap="round"><animate attributeName="opacity" values="1;0;1" dur=".25s" begin="-0.08s" repeatCount="indefinite"/></line><line x1="400" y1="124" x2="413.9" y2="116.0" stroke="#d97706" stroke-width="2" stroke-linecap="round"><animate attributeName="opacity" values="1;0;1" dur=".25s" begin="-0.16s" repeatCount="indefinite"/></line>
+<text x="560" y="70" font-size="13" fill="#1e40af" text-anchor="start">ホブ（ねじ状の刃物）</text><text x="500" y="300" font-size="13" fill="#1c2330" text-anchor="start">歯車の素材</text>
+<text x="20" y="30" font-size="13" fill="#5b6472" text-anchor="start">ホブと素材が、かみ合う歯車のように同期して回りながら歯を削る</text></svg><svg class="scene" data-mode="shaper" viewBox="0 0 800 340" role="img" aria-label="ギヤシェーピングのアニメーション" hidden>
+<g><animateTransform attributeName="transform" type="rotate" from="0 300 185" to="360 300 185" dur="13s" repeatCount="indefinite"/><path d="M377.8,179.0 L389.9,181.1 L389.9,188.9 L377.8,191.0 L376.9,197.8 L388.2,202.7 L386.4,210.3 L374.1,209.5 L371.7,215.8 L381.4,223.3 L377.8,230.3 L366.1,226.5 L362.2,232.1 L369.9,241.7 L364.7,247.6 L354.2,241.1 L349.1,245.6 L354.3,256.8 L347.9,261.2 L339.2,252.4 L333.2,255.6 L335.5,267.7 L328.2,270.5 L321.9,259.9 L315.4,261.5 L314.7,273.8 L307.0,274.7 L303.4,262.9 L296.6,262.9 L293.0,274.7 L285.3,273.8 L284.6,261.5 L278.1,259.9 L271.8,270.5 L264.5,267.7 L266.8,255.6 L260.8,252.4 L252.1,261.2 L245.7,256.8 L250.9,245.6 L245.8,241.1 L235.3,247.6 L230.1,241.7 L237.8,232.1 L233.9,226.5 L222.2,230.3 L218.6,223.3 L228.3,215.8 L225.9,209.5 L213.6,210.3 L211.8,202.7 L223.1,197.8 L222.2,191.0 L210.1,188.9 L210.1,181.1 L222.2,179.0 L223.1,172.2 L211.8,167.3 L213.6,159.7 L225.9,160.5 L228.3,154.2 L218.6,146.7 L222.2,139.7 L233.9,143.5 L237.8,137.9 L230.1,128.3 L235.3,122.4 L245.8,128.9 L250.9,124.4 L245.7,113.2 L252.1,108.8 L260.8,117.6 L266.8,114.4 L264.5,102.3 L271.8,99.5 L278.1,110.1 L284.6,108.5 L285.3,96.2 L293.0,95.3 L296.6,107.1 L303.4,107.1 L307.0,95.3 L314.7,96.2 L315.4,108.5 L321.9,110.1 L328.2,99.5 L335.5,102.3 L333.2,114.4 L339.2,117.6 L347.9,108.8 L354.3,113.2 L349.1,124.4 L354.2,128.9 L364.7,122.4 L369.9,128.3 L362.2,137.9 L366.1,143.5 L377.8,139.7 L381.4,146.7 L371.7,154.2 L374.1,160.5 L386.4,159.7 L388.2,167.3 L376.9,172.2 Z" fill="#b8c0ca" stroke="#8a94a0"/><circle cx="300" cy="185" r="20" fill="#f9fafb" stroke="#8a94a0"/></g>
+<g><animateTransform attributeName="transform" type="rotate" from="360 434 185" to="0 434 185" dur="7s" repeatCount="indefinite"/><path d="M477.5,178.7 L487.8,180.6 L487.8,189.4 L477.5,191.3 L476.0,198.2 L484.4,204.4 L480.6,212.3 L470.5,209.6 L466.1,215.1 L471.0,224.4 L464.2,229.8 L456.2,223.0 L449.8,226.1 L450.2,236.5 L441.7,238.4 L437.6,228.9 L430.4,228.9 L426.3,238.4 L417.8,236.5 L418.2,226.1 L411.8,223.0 L403.8,229.8 L397.0,224.4 L401.9,215.1 L397.5,209.6 L387.4,212.3 L383.6,204.4 L392.0,198.2 L390.5,191.3 L380.2,189.4 L380.2,180.6 L390.5,178.7 L392.0,171.8 L383.6,165.6 L387.4,157.7 L397.5,160.4 L401.9,154.9 L397.0,145.6 L403.8,140.2 L411.8,147.0 L418.2,143.9 L417.8,133.5 L426.3,131.6 L430.4,141.1 L437.6,141.1 L441.7,131.6 L450.2,133.5 L449.8,143.9 L456.2,147.0 L464.2,140.2 L471.0,145.6 L466.1,154.9 L470.5,160.4 L480.6,157.7 L484.4,165.6 L476.0,171.8 Z" fill="#2563eb"/><circle cx="434" cy="185" r="10" fill="#1e40af"/></g>
+<text x="20" y="30" font-size="13" fill="#5b6472" text-anchor="start">上から見た図</text><text x="434" y="260" font-size="13" fill="#1e40af" text-anchor="middle">ピニオンカッター</text><text x="300" y="300" font-size="13" fill="#1c2330" text-anchor="middle">歯車の素材</text>
+<rect x="580" y="70" width="190" height="220" rx="8" fill="#fff" stroke="#dcd6ca"/>
+<text x="594" y="94" font-size="12" fill="#5b6472" text-anchor="start">横から見ると…</text>
+<rect x="600" y="170" width="150" height="70" fill="#b8c0ca"/>
+<rect x="690" y="80" width="20" height="60" fill="#1e40af"/>
+<rect x="680" fill="#2563eb" width="40" height="40"><animate attributeName="y" values="120;205;120" dur="1s" repeatCount="indefinite"/></rect>
+<line x1="740" y1="130" x2="740" y2="195" stroke="#1c2330" stroke-width="2" marker-end="url(#ah-ink)" /><text x="600" y="268" font-size="12" fill="#1c2330" text-anchor="start">上下に往復しながら削る</text></svg></div>
+      <div class="mode-desc">
+        <div><h3 id="mName"></h3><p id="mText"></p></div>
+        <div><div class="pt-label">設計のポイント</div><p id="mPoint"></p></div>
+      </div>
+      <div class="terms"><span><b>m</b> モジュール（歯の大きさ）</span><span><b>z</b> 歯数</span><span><b>α</b> 圧力角（一般に20°）</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="shapes">
+    <div class="sec-head"><span class="no">02</span><h2>得意な形・苦手な形</h2><span class="en">GOOD / BAD SHAPES</span></div>
+    <div class="shapes"><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><path d="M77.8,27.4 L82.9,28.1 L82.9,31.9 L77.8,32.6 L77.2,35.4 L81.5,38.3 L79.8,41.6 L74.9,40.1 L73.1,42.3 L75.7,46.8 L72.8,49.1 L69.1,45.5 L66.5,46.8 L66.9,51.9 L63.3,52.8 L61.5,47.9 L58.5,47.9 L56.7,52.8 L53.1,51.9 L53.5,46.8 L50.9,45.5 L47.2,49.1 L44.3,46.8 L46.9,42.3 L45.1,40.1 L40.2,41.6 L38.5,38.3 L42.8,35.4 L42.2,32.6 L37.1,31.9 L37.1,28.1 L42.2,27.4 L42.8,24.6 L38.5,21.7 L40.2,18.4 L45.1,19.9 L46.9,17.7 L44.3,13.2 L47.2,10.9 L50.9,14.5 L53.5,13.2 L53.1,8.1 L56.7,7.2 L58.5,12.1 L61.5,12.1 L63.3,7.2 L66.9,8.1 L66.5,13.2 L69.1,14.5 L72.8,10.9 L75.7,13.2 L73.1,17.7 L74.9,19.9 L79.8,18.4 L81.5,21.7 L77.2,24.6 Z" fill="#b8c0ca" stroke="#5b6472"/><circle cx="60" cy="30" r="6" fill="#eef1f5" stroke="#5b6472"/></svg><h3>平歯車</h3><p>いちばん基本的な歯車です。</p></div><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><rect x="30" y="10" width="60" height="40" fill="#b8c0ca" stroke="#5b6472"/><line x1="32" y1="10" x2="42" y2="50" stroke="#5b6472"/><line x1="40" y1="10" x2="50" y2="50" stroke="#5b6472"/><line x1="48" y1="10" x2="58" y2="50" stroke="#5b6472"/><line x1="56" y1="10" x2="66" y2="50" stroke="#5b6472"/><line x1="64" y1="10" x2="74" y2="50" stroke="#5b6472"/><line x1="72" y1="10" x2="82" y2="50" stroke="#5b6472"/><line x1="80" y1="10" x2="90" y2="50" stroke="#5b6472"/></svg><h3>はすば歯車</h3><p>歯がねじれていて、静かに回ります。</p></div><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><path d="M75.7,26.8 L80.9,27.6 L80.9,32.4 L75.7,33.2 L74.6,36.6 L78.3,40.3 L75.5,44.2 L70.8,41.8 L67.9,43.9 L68.7,49.1 L64.2,50.6 L61.8,45.9 L58.2,45.9 L55.8,50.6 L51.3,49.1 L52.1,43.9 L49.2,41.8 L44.5,44.2 L41.7,40.3 L45.4,36.6 L44.3,33.2 L39.1,32.4 L39.1,27.6 L44.3,26.8 L45.4,23.4 L41.7,19.7 L44.5,15.8 L49.2,18.2 L52.1,16.1 L51.3,10.9 L55.8,9.4 L58.2,14.1 L61.8,14.1 L64.2,9.4 L68.7,10.9 L67.9,16.1 L70.8,18.2 L75.5,15.8 L78.3,19.7 L74.6,23.4 Z" fill="#b8c0ca" stroke="#5b6472"/></svg><h3>スプライン軸</h3><p>軸と穴を回り止めする歯形です。</p></div><div class="shape"><span class="mark so">△</span><svg viewBox="0 0 120 60"><circle cx="60" cy="30" r="27" fill="#b8c0ca" stroke="#5b6472"/><path d="M75.9,28.0 L80.0,28.6 L80.0,31.4 L75.9,32.0 L75.4,34.2 L79.0,36.3 L77.9,38.9 L73.9,37.9 L72.6,39.8 L75.1,43.1 L73.1,45.1 L69.8,42.6 L67.9,43.9 L68.9,47.9 L66.3,49.0 L64.2,45.4 L62.0,45.9 L61.4,50.0 L58.6,50.0 L58.0,45.9 L55.8,45.4 L53.7,49.0 L51.1,47.9 L52.1,43.9 L50.2,42.6 L46.9,45.1 L44.9,43.1 L47.4,39.8 L46.1,37.9 L42.1,38.9 L41.0,36.3 L44.6,34.2 L44.1,32.0 L40.0,31.4 L40.0,28.6 L44.1,28.0 L44.6,25.8 L41.0,23.7 L42.1,21.1 L46.1,22.1 L47.4,20.2 L44.9,16.9 L46.9,14.9 L50.2,17.4 L52.1,16.1 L51.1,12.1 L53.7,11.0 L55.8,14.6 L58.0,14.1 L58.6,10.0 L61.4,10.0 L62.0,14.1 L64.2,14.6 L66.3,11.0 L68.9,12.1 L67.9,16.1 L69.8,17.4 L73.1,14.9 L75.1,16.9 L72.6,20.2 L73.9,22.1 L77.9,21.1 L79.0,23.7 L75.4,25.8 Z" fill="#eef1f5" stroke="#5b6472"/></svg><h3>内歯車</h3><p>ホブでは削れません。→ ギヤシェーパ</p></div><div class="shape"><span class="mark so">△</span><svg viewBox="0 0 120 60"><path d="M10,52 V8 H30 V18 H90 V42 H30 V52 Z" fill="#b8c0ca" stroke="#5b6472"/><line x1="36" y1="18" x2="36" y2="42" stroke="#5b6472"/><line x1="42" y1="18" x2="42" y2="42" stroke="#5b6472"/><line x1="48" y1="18" x2="48" y2="42" stroke="#5b6472"/><line x1="54" y1="18" x2="54" y2="42" stroke="#5b6472"/><line x1="60" y1="18" x2="60" y2="42" stroke="#5b6472"/><line x1="66" y1="18" x2="66" y2="42" stroke="#5b6472"/><line x1="72" y1="18" x2="72" y2="42" stroke="#5b6472"/><line x1="78" y1="18" x2="78" y2="42" stroke="#5b6472"/><line x1="84" y1="18" x2="84" y2="42" stroke="#5b6472"/></svg><h3>段のすぐ横の歯車</h3><p>ホブの逃げがないと削れません。</p></div><div class="shape"><span class="mark bad">×</span><svg viewBox="0 0 120 60"><polygon points="30,50 90,50 75,12 45,12" fill="#b8c0ca" stroke="#5b6472"/><line x1="30" y1="50" x2="45" y2="12" stroke="#5b6472"/><line x1="38" y1="50" x2="49" y2="12" stroke="#5b6472"/><line x1="46" y1="50" x2="54" y2="12" stroke="#5b6472"/><line x1="54" y1="50" x2="58" y2="12" stroke="#5b6472"/><line x1="62" y1="50" x2="62" y2="12" stroke="#5b6472"/><line x1="70" y1="50" x2="66" y2="12" stroke="#5b6472"/><line x1="78" y1="50" x2="71" y2="12" stroke="#5b6472"/><line x1="86" y1="50" x2="75" y2="12" stroke="#5b6472"/></svg><h3>かさ歯車</h3><p>軸が交わる歯車は専用の歯切り盤が必要です。</p></div></div>
+  </section>
+
+  <section class="block" id="accuracy">
+    <div class="sec-head"><span class="no">03</span><h2>精度と表面粗さの目安</h2><span class="en">ACCURACY</span></div>
+    <table><thead><tr><th>加工方法</th><th>精度の目安</th><th>Raの目安(μm)</th></tr></thead><tbody><tr><td>ホブ切り・シェーピング</td><td>一般的な動力伝達用</td><td>1.6〜3.2</td></tr><tr><td>シェービング（仕上げ）</td><td>ホブ切りより向上</td><td>0.8〜1.6</td></tr><tr><td>歯車研削</td><td>高精度・焼入れ後も可</td><td>0.4〜0.8</td></tr></tbody></table><p class="note">歯車の精度は、JIS B 1702-1（円筒歯車の精度等級）などの等級で指示します。等級は用途・回転数・騒音の要求から、加工先と相談して決めます。</p>
+  </section>
+
+  <section class="block" id="gdt">
+    <div class="sec-head"><span class="no">04</span><h2>幾何公差との相性</h2><span class="en">GD&amp;T</span></div>
+    <div class="gdt"><div class="item"><h3>取付け穴と歯の振れ <span class="lv good">得意</span></h3><p>穴を基準に歯切りするので、穴に対する歯の振れ（円周振れ）を管理しやすい加工です。</p></div><div class="item"><h3>歯形・歯すじ・ピッチ <span class="lv good">得意</span></h3><p>これらは幾何公差ではなく、歯車の精度等級でまとめて指示します。</p></div><div class="item"><h3>熱処理後のひずみ <span class="lv so">注意</span></h3><p>焼入れで歯がゆがみます。高精度が必要なら、焼入れ後に歯車研削で仕上げます。</p></div></div>
+    <p class="note">幾何公差の意味と図示方法は <a class="js-link-kikakousa" href="#">幾何公差ビジュアル図鑑</a> へ。</p>
+  </section>
+
+  <section class="block" id="ngok">
+    <div class="sec-head"><span class="no">05</span><h2>設計 NG → OK</h2><span class="en">DESIGN FOR MANUFACTURING</span></div>
+    <div class="cmp"><div class="card" data-cmp>
+        <div class="head"><h3>ホブが抜ける逃げが必要</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
+        <svg viewBox="0 0 300 150"><g class="v-ng"><line x1="10" y1="120" x2="290" y2="120" stroke="#8a94a0" stroke-dasharray="10 3 2 3"/><rect x="40" y="10" width="40" height="110" fill="#b8c0ca" stroke="#5b6472"/><rect x="80" y="40" width="80" height="80" fill="#b8c0ca" stroke="#5b6472"/><line x1="86" y1="40" x2="86" y2="120" stroke="#5b6472"/><line x1="94" y1="40" x2="94" y2="120" stroke="#5b6472"/><line x1="102" y1="40" x2="102" y2="120" stroke="#5b6472"/><line x1="110" y1="40" x2="110" y2="120" stroke="#5b6472"/><line x1="118" y1="40" x2="118" y2="120" stroke="#5b6472"/><line x1="126" y1="40" x2="126" y2="120" stroke="#5b6472"/><line x1="134" y1="40" x2="134" y2="120" stroke="#5b6472"/><line x1="142" y1="40" x2="142" y2="120" stroke="#5b6472"/><line x1="150" y1="40" x2="150" y2="120" stroke="#5b6472"/><line x1="158" y1="40" x2="158" y2="120" stroke="#5b6472"/><rect x="160" y="80" width="120" height="40" fill="#b8c0ca" stroke="#5b6472"/><circle cx="92" cy="20" r="26" fill="#2563eb" opacity=".85"/><circle cx="74" cy="22" r="9" fill="none" stroke="#d93025" stroke-width="2"/><text x="150" y="142" font-size="12" fill="#d93025" text-anchor="middle">ホブがフランジに当たる</text></g><g class="v-ok"><line x1="10" y1="120" x2="290" y2="120" stroke="#8a94a0" stroke-dasharray="10 3 2 3"/><rect x="10" y="10" width="40" height="110" fill="#b8c0ca" stroke="#5b6472"/><rect x="50" y="80" width="30" height="40" fill="#b8c0ca" stroke="#5b6472"/><rect x="80" y="40" width="80" height="80" fill="#b8c0ca" stroke="#5b6472"/><line x1="86" y1="40" x2="86" y2="120" stroke="#5b6472"/><line x1="94" y1="40" x2="94" y2="120" stroke="#5b6472"/><line x1="102" y1="40" x2="102" y2="120" stroke="#5b6472"/><line x1="110" y1="40" x2="110" y2="120" stroke="#5b6472"/><line x1="118" y1="40" x2="118" y2="120" stroke="#5b6472"/><line x1="126" y1="40" x2="126" y2="120" stroke="#5b6472"/><line x1="134" y1="40" x2="134" y2="120" stroke="#5b6472"/><line x1="142" y1="40" x2="142" y2="120" stroke="#5b6472"/><line x1="150" y1="40" x2="150" y2="120" stroke="#5b6472"/><line x1="158" y1="40" x2="158" y2="120" stroke="#5b6472"/><rect x="160" y="80" width="120" height="40" fill="#b8c0ca" stroke="#5b6472"/><circle cx="84" cy="20" r="26" fill="#2563eb" opacity=".85"/><text x="150" y="142" font-size="12" fill="#15803d" text-anchor="middle">段との間にホブの逃げを設ける</text></g></svg>
+        <div class="cap"><span class="v-ng">歯車のすぐ横に大きな段やフランジがあると、ホブが歯幅の外へ抜けられず、端まで歯を削れません。</span><span class="v-ok">歯車と段の間に、ホブが抜けるだけの距離（逃げ）をとります。必要な距離はホブの外径で決まるので、加工先に確認します。</span></div></div><div class="card" data-cmp>
+        <div class="head"><h3>歯の形は絵ではなく要目表で</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
+        <svg viewBox="0 0 300 150"><g class="v-ng"><path d="M197.8,67.2 L207.9,68.7 L207.9,75.3 L197.8,76.8 L196.9,82.2 L206.1,86.8 L204.1,93.0 L193.9,91.3 L191.5,96.2 L198.8,103.4 L194.9,108.7 L185.8,104.0 L182.0,107.8 L186.7,116.9 L181.4,120.8 L174.2,113.5 L169.3,115.9 L171.0,126.1 L164.8,128.1 L160.2,118.9 L154.8,119.8 L153.3,129.9 L146.7,129.9 L145.2,119.8 L139.8,118.9 L135.2,128.1 L129.0,126.1 L130.7,115.9 L125.8,113.5 L118.6,120.8 L113.3,116.9 L118.0,107.8 L114.2,104.0 L105.1,108.7 L101.2,103.4 L108.5,96.2 L106.1,91.3 L95.9,93.0 L93.9,86.8 L103.1,82.2 L102.2,76.8 L92.1,75.3 L92.1,68.7 L102.2,67.2 L103.1,61.8 L93.9,57.2 L95.9,51.0 L106.1,52.7 L108.5,47.8 L101.2,40.6 L105.1,35.3 L114.2,40.0 L118.0,36.2 L113.3,27.1 L118.6,23.2 L125.8,30.5 L130.7,28.1 L129.0,17.9 L135.2,15.9 L139.8,25.1 L145.2,24.2 L146.7,14.1 L153.3,14.1 L154.8,24.2 L160.2,25.1 L164.8,15.9 L171.0,17.9 L169.3,28.1 L174.2,30.5 L181.4,23.2 L186.7,27.1 L182.0,36.2 L185.8,40.0 L194.9,35.3 L198.8,40.6 L191.5,47.8 L193.9,52.7 L204.1,51.0 L206.1,57.2 L196.9,61.8 Z" fill="#b8c0ca" stroke="#5b6472"/><circle cx="150" cy="72" r="14" fill="#eef1f5" stroke="#5b6472"/><text x="150" y="145" font-size="12" fill="#d93025" text-anchor="middle">歯の形を絵で描いただけ</text></g><g class="v-ok"><path d="M109.8,67.5 L118.9,68.9 L118.9,75.1 L109.8,76.5 L108.9,81.4 L117.0,85.8 L114.9,91.6 L105.8,89.8 L103.3,94.1 L109.4,101.1 L105.5,105.8 L97.6,101.0 L93.7,104.2 L97.1,112.8 L91.8,115.9 L86.0,108.7 L81.3,110.4 L81.5,119.6 L75.5,120.7 L72.5,111.9 L67.5,111.9 L64.5,120.7 L58.5,119.6 L58.7,110.4 L54.0,108.7 L48.2,115.9 L42.9,112.8 L46.3,104.2 L42.4,101.0 L34.5,105.8 L30.6,101.1 L36.7,94.1 L34.2,89.8 L25.1,91.6 L23.0,85.8 L31.1,81.4 L30.2,76.5 L21.1,75.1 L21.1,68.9 L30.2,67.5 L31.1,62.6 L23.0,58.2 L25.1,52.4 L34.2,54.2 L36.7,49.9 L30.6,42.9 L34.5,38.2 L42.4,43.0 L46.3,39.8 L42.9,31.2 L48.2,28.1 L54.0,35.3 L58.7,33.6 L58.5,24.4 L64.5,23.3 L67.5,32.1 L72.5,32.1 L75.5,23.3 L81.5,24.4 L81.3,33.6 L86.0,35.3 L91.8,28.1 L97.1,31.2 L93.7,39.8 L97.6,43.0 L105.5,38.2 L109.4,42.9 L103.3,49.9 L105.8,54.2 L114.9,52.4 L117.0,58.2 L108.9,62.6 Z" fill="#b8c0ca" stroke="#5b6472"/><circle cx="70" cy="72" r="12" fill="#eef1f5" stroke="#5b6472"/><rect x="140" y="12" width="148" height="122" fill="#fff" stroke="#1c2330"/><text x="148" y="32" font-size="11" fill="#1c2330" text-anchor="start">モジュール　2</text><text x="148" y="52" font-size="11" fill="#1c2330" text-anchor="start">歯数　30</text><text x="148" y="72" font-size="11" fill="#1c2330" text-anchor="start">圧力角　20°</text><text x="148" y="92" font-size="11" fill="#1c2330" text-anchor="start">転位係数　0</text><text x="148" y="112" font-size="11" fill="#1c2330" text-anchor="start">精度　JIS B 1702-1</text><text x="148" y="132" font-size="11" fill="#1c2330" text-anchor="start">歯形　並歯</text><line x1="140" y1="38" x2="288" y2="38" stroke="#dcd6ca"/><line x1="140" y1="58" x2="288" y2="58" stroke="#dcd6ca"/><line x1="140" y1="78" x2="288" y2="78" stroke="#dcd6ca"/><line x1="140" y1="98" x2="288" y2="98" stroke="#dcd6ca"/><line x1="140" y1="118" x2="288" y2="118" stroke="#dcd6ca"/></g></svg>
+        <div class="cap"><span class="v-ng">歯の形を絵で描いても、加工者は歯車の仕様を読み取れません。モジュールなどが分からないと、工具も選べません。</span><span class="v-ok">図面には要目表を付け、モジュール・歯数・圧力角・転位係数・精度等級などを書きます。歯は歯先円・基準円などを線で示すだけで足ります。</span></div></div></div>
+  </section>
+
+  <section class="block" id="drawing">
+    <div class="sec-head"><span class="no">06</span><h2>図面で決めておくこと</h2><span class="en">DRAWING NOTES</span></div>
+    <div class="notes">
+      <ul class="check"><li><b>要目表</b><span>モジュール・歯数・圧力角・転位係数・精度を表で書きます。</span></li><li><b>精度等級</b><span>用途に必要な等級を、加工先と相談して決めます。</span></li><li><b>熱処理と仕上げの順番</b><span>焼入れの有無と、焼入れ後に研削するかを決めます。</span></li><li><b>基準（穴か軸か）</b><span>何を基準に歯の振れを測るかを決めます。</span></li><li><b>歯端の面取り</b><span>歯の角の面取り（バリ取り）を指示します。</span></li></ul>
+      <div class="titleblock"><div class="tb-h">注記の例</div><ol><li>要目表：m2、z30、α20°、転位係数0<span class="why">← 工具の選定に必要な基本情報</span></li><li>精度：JIS B 1702-1 による（等級は別途指示）<span class="why">← 用途で等級を決める</span></li><li>歯面は高周波焼入れ後、歯車研削とする。<span class="why">← 熱処理と仕上げの順番</span></li><li>歯端はC0.5の面取りとする。<span class="why">← かみ合い時の欠けを防ぐ</span></li></ol></div>
+    </div>
+  </section>
+
+  <section class="block" id="cost">
+    <div class="sec-head"><span class="no">07</span><h2>コストの目安</h2><span class="en">COST</span></div>
+    <p class="note" style="margin-top:0">￥の数はコストの相対的な目安です（多いほど高い）。鋼の平歯車（モジュール2・歯数30程度）を例にしています。右の表の<span style="color:var(--ng);font-weight:700">赤い￥</span>は、その指示で増える分です。</p>
+    <div class="cost-grid">
+      <div class="panel cost-card"><h3>個数で1個あたりの値段が変わる</h3><table class="yen-table"><tr><td>1個（試作）</td><td><span class="yen" data-v="5"></span></td><td>段取りと工具の準備を1個で負担する</td></tr><tr><td>10個</td><td><span class="yen" data-v="4"></span></td><td>段取りを分け合える</td></tr><tr><td>100個</td><td><span class="yen" data-v="2"></span></td><td>連続して歯切りできる</td></tr><tr><td>1,000個以上</td><td><span class="yen" data-v="1"></span></td><td>専用の治具・自動化で安くなる</td></tr></table></div>
+      <div class="panel cost-card"><h3>図面の指示で値段が上がるもの</h3><table class="yen-table"><tr><td>基準：標準モジュールの平歯車</td><td><span class="yen" data-v="1"></span></td><td>手持ちのホブで削れる</td></tr><tr><td>はすば歯車</td><td><span class="yen" data-v="1" data-plus="1"></span></td><td>機械の設定と検査が増える</td></tr><tr><td>内歯車・段の近くの歯車</td><td><span class="yen" data-v="1" data-plus="1"></span></td><td>ギヤシェーパでの加工になる</td></tr><tr><td>焼入れ後の歯車研削</td><td><span class="yen" data-v="1" data-plus="2"></span></td><td>研削と検査の工程が追加になる</td></tr><tr><td>特殊なモジュール・歯形</td><td><span class="yen" data-v="1" data-plus="3"></span></td><td>専用のホブ・カッターを作る必要がある</td></tr></table></div>
+    </div>
+    <p class="note">モジュールは規格の標準値（1、1.5、2、2.5、3…）から選ぶと、手持ちの工具が使えて安くなります。</p>
+  </section>
+
+  <nav class="next"><a href="drilling.html"><small>← 前の図鑑</small>穴加工</a><a href="grinding.html"><small>次の図鑑 →</small>研削</a></nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>JIS B 0401（はめあい）・JIS B 0405（普通公差）・JIS B 0601（表面粗さ）などの考え方に沿った、設計のための目安です。精度・粗さ・コストは一般的な例で、材料や機械、加工先によって変わります。実務では最新の規格と社内基準、加工先の見解を確認してください。</p>
+    <nav class="foot-links">
+      <a href="https://vizmock.com/contact/index.html?site=kakou">お問い合わせ</a>
+      <a href="https://vizmock.com/profile/index.html">プロフィール</a>
+      <a href="https://vizmock.com/index.html">vizmock トップ</a>
+    </nav>
+    <p class="copy">© 2026 Kazuki Suzawa. All rights reserved. 本サイトの文章・図・プログラムの無断転載・複製を禁じます。</p>
+  </div>
+</footer>
+
+<script>
+const LINKS = { kikakousa:"https://vizmock.com/kikakousa/", arasa:"https://vizmock.com/arasa/" };
+document.querySelectorAll(".js-link-kikakousa").forEach(a=>a.href=LINKS.kikakousa);
+document.querySelectorAll(".js-link-arasa").forEach(a=>a.href=LINKS.arasa);
+
+// 01 動き：モード切り替えと再生・停止（SVGのSMILアニメーション）
+const MODES = {"hob": {"name": "ホブ切り", "text": "ねじのような形をした刃物（ホブ）と歯車の素材を、かみ合う歯車のように同期させて回し、ホブを歯幅方向に送って歯を削ります。", "point": "ホブは歯幅の外まで抜ける必要があります。歯車のすぐ横に大きな段やフランジがあると、ホブが当たって削れません。"}, "shaper": {"name": "ギヤシェーピング", "text": "歯車の形をしたカッターを上下に往復させながら、素材と一緒に回して歯を削ります。", "point": "内歯車や、段のすぐ横の歯車など、ホブでは削れない形に使います。カッターが抜けるための小さな逃げ溝は必要です。"}};
+const scenes=[...document.querySelectorAll("#scenes .scene")];
+const playBtn=document.getElementById("play");
+let playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function applyPlay(){scenes.forEach(s=>{try{playing?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});
+  playBtn.textContent=playing?"❚❚ 停止":"▶ 再生";playBtn.setAttribute("aria-label",playing?"一時停止":"再生");}
+playBtn.onclick=()=>{playing=!playing;applyPlay();};
+function setMode(id){
+  document.querySelectorAll("#modes [data-mode]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.mode===id)));
+  scenes.forEach(s=>{const on=s.dataset.mode===id;s.toggleAttribute("hidden",!on);if(on){try{s.setCurrentTime(0);}catch(e){}}});
+  const m=MODES[id];document.getElementById("mName").textContent=m.name;
+  document.getElementById("mText").textContent=m.text;document.getElementById("mPoint").textContent=m.point;}
+document.querySelectorAll("#modes [data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+setMode(scenes[0].dataset.mode);applyPlay();
+
+// 05 NG/OK
+document.querySelectorAll("[data-cmp]").forEach(card=>{
+  const [ng,ok]=card.querySelectorAll(".tog button");
+  const set=isOk=>{card.classList.toggle("is-ok",isOk);ng.setAttribute("aria-pressed",String(!isOk));ok.setAttribute("aria-pressed",String(isOk));};
+  ng.onclick=()=>set(false);ok.onclick=()=>set(true);});
+
+// 07 ￥表示（黒＝基準、赤＝指示で増える分、薄い＝5段階の残り）
+document.querySelectorAll(".yen").forEach(y=>{const v=+y.dataset.v,a=+(y.dataset.plus||0);
+  for(let i=0;i<5;i++){const e=document.createElement("i");e.textContent="￥";if(i<v)e.className="on";else if(i<v+a)e.className="add";y.appendChild(e);}
+  y.setAttribute("aria-label",`5段階中${v+a}`);});
+</script>
+</body>
+</html>

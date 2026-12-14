@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>穴加工｜機械加工ビジュアル図鑑｜vizmock</title>
+<meta name="description" content="穴加工（ドリル・リーマ・タップ）を動きで理解する。止まり穴の底、下穴深さ、はめあい穴の指示、設計のNG→OK例。">
+<style>
+:root{
+  --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
+  --tool:#2563eb;--tool-d:#1e40af;--work:#b8c0ca;--work-d:#8a94a0;
+  --ng:#d93025;--ok:#15803d;--chip:#d97706;--fig:#eef1f5;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);line-height:1.8;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  background:var(--bg);
+  background-image:linear-gradient(rgba(37,99,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.045) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+a{color:var(--tool)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.03em;white-space:nowrap}
+.brand b{color:var(--tool)}
+.toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
+.toc a{color:var(--sub);text-decoration:none}
+.toc a:hover{color:var(--tool)}
+
+.crumb{font-size:.84rem;margin:22px 0 0}
+.crumb a{text-decoration:none}
+.hero{padding:10px 0 8px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--tool)}
+h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.2;margin:.2em 0 .3em}
+h1 small{font-size:.42em;color:var(--sub);font-weight:400;margin-left:.5em}
+.lead{max-width:680px;margin:0;color:var(--sub)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 0}
+.facts div{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--tool);border-radius:8px;padding:10px 14px}
+@media (max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.facts{grid-template-columns:1fr}}
+.facts dt{font-size:.7rem;font-family:var(--mono);letter-spacing:.1em;color:var(--sub)}
+.facts dt b{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:.78rem;letter-spacing:.04em;color:var(--ink)}
+.facts dd{margin:0;font-weight:700}
+
+section.block{margin:64px 0 0;scroll-margin-top:70px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:18px}
+.sec-head .no{font-family:var(--mono);font-size:.82rem;color:#fff;background:var(--ink);padding:1px 8px;border-radius:3px}
+.sec-head h2{margin:0;font-size:1.35rem}
+.sec-head .en{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--sub);letter-spacing:.14em}
+.note{font-size:.8rem;color:var(--sub)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+
+/* 01 stage */
+.stage-wrap{overflow:hidden}
+.modes{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--line);align-items:center}
+.modes button,.btn{appearance:none;font:inherit;font-size:.9rem;border:1.5px solid var(--line);background:#fff;padding:5px 14px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.modes button[aria-selected="true"]{background:var(--tool);border-color:var(--tool);color:#fff;font-weight:700}
+.modes .spacer{flex:1}
+#stage{display:block;width:100%;height:auto;background:#f9fafb}
+.mode-desc{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border-top:1px solid var(--line)}
+.mode-desc > div{padding:16px 18px}
+.mode-desc > div + div{border-left:1px dashed var(--line);background:#fbfaf6}
+.mode-desc h3{margin:0 0 4px;font-size:1.05rem}
+.mode-desc p{margin:0;font-size:.92rem}
+.mode-desc .pt-label{font-size:.75rem;font-weight:700;color:var(--chip);letter-spacing:.08em}
+.terms{display:flex;flex-wrap:wrap;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--sub)}
+.terms b{font-family:var(--mono);color:var(--ink)}
+
+/* 02 shapes */
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.shape{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+.shape svg{width:100%;height:76px;display:block;background:var(--fig);border-radius:6px;margin-bottom:8px}
+.shape h3{margin:0;font-size:.98rem}
+.shape p{margin:2px 0 0;font-size:.82rem;color:var(--sub)}
+.mark{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1rem;color:#fff}
+.mark.good{background:var(--ok)}
+.mark.so{background:var(--chip)}
+.mark.bad{background:var(--ng)}
+
+/* 03 accuracy */
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#ece8df;font-size:.8rem}
+td.num{font-family:var(--mono)}
+.sim{padding:16px 18px}
+.sim h3{margin:0 0 2px;font-size:1.05rem}
+.ctrl{display:grid;grid-template-columns:110px 1fr 84px;align-items:center;gap:10px;margin:10px 0 0;font-size:.88rem}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--tool)}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;appearance:none;font:inherit;font-family:var(--mono);font-size:.85rem;border:1.5px solid var(--line);background:#fff;padding:3px 0;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--tool);color:#fff;border-color:var(--tool)}
+#prof{width:100%;height:auto;display:block;margin:12px 0 0;background:#f9fafb;border:1px solid var(--line);border-radius:6px}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.result div{background:#f2efe7;border-radius:8px;padding:8px 10px}
+.result small{display:block;font-size:.72rem;color:var(--sub)}
+.result b{font-family:var(--mono);font-size:1.15rem}
+.result .call b{color:var(--tool)}
+
+/* 04 gdt */
+.gdt{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gdt .item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.gdt h3{margin:0 0 4px;font-size:1rem;display:flex;gap:8px;align-items:center}
+.gdt p{margin:0;font-size:.88rem;color:var(--sub)}
+.lv{font-size:.72rem;padding:1px 8px;border-radius:999px;color:#fff}
+.lv.good{background:var(--ok)}.lv.so{background:var(--chip)}
+.chuckfig{margin:14px 0 0;padding:12px}
+.chuckfig svg{width:100%;height:auto;display:block}
+
+/* 05 ng/ok */
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.cmp .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp .head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cmp h3{margin:0;font-size:1rem}
+.tog{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.tog button{appearance:none;border:0;font:inherit;font-size:.8rem;font-weight:700;padding:3px 12px;cursor:pointer;background:#fff;color:var(--sub)}
+.tog button.ng[aria-pressed="true"]{background:var(--ng);color:#fff}
+.tog button.okb[aria-pressed="true"]{background:var(--ok);color:#fff}
+.cmp svg{display:block;width:100%;height:auto;background:#f9fafb}
+.cmp .cap{padding:10px 14px;font-size:.88rem;min-height:5.2em;border-top:4px solid var(--ng)}
+.cmp .card.is-ok .cap{border-top-color:var(--ok)}
+.cmp .card:not(.is-ok) .v-ok, .cmp .card.is-ok .v-ng{display:none}
+
+/* 06 drawing notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check{list-style:none;margin:0;padding:0}
+.check li{padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);position:relative;font-size:.92rem}
+.check li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;border:2px solid var(--tool);border-radius:3px}
+.check li b{display:block}
+.check li span{color:var(--sub);font-size:.84rem}
+.titleblock{border:2px solid var(--ink);background:var(--paper);font-size:.9rem}
+.titleblock .tb-h{border-bottom:1.5px solid var(--ink);padding:4px 12px;font-weight:700;font-size:.8rem;letter-spacing:.2em;background:#ece8df}
+.titleblock ol{margin:0;padding:12px 14px 12px 34px}
+.titleblock li{margin:0 0 6px}
+.titleblock .why{display:block;font-size:.78rem;color:var(--sub)}
+
+/* 07 cost */
+.cost-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.cost-card{padding:14px 16px}
+.cost-card h3{margin:0 0 8px;font-size:1rem}
+.yen-table{background:transparent;font-size:.86rem}
+.yen-table td{border:0;border-bottom:1px dashed var(--line);padding:8px 6px;vertical-align:middle}
+.yen-table td:first-child{font-weight:700;white-space:nowrap}
+.yen-table td:last-child{color:var(--sub);font-size:.8rem}
+.yen{display:inline-flex;gap:1px;font-family:var(--mono);font-weight:700;font-size:1.05rem;white-space:nowrap}
+.yen i{font-style:normal;color:#d8d2c6}
+.yen i.on{color:var(--ink)}
+.yen i.add{color:var(--ng)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0}
+.next a,.next div{display:block;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:var(--ink)}
+.next small{display:block;color:var(--sub);font-size:.78rem}
+.next .soon{opacity:.6}
+footer.site-foot{margin:64px 0 0;background:#111a20;color:#c3ccd4;font-size:.86rem;line-height:1.8}
+footer.site-foot .wrap{padding:26px 20px 30px}
+footer.site-foot p{margin:0}
+footer.site-foot .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0}
+footer.site-foot a{color:#9cc3ff}
+footer.site-foot a:hover{color:#fff}
+footer.site-foot .copy{color:#9aa5af}
+
+@media (max-width:760px){
+  .toc{display:none}
+  .mode-desc,.two,.notes,.next{grid-template-columns:1fr}
+  .mode-desc > div + div{border-left:0;border-top:1px dashed var(--line)}
+  .cost-grid{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:90px 1fr 70px}
+}
+
+.scene{display:block;width:100%;height:auto;background:#f9fafb}
+.scene[hidden]{display:none}
+.extra{margin:14px 0 0}
+.hero h1 ruby rt{font-size:.3em;letter-spacing:.1em}
+.hero .eyebrow{margin-bottom:6px}
+@media (max-width:760px){.yen-table td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah-tool" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker>
+<marker id="ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1c2330"/></marker>
+<marker id="ah-ng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#d93025"/></marker>
+<marker id="ah-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#15803d"/></marker>
+<pattern id="xh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,0 L8,8 M8,0 L0,8" stroke="#6b7480" stroke-width=".8"/></pattern>
+<pattern id="sand" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d8c7a3"/><circle cx="2" cy="2" r=".9" fill="#b9a47c"/><circle cx="5" cy="4.5" r=".7" fill="#c6b28a"/></pattern>
+<pattern id="powder" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#d6dbe1"/><circle cx="2.5" cy="2.5" r="1" fill="#aab3bd"/></pattern>
+</defs></svg>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">viz<b>mock</b> / 機械加工図鑑</a>
+    <nav class="toc">
+      <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">← 加工法マップ</a> ／ 切削加工</p>
+
+  <section class="hero">
+    <div class="eyebrow">DRILLING / REAMING / TAPPING</div>
+    <h1>穴加工<small>ドリル・リーマ・タップ</small></h1>
+    <p class="lead">ドリルで穴をあけ、必要に応じてリーマで精度を出し、タップでめねじを切ります。<strong>穴は部品の中でいちばん数が多い形</strong>なので、指示の仕方ひとつで加工時間とコストが大きく変わります。</p>
+    <dl class="facts"><div><dt><b>使う機械</b> / MACHINE</dt><dd>ボール盤・マシニングセンタ・旋盤</dd></div><div><dt><b>得意な形</b> / GOOD AT</dt><dd>丸い穴・めねじ・座ぐり</dd></div><div><dt><b>寸法公差</b> / TOLERANCE</dt><dd>ドリル IT11〜12／リーマ IT7</dd></div><div><dt><b>表面粗さ</b> / ROUGHNESS</dt><dd>ドリル Ra 6.3〜／リーマ Ra 0.8〜1.6</dd></div></dl>
+  </section>
+
+  <section class="block" id="motion">
+    <div class="sec-head"><span class="no">01</span><h2>動きで見る</h2><span class="en">MOTION</span></div>
+    <div class="panel stage-wrap">
+      <div class="modes" role="tablist" id="modes"><button role="tab" data-mode="drill" aria-selected="true">ドリル</button><button role="tab" data-mode="ream" aria-selected="false">リーマ</button><button role="tab" data-mode="tap" aria-selected="false">タップ</button><span class="spacer"></span><button class="btn" id="play" aria-label="一時停止">❚❚ 停止</button></div>
+      <div id="scenes"><svg class="scene" data-mode="drill" viewBox="0 0 800 340" role="img" aria-label="ドリルのアニメーション"><defs><clipPath id="dclip"><rect x="-20" y="-200" width="40" height="190"/></clipPath></defs>
+<text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">断面図</text>
+<rect x="220" y="150" width="360" height="150" fill="#b8c0ca"/>
+<polygon fill="#f9fafb" points="380,150 420,150 420,138 400,150 380,138"><animate attributeName="points" values="380,150 420,150 420,138 400,150 380,138;380,150 420,150 420,138 400,150 380,138;380,150 420,150 420,260 400,272 380,260;380,150 420,150 420,260 400,272 380,260;380,150 420,150 420,138 400,150 380,138" keyTimes="0;.174;.6;.95;1" dur="4.5s" repeatCount="indefinite"/></polygon>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" dur="4.5s" keyTimes="0;.17;.2;.58;.6;1" repeatCount="indefinite"/>
+  <path d="M0,0 q5,-8 10,-2 q5,6 10,0" fill="none" stroke="#d97706" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="422 148;462 90" dur=".7s" begin="-0s" repeatCount="indefinite"/></path><path d="M0,0 q5,-8 10,-2 q5,6 10,0" fill="none" stroke="#d97706" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="360 148;330 90" dur=".7s" begin="-0.25s" repeatCount="indefinite"/></path><path d="M0,0 q5,-8 10,-2 q5,6 10,0" fill="none" stroke="#d97706" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="425 148;445 90" dur=".7s" begin="-0.5s" repeatCount="indefinite"/></path>
+</g>
+<g><animateTransform attributeName="transform" type="translate" values="400 100;400 272;400 100;400 100" dur="4.5s" keyTimes="0;.6;.85;1" repeatCount="indefinite"/><rect x="-14" y="-240" width="28" height="42" fill="#1e40af"/>
+  <rect x="-20" y="-200" width="40" height="188" fill="#2563eb"/><polygon points="-20,-12 20,-12 0,0" fill="#2563eb"/>
+  <g clip-path="url(#dclip)" stroke="#bfdbfe" stroke-width="3"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 24" dur=".3s" repeatCount="indefinite"/><line x1="-20" y1="-230" x2="20" y2="-214"/><line x1="-20" y1="-206" x2="20" y2="-190"/><line x1="-20" y1="-182" x2="20" y2="-166"/><line x1="-20" y1="-158" x2="20" y2="-142"/><line x1="-20" y1="-134" x2="20" y2="-118"/><line x1="-20" y1="-110" x2="20" y2="-94"/><line x1="-20" y1="-86" x2="20" y2="-70"/><line x1="-20" y1="-62" x2="20" y2="-46"/><line x1="-20" y1="-38" x2="20" y2="-22"/><line x1="-20" y1="-14" x2="20" y2="2"/></g></g></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" dur="4.5s" keyTimes="0;.6;.62;.95;1" repeatCount="indefinite"/><line x1="520" y1="300" x2="412" y2="276" stroke="#1c2330" stroke-width="1.5" marker-end="url(#ah-ink)" /><text x="526" y="306" font-size="13" fill="#1c2330" text-anchor="start">ドリル先端の形（118°など）が底に残る</text></g>
+<text x="230" y="140" font-size="13" fill="#1c2330" text-anchor="start">工作物</text></svg><svg class="scene" data-mode="ream" viewBox="0 0 800 340" role="img" aria-label="リーマのアニメーション" hidden><text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">断面図</text>
+<rect x="220" y="150" width="360" height="150" fill="#b8c0ca"/>
+<polygon fill="#f9fafb" points="384,150 416,150 416,262 400,272 384,262"/>
+<rect x="380" y="150" width="40" fill="#f9fafb"><animate attributeName="height" values="0;0;108;108;0" dur="4.5s" keyTimes="0;.1;.6;.95;1" repeatCount="indefinite"/></rect>
+<g><animateTransform attributeName="transform" type="translate" values="400 110;400 150;400 258;400 110;400 110" dur="4.5s" keyTimes="0;.1;.6;.85;1" repeatCount="indefinite"/><rect x="-14" y="-230" width="28" height="50" fill="#1e40af"/><rect x="-20" y="-180" width="40" height="176" fill="#2563eb"/>
+  <polygon points="-20,-4 20,-4 16,0 -16,0" fill="#2563eb"/>
+  <g stroke="#bfdbfe" stroke-width="3"><line y1="-176" y2="-8"><animate attributeName="x1" values="-16;-6" dur=".25s" repeatCount="indefinite"/><animate attributeName="x2" values="-16;-6" dur=".25s" repeatCount="indefinite"/></line><line y1="-176" y2="-8"><animate attributeName="x1" values="-4;6" dur=".25s" repeatCount="indefinite"/><animate attributeName="x2" values="-4;6" dur=".25s" repeatCount="indefinite"/></line><line y1="-176" y2="-8"><animate attributeName="x1" values="8;18" dur=".25s" repeatCount="indefinite"/><animate attributeName="x2" values="8;18" dur=".25s" repeatCount="indefinite"/></line></g></g>
+<text x="230" y="140" font-size="13" fill="#1c2330" text-anchor="start">下穴（ドリル）</text><text x="400" y="326" font-size="13" fill="#5b6472" text-anchor="middle">下穴を、直径でわずか（0.1〜0.3mm程度）だけ削って、寸法と面をととのえる</text></svg><svg class="scene" data-mode="tap" viewBox="0 0 800 340" role="img" aria-label="タップのアニメーション" hidden><defs><clipPath id="tclip"><rect x="360" y="150" width="80"><animate attributeName="height" values="0;0;100;100;0" dur="5s" keyTimes="0;.08;.5;.95;1" repeatCount="indefinite"/></rect></clipPath></defs>
+<text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">断面図</text>
+<rect x="220" y="150" width="360" height="150" fill="#b8c0ca"/>
+<polygon fill="#f9fafb" points="384,150 416,150 416,262 400,272 384,262"/>
+<g clip-path="url(#tclip)"><polygon fill="#f9fafb" stroke="#8a94a0" points="384,150 384.0,150.0 377.0,154.0 384.0,158.0 377.0,162.0 384.0,166.0 377.0,170.0 384.0,174.0 377.0,178.0 384.0,182.0 377.0,186.0 384.0,190.0 377.0,194.0 384.0,198.0 377.0,202.0 384.0,206.0 377.0,210.0 384.0,214.0 377.0,218.0 384.0,222.0 377.0,226.0 384.0,230.0 377.0,234.0 384.0,238.0 377.0,242.0 384.0,246.0 384,250"/><polygon fill="#f9fafb" stroke="#8a94a0" points="416,150 416.0,150.0 423.0,154.0 416.0,158.0 423.0,162.0 416.0,166.0 423.0,170.0 416.0,174.0 423.0,178.0 416.0,182.0 423.0,186.0 416.0,190.0 423.0,194.0 416.0,198.0 423.0,202.0 416.0,206.0 423.0,210.0 416.0,214.0 423.0,218.0 416.0,222.0 423.0,226.0 416.0,230.0 423.0,234.0 416.0,238.0 423.0,242.0 416.0,246.0 416,250"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="400 140;400 150;400 250;400 250;400 140;400 140" dur="5s" keyTimes="0;.08;.5;.55;.9;1" repeatCount="indefinite"/>
+  <rect x="-12" y="-230" width="24" height="60" fill="#1e40af"/><polygon points="-23,-170 -16,-166 -23,-162 -16,-158 -23,-154 -16,-150 -23,-146 -16,-142 -23,-138 -16,-134 -23,-130 -16,-126 -23,-122 -16,-118 -23,-114 -16,-110 -23,-106 -16,-102 -23,-98 -16,-94 -23,-90 -16,-86 -23,-82 -16,-78 -23,-74 -16,-70 -23,-66 -16,-62 -23,-58 -16,-54 -23,-50 -16,-46 -23,-42 -16,-38 -23,-34 -16,-30 -23,-26 -16,-22 -23,-18 -16,-14 -23,-10 -16,-6 -23,-2 23,-2 16,-6 23,-10 16,-14 23,-18 16,-22 23,-26 16,-30 23,-34 16,-38 23,-42 16,-46 23,-50 16,-54 23,-58 16,-62 23,-66 16,-70 23,-74 16,-78 23,-82 16,-86 23,-90 16,-94 23,-98 16,-102 23,-106 16,-110 23,-114 16,-118 23,-122 16,-126 23,-130 16,-134 23,-138 16,-142 23,-146 16,-150 23,-154 16,-158 23,-162 16,-166 23,-170" fill="#2563eb"/></g>
+<text x="230" y="140" font-size="13" fill="#1c2330" text-anchor="start">下穴</text><text x="600" y="190" font-size="13" fill="#1c2330" text-anchor="start">正転でねじ込みながら</text><text x="600" y="210" font-size="13" fill="#1c2330" text-anchor="start">ねじ山を刻み、</text><text x="600" y="230" font-size="13" fill="#1c2330" text-anchor="start">逆転して抜く</text></svg></div>
+      <div class="mode-desc">
+        <div><h3 id="mName"></h3><p id="mText"></p></div>
+        <div><div class="pt-label">設計のポイント</div><p id="mPoint"></p></div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="block" id="shapes">
+    <div class="sec-head"><span class="no">02</span><h2>得意な形・苦手な形</h2><span class="en">GOOD / BAD SHAPES</span></div>
+    <div class="shapes"><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><rect x="10" y="10" width="100" height="40" fill="#b8c0ca" stroke="#5b6472"/><rect x="52" y="10" width="16" height="40" fill="#eef1f5" stroke="#5b6472"/></svg><h3>通し穴</h3><p>いちばん簡単で安い穴です。</p></div><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><rect x="10" y="10" width="100" height="40" fill="#b8c0ca" stroke="#5b6472"/><polygon points="52,10 68,10 68,34 60,42 52,34" fill="#eef1f5" stroke="#5b6472"/></svg><h3>止まり穴</h3><p>底にはドリルの円すい形が残ります。</p></div><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><rect x="10" y="10" width="100" height="40" fill="#b8c0ca" stroke="#5b6472"/><polygon points="52,10 52.0,10.0 49.0,13.0 52.0,16.0 49.0,19.0 52.0,22.0 49.0,25.0 52.0,28.0 49.0,31.0 52.0,34.0 49.0,37.0 52,38 60,46 68,38 71.0,37.0 68,10" fill="#eef1f5" stroke="#5b6472"/></svg><h3>めねじ</h3><p>タップで加工。下穴径はねじの呼びで決まります。</p></div><div class="shape"><span class="mark good">○</span><svg viewBox="0 0 120 60"><rect x="10" y="10" width="100" height="40" fill="#b8c0ca" stroke="#5b6472"/><polygon points="46,10 74,10 74,22 67,22 67,50 53,50 53,22 46,22" fill="#eef1f5" stroke="#5b6472"/></svg><h3>座ぐり・皿もみ</h3><p>ボルトの頭を沈める段付きの穴です。</p></div><div class="shape"><span class="mark so">△</span><svg viewBox="0 0 120 60"><rect x="10" y="4" width="100" height="52" fill="#b8c0ca" stroke="#5b6472"/><rect x="56" y="4" width="8" height="48" fill="#eef1f5" stroke="#5b6472"/></svg><h3>深穴</h3><p>深さが直径の5倍を超えると、曲がりや切りくず詰まりが起きやすくなります。</p></div><div class="shape"><span class="mark bad">×</span><svg viewBox="0 0 120 60"><path d="M10,52 V30 L110,10 V52 Z" fill="#b8c0ca" stroke="#5b6472"/><line x1="60" y1="0" x2="60" y2="24" stroke="#d93025" stroke-width="3"/></svg><h3>斜面・曲面への穴</h3><p>ドリルが滑って位置がずれます。→ 平らな座を作る</p></div></div>
+  </section>
+
+  <section class="block" id="accuracy">
+    <div class="sec-head"><span class="no">03</span><h2>精度と表面粗さの目安</h2><span class="en">ACCURACY</span></div>
+    <table><thead><tr><th>加工方法</th><th>寸法公差の目安</th><th>Raの目安(μm)</th></tr></thead><tbody><tr><td>ドリル</td><td class=num>IT11〜13</td><td class=num>6.3〜12.5</td></tr><tr><td>ドリル→リーマ</td><td class=num>IT7〜8</td><td class=num>0.8〜1.6</td></tr><tr><td>ボーリング（中ぐり）</td><td class=num>IT7〜8</td><td class=num>1.6〜3.2</td></tr><tr><td>タップ（めねじ）</td><td class=num>6H など（ねじの等級）</td><td class=num>—</td></tr></tbody></table><p class="note">一般的な目安です。穴径・深さ・材料で変わります。はめあい穴（H7など）はリーマかボーリングで仕上げます。</p>
+  </section>
+
+  <section class="block" id="gdt">
+    <div class="sec-head"><span class="no">04</span><h2>幾何公差との相性</h2><span class="en">GD&amp;T</span></div>
+    <div class="gdt"><div class="item"><h3>位置度 <span class="lv good">得意</span></h3><p>マシニングセンタは座標で位置決めするので、穴どうしの位置関係が出しやすい加工です。</p></div><div class="item"><h3>段付き穴の同軸度 <span class="lv good">得意</span></h3><p>同じ段取りで続けて加工すれば、段付き穴の軸心はそろいます。</p></div><div class="item"><h3>深い穴の直角度・真直度 <span class="lv so">注意</span></h3><p>ドリルが長いと、先端が逃げて穴が曲がることがあります。</p></div></div>
+    <p class="note">幾何公差の意味と図示方法は <a class="js-link-kikakousa" href="#">幾何公差ビジュアル図鑑</a> へ。</p>
+  </section>
+
+  <section class="block" id="ngok">
+    <div class="sec-head"><span class="no">05</span><h2>設計 NG → OK</h2><span class="en">DESIGN FOR MANUFACTURING</span></div>
+    <div class="cmp"><div class="card" data-cmp>
+        <div class="head"><h3>止まり穴の底とねじ深さ</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
+        <svg viewBox="0 0 300 150"><g class="v-ng"><rect x="60" y="15" width="180" height="115" fill="#b8c0ca" stroke="#5b6472"/><rect x="130" y="15" width="40" height="75" fill="#eef1f5" stroke="#5b6472"/><polyline points="130.0,15.0 125.0,20.0 130.0,25.0 125.0,30.0 130.0,35.0 125.0,40.0 130.0,45.0 125.0,50.0 130.0,55.0 125.0,60.0 130.0,65.0 125.0,70.0 130.0,75.0 125.0,80.0 130.0,85.0 125.0,90.0" fill="none" stroke="#d93025" stroke-width="2"/><polyline points="170.0,15.0 175.0,20.0 170.0,25.0 175.0,30.0 170.0,35.0 175.0,40.0 170.0,45.0 175.0,50.0 170.0,55.0 175.0,60.0 170.0,65.0 175.0,70.0 170.0,75.0 175.0,80.0 170.0,85.0 175.0,90.0" fill="none" stroke="#d93025" stroke-width="2"/><text x="150" y="145" font-size="12" fill="#d93025" text-anchor="middle">底は平ら・ねじ深さ＝下穴深さ</text></g><g class="v-ok"><rect x="60" y="15" width="180" height="115" fill="#b8c0ca" stroke="#5b6472"/><polygon points="130,15 170,15 170,100 150,112 130,100" fill="#eef1f5" stroke="#5b6472"/><polyline points="130.0,15.0 125.0,20.0 130.0,25.0 125.0,30.0 130.0,35.0 125.0,40.0 130.0,45.0 125.0,50.0 130.0,55.0 125.0,60.0 130.0,65.0 125.0,70.0" fill="none" stroke="#15803d" stroke-width="2"/><polyline points="170.0,15.0 175.0,20.0 170.0,25.0 175.0,30.0 170.0,35.0 175.0,40.0 170.0,45.0 175.0,50.0 170.0,55.0 175.0,60.0 170.0,65.0 175.0,70.0" fill="none" stroke="#15803d" stroke-width="2"/><line x1="190" y1="15" x2="190" y2="70" stroke="#15803d" marker-start="url(#ah-ok)" marker-end="url(#ah-ok)"/><line x1="252" y1="15" x2="252" y2="100" stroke="#1c2330" marker-start="url(#ah-ink)" marker-end="url(#ah-ink)"/><text x="196" y="40" font-size="11" fill="#15803d" text-anchor="start">ねじ</text><text x="196" y="54" font-size="11" fill="#15803d" text-anchor="start">深さ</text><text x="258" y="56" font-size="11" fill="#1c2330" text-anchor="start">下穴</text><text x="258" y="70" font-size="11" fill="#1c2330" text-anchor="start">深さ</text></g></svg>
+        <div class="cap"><span class="v-ng">ねじ深さと下穴深さを同じにすると、タップの先端（食い付き部）が入る余裕がなく、必要な深さまでねじが切れません。底を平らに描くのも実際の形と違います。</span><span class="v-ok">下穴はねじ深さより数ピッチ以上深くし、底は円すいで描きます。例：M6×1 ねじ深さ12・下穴深さ15。</span></div></div><div class="card" data-cmp>
+        <div class="head"><h3>斜面に直接穴をあけない</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
+        <svg viewBox="0 0 300 150"><g class="v-ng"><polygon points="40,135 40,72 260,32 260,135" fill="#b8c0ca" stroke="#5b6472"/><rect x="140" y="0" width="20" height="42" fill="#2563eb"/><polygon points="140,42 160,42 150,52" fill="#2563eb"/><line x1="152" y1="62" x2="186" y2="54" stroke="#d93025" stroke-width="2.5" marker-end="url(#ah-ng)" /><text x="150" y="120" font-size="12" fill="#d93025" text-anchor="middle">ドリルが滑り、位置がずれる・折れる</text></g><g class="v-ok"><polygon points="40,135 40,72 120,57.5 120,60 180,60 180,46.5 260,32 260,135" fill="#b8c0ca" stroke="#5b6472"/><rect x="140" y="0" width="20" height="46" fill="#2563eb"/><polygon points="140,46 160,46 150,56" fill="#2563eb"/><text x="150" y="120" font-size="12" fill="#15803d" text-anchor="middle">座ぐりで平らな座を作ってからあける</text></g></svg>
+        <div class="cap"><span class="v-ng">斜面や曲面に直接ドリルを当てると、片側だけが当たって滑り、穴位置がずれたりドリルが折れたりします。</span><span class="v-ok">エンドミルで平らな座（座ぐり）を作ってから穴をあけます。図面にも座を描いておくと、加工者が迷いません。</span></div></div></div>
+  </section>
+
+  <section class="block" id="drawing">
+    <div class="sec-head"><span class="no">06</span><h2>図面で決めておくこと</h2><span class="en">DRAWING NOTES</span></div>
+    <div class="notes">
+      <ul class="check"><li><b>通し穴か止まり穴か</b><span>止まり穴なら穴の深さも指示します。</span></li><li><b>ねじ深さと下穴深さ</b><span>めねじは2つの深さを分けて書きます。</span></li><li><b>はめあい穴の公差</b><span>ピン・軸受の穴はH7などで指示し、リーマ仕上げになります。</span></li><li><b>穴位置の基準</b><span>位置度やデータムで、どこからの位置かを決めます。</span></li><li><b>交差穴のバリ</b><span>穴が交わる部分のバリの扱いを指示します。</span></li></ul>
+      <div class="titleblock"><div class="tb-h">図面指示の例</div><ol><li>M6×1 ねじ深さ12、下穴深さ15<span class="why">← 下穴はねじ深さより深く</span></li><li>φ8H7 貫通（リーマ仕上げ）<span class="why">← はめあい穴は公差で指示</span></li><li>指示なき穴の入口面取りはC0.3とする。<span class="why">← バリ取りを兼ねる</span></li><li>交差穴部はバリなきこと。<span class="why">← 見えない内部のバリは要注意</span></li></ol></div>
+    </div>
+  </section>
+
+  <section class="block" id="cost">
+    <div class="sec-head"><span class="no">07</span><h2>コストの目安</h2><span class="en">COST</span></div>
+    <p class="note" style="margin-top:0">￥の数はコストの相対的な目安です（多いほど高い）。アルミのブロックに穴を10か所程度を例にしています。右の表の<span style="color:var(--ng);font-weight:700">赤い￥</span>は、その指示で増える分です。</p>
+    <div class="cost-grid">
+      <div class="panel cost-card"><h3>個数で1個あたりの値段が変わる</h3><table class="yen-table"><tr><td>1個（試作）</td><td><span class="yen" data-v="3"></span></td><td>プログラム作成と段取りを1個で負担する</td></tr><tr><td>10個</td><td><span class="yen" data-v="2"></span></td><td>段取りを分け合える</td></tr><tr><td>100個</td><td><span class="yen" data-v="2"></span></td><td>治具で位置決めを早くできる</td></tr><tr><td>1,000個以上</td><td><span class="yen" data-v="1"></span></td><td>専用機・多軸ヘッドで同時に加工できる</td></tr></table></div>
+      <div class="panel cost-card"><h3>図面の指示で値段が上がるもの</h3><table class="yen-table"><tr><td>基準：通し穴（ドリルのみ）</td><td><span class="yen" data-v="1"></span></td><td>工具1本で終わる</td></tr><tr><td>めねじを追加</td><td><span class="yen" data-v="1" data-plus="1"></span></td><td>下穴＋タップで工程が増える</td></tr><tr><td>はめあい穴（H7）</td><td><span class="yen" data-v="1" data-plus="1"></span></td><td>リーマ仕上げと検査が増える</td></tr><tr><td>深穴（直径の5倍超など）</td><td><span class="yen" data-v="1" data-plus="2"></span></td><td>何回にも分けて削る・専用ドリルが必要</td></tr><tr><td>斜面・曲面への穴</td><td><span class="yen" data-v="1" data-plus="1"></span></td><td>座ぐりや治具が必要になる</td></tr></table></div>
+    </div>
+    <p class="note">穴の数・種類（径の種類）が多いほど、工具交換が増えます。同じ径・同じねじにそろえると安くなります。</p>
+  </section>
+
+  <nav class="next"><a href="milling.html"><small>← 前の図鑑</small>フライス加工</a><a href="gear-cutting.html"><small>次の図鑑 →</small>歯切り</a></nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>JIS B 0401（はめあい）・JIS B 0405（普通公差）・JIS B 0601（表面粗さ）などの考え方に沿った、設計のための目安です。精度・粗さ・コストは一般的な例で、材料や機械、加工先によって変わります。実務では最新の規格と社内基準、加工先の見解を確認してください。</p>
+    <nav class="foot-links">
+      <a href="https://vizmock.com/contact/index.html?site=kakou">お問い合わせ</a>
+      <a href="https://vizmock.com/profile/index.html">プロフィール</a>
+      <a href="https://vizmock.com/index.html">vizmock トップ</a>
+    </nav>
+    <p class="copy">© 2026 Kazuki Suzawa. All rights reserved. 本サイトの文章・図・プログラムの無断転載・複製を禁じます。</p>
+  </div>
+</footer>
+
+<script>
+const LINKS = { kikakousa:"https://vizmock.com/kikakousa/", arasa:"https://vizmock.com/arasa/" };
+document.querySelectorAll(".js-link-kikakousa").forEach(a=>a.href=LINKS.kikakousa);
+document.querySelectorAll(".js-link-arasa").forEach(a=>a.href=LINKS.arasa);
+
+// 01 動き：モード切り替えと再生・停止（SVGのSMILアニメーション）
+const MODES = {"drill": {"name": "ドリル", "text": "らせん状の溝が付いたドリルを回しながら押し込み、穴をあけます。削りくずは溝を通って外へ出ていきます。", "point": "止まり穴の底は平らにならず、ドリル先端の円すい形（先端角118°など）が残ります。図面でも底は円すいで描きます。"}, "ream": {"name": "リーマ", "text": "ドリルであけた下穴に、刃がまっすぐ並んだリーマを通して、穴径と内面をととのえます。", "point": "ピンやシャフトをはめる穴（φ8H7など）はリーマ仕上げが基本です。はめあい公差を指示した穴だけリーマにすると、コストを抑えられます。"}, "tap": {"name": "タップ", "text": "下穴にタップをねじ込みながら、内側にねじ山（めねじ）を刻みます。", "point": "止まり穴のめねじは、タップの先端が食い付く部分と切りくずのたまり場が必要です。下穴はねじ深さより深くします。"}};
+const scenes=[...document.querySelectorAll("#scenes .scene")];
+const playBtn=document.getElementById("play");
+let playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function applyPlay(){scenes.forEach(s=>{try{playing?s.unpauseAnimations():s.pauseAnimations();}catch(e){}});
+  playBtn.textContent=playing?"❚❚ 停止":"▶ 再生";playBtn.setAttribute("aria-label",playing?"一時停止":"再生");}
+playBtn.onclick=()=>{playing=!playing;applyPlay();};
+function setMode(id){
+  document.querySelectorAll("#modes [data-mode]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.mode===id)));
+  scenes.forEach(s=>{const on=s.dataset.mode===id;s.toggleAttribute("hidden",!on);if(on){try{s.setCurrentTime(0);}catch(e){}}});
+  const m=MODES[id];document.getElementById("mName").textContent=m.name;
+  document.getElementById("mText").textContent=m.text;document.getElementById("mPoint").textContent=m.point;}
+document.querySelectorAll("#modes [data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+setMode(scenes[0].dataset.mode);applyPlay();
+
+// 05 NG/OK
+document.querySelectorAll("[data-cmp]").forEach(card=>{
+  const [ng,ok]=card.querySelectorAll(".tog button");
+  const set=isOk=>{card.classList.toggle("is-ok",isOk);ng.setAttribute("aria-pressed",String(!isOk));ok.setAttribute("aria-pressed",String(isOk));};
+  ng.onclick=()=>set(false);ok.onclick=()=>set(true);});
+
+// 07 ￥表示（黒＝基準、赤＝指示で増える分、薄い＝5段階の残り）
+document.querySelectorAll(".yen").forEach(y=>{const v=+y.dataset.v,a=+(y.dataset.plus||0);
+  for(let i=0;i<5;i++){const e=document.createElement("i");e.textContent="￥";if(i<v)e.className="on";else if(i<v+a)e.className="add";y.appendChild(e);}
+  y.setAttribute("aria-label",`5段階中${v+a}`);});
+</script>
+</body>
+</html>
