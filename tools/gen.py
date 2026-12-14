@@ -135,6 +135,14 @@ def build(P, prev, nxt):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{plain(P["title"])}｜機械加工ビジュアル図鑑｜vizmock</title>
 <meta name="description" content="{e(P["desc"])}">
+<link rel="canonical" href="https://vizmock.com/machining/{P["slug"]}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{plain(P["title"])}｜機械加工ビジュアル図鑑｜vizmock">
+<meta property="og:description" content="{e(P["desc"])}">
+<meta property="og:url" content="https://vizmock.com/machining/{P["slug"]}">
+<meta property="og:image" content="https://vizmock.com/machining/og/{P["slug"]}.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <style>{BASE_CSS}{EXTRA_CSS}</style>
 </head>
 <body>

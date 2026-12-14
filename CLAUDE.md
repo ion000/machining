@@ -18,8 +18,9 @@
   - `tools/build.py` 全ページを書き出す。前後の図鑑へのリンクは、旋削のあとに `PAGES` の順で並ぶ。
   - 中身やテンプレートを変えたら `cd tools && python3 build.py` を実行する。`turning.html` の CSS やフッターを変えたときも実行する。
 - 各加工法のページは同じ7つのセクション：01 動きで見る（タブで場面を切り替え、再生・停止）、02 得意な形・苦手な形、03 精度と表面粗さの目安（熱処理は硬さ、表面処理は膜厚）、04 幾何公差との相性、05 設計 NG → OK、06 図面で決めておくこと、07 コストの目安（￥の数）。
+- `og/*.jpg` SNS で共有したときの画像（1200×630、トップは `og/index.jpg`）。`cd tools && python3 gen_og.py` で作る（Chrome のヘッドレスと macOS の sips を使う）。題名・分類は各ページから、図と短い説明はトップのカードから取るので、ページを足したり題名・カードを変えたりしたら作り直す。各ページの head に canonical・og:image・`summary_large_image` を入れる（加工法のページは `tools/gen.py` のテンプレート、`index.html`・`turning.html` は手で）。
 - `404.html` `vizmock.com/machining/` の下で見つからない URL の 404（`ion000/vizmock` の `public/404.html` の写し）。
-- `build.sh` 公開するファイルを `dist/machining/` に並べ、`404.html` を `dist/` に置く。`wrangler.jsonc` Worker の設定。`tools/`・CLAUDE.md などは公開しない。
+- `build.sh` 公開するファイルを `dist/machining/` に並べ、`404.html` を `dist/` に置く。`wrangler.jsonc` Worker の設定。`og/` も `dist/machining/og/` に並べる。`tools/`・CLAUDE.md などは公開しない。
 
 ## 決まりごと
 
@@ -38,7 +39,7 @@
 
 ## まだ入っていないもの
 
-- canonical・og:image・構造化データ・sitemap（入り口の `sitemap-top.xml` にはトップだけ載せている）。
+- 構造化データ・sitemap（入り口の `sitemap-top.xml` にはトップだけ載せている）。
 
 ## 載せないこと
 
