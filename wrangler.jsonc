@@ -1,0 +1,13 @@
+// Cloudflare Workers（静的アセット）で vizmock.com/machining/ を公開する設定。
+// 公開するファイルは build.sh で dist に並べる（tools/ などは公開しない）。
+// vizmock.com/machining* は、Cloudflare のダッシュボードで設定したルートでこの Worker に届く。
+{
+  "name": "machining",
+  "compatibility_date": "2026-11-01",
+  "build": { "command": "sh build.sh" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
