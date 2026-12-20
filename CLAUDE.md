@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-機械加工ビジュアル図鑑の静的サイト。設計者が「加工できる形」を図面に描けるように、18の加工法を動く図で見せる。`https://vizmock.com/machining/` で公開する（Cloudflare Workers）。著作権表示は「Kazuki Suzawa」（All rights reserved）。
+機械加工ビジュアル図鑑の静的サイト。設計者が「加工できる形」を図面に描けるように、18の加工法を動く図で見せる。`https://vizmock.com/machining/` で公開する（Cloudflare Workers）。著作権表示は「vizmock」（All rights reserved）。
 
 ## vizmock.com での位置
 

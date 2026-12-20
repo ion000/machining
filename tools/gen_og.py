@@ -1,4 +1,4 @@
-# 機械加工ビジュアル図鑑  © 2026 Kazuki Suzawa. All rights reserved.
+# 機械加工ビジュアル図鑑  © 2026 vizmock. All rights reserved.
 # SNS で共有したときの画像（OGP 画像、1200×630）を、Chrome（ヘッドレス）で作る。macOS 用（JPEG にするのに sips を使う）。
 # 出力：og/<ページ名>.jpg（トップは og/index.jpg）。題名と分類は各ページから、図と短い説明はトップのカードから取る。
 # 使い方：cd tools && python3 gen_og.py   （Chrome の場所が違うときは環境変数 CHROME で渡す）
