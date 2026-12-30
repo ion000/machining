@@ -26,7 +26,7 @@ mill_face = f"""
   <path d="M-46,86 A46,8 0 1 0 46,86" fill="none" stroke="{INK}" stroke-width="2" marker-end="url(#ah-ink)"/>
   {''.join(f'<rect y="175" width="12" height="10" fill="{TOOLD}">{an("x","-58;46",".5s",begin=f"-{k*0.125}s")}</rect>' for k in range(4))}
   {sparks(62,180,3)}
-  {A(-40,18,40,18)}{T(-40,10,"送り",TOOL,13,fw=700)}
+  {A(-40,20,40,20)}{T(-40,13,"送り",TOOL,13,fw=700)}
   {T(70,130,"正面フライス",TOOLD)}
 </g>"""
 
@@ -247,7 +247,7 @@ PAGES.append(dict(
              okc="歯車と段の間に、ホブが抜けるだけの距離（逃げ）をとります。必要な距離はホブの外径で決まるので、加工先に確認します。"),
         dict(title="歯の形は絵ではなく要目表で",
              ng=f'<path d="{gear_path(150,72,48,10,20)}" fill="{WORK}" stroke="{SUB}"/><circle cx="150" cy="72" r="14" fill="{FIG}" stroke="{SUB}"/>' + T(150,145,"歯の形を絵で描いただけ",NG,12,"middle"),
-             ok=f'<path d="{gear_path(70,72,40,9,18)}" fill="{WORK}" stroke="{SUB}"/><circle cx="70" cy="72" r="12" fill="{FIG}" stroke="{SUB}"/><rect x="140" y="12" width="148" height="122" fill="#fff" stroke="{INK}"/>' + "".join(T(148,32+i*20,t,INK,11) for i,t in enumerate(["モジュール　2","歯数　30","圧力角　20°","転位係数　0","精度　JIS B 1702-1","歯形　並歯"])) + "".join(f'<line x1="140" y1="{38+i*20}" x2="288" y2="{38+i*20}" stroke="#dcd6ca"/>' for i in range(5)),
+             ok=f'<path d="{gear_path(70,72,43,6,30)}" fill="{WORK}" stroke="{SUB}"/><circle cx="70" cy="72" r="12" fill="{FIG}" stroke="{SUB}"/><rect x="140" y="12" width="148" height="128" fill="#fff" stroke="{INK}"/>' + "".join(T(148,32+i*20,t,INK,11) for i,t in enumerate(["モジュール　2","歯数　30","圧力角　20°","転位係数　0","精度　JIS B 1702-1","歯形　並歯"])) + "".join(f'<line x1="140" y1="{38+i*20}" x2="288" y2="{38+i*20}" stroke="#dcd6ca"/>' for i in range(5)),
              ngc="歯の形を絵で描いても、加工者は歯車の仕様を読み取れません。モジュールなどが分からないと、工具も選べません。",
              okc="図面には要目表を付け、モジュール・歯数・圧力角・転位係数・精度等級などを書きます。歯は歯先円・基準円などを線で示すだけで足ります。"),
     ],

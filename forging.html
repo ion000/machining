@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://vizmock.com/machining/og/forging.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root{
   --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
@@ -37,7 +38,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand b{color:var(--tool)}
 .brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline}
 /* 左上の vizmock の位置を vizmock.com のほかのページとそろえる（左右の余白・高さ・行の高さ） */
-header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}
+header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}.brand .gsep{margin:0 .45em;opacity:.6}
 @media (max-width:600px){header.site .wrap{height:auto;min-height:56px;align-items:flex-start;padding-top:10px}}
 .toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
 .toc a{color:var(--sub);text-decoration:none}
@@ -204,7 +205,7 @@ footer.site-foot .copy{color:#9aa5af}
 </defs></svg>
 <header class="site">
   <div class="wrap">
-    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a> / <a href="index.html">機械加工ビジュアル図鑑</a></span>
+    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a><span class="gsep">/</span><a href="index.html">機械加工ビジュアル図鑑</a></span>
     <nav class="toc">
       <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
     </nav>
@@ -268,7 +269,7 @@ footer.site-foot .copy{color:#9aa5af}
     <div class="sec-head"><span class="no">05</span><h2>設計 NG → OK</h2><span class="en">DESIGN FOR MANUFACTURING</span></div>
     <div class="cmp"><div class="card" data-cmp>
         <div class="head"><h3>抜き勾配とRを付ける</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
-        <svg viewBox="0 0 300 150"><g class="v-ng"><rect x="20" y="15" width="260" height="45" fill="#2563eb" opacity=".35"/><rect x="20" y="95" width="260" height="45" fill="#2563eb" opacity=".35"/><rect x="90" y="40" width="120" height="70" fill="#f97316" stroke="#d93025" stroke-width="2"/><text x="150" y="82" font-size="12" fill="#fff" text-anchor="middle">角が鋭く勾配なし</text></g><g class="v-ok"><rect x="20" y="15" width="260" height="45" fill="#2563eb" opacity=".35"/><rect x="20" y="95" width="260" height="45" fill="#2563eb" opacity=".35"/><path d="M100,44 Q100,40 104,40 H196 Q200,40 200,44 L210,106 Q210,110 206,110 H94 Q90,110 90,106 Z" fill="#f97316" stroke="#15803d" stroke-width="2"/><text x="150" y="82" font-size="12" fill="#fff" text-anchor="middle">勾配5〜7°＋R</text></g></svg>
+        <svg viewBox="0 0 300 150"><g class="v-ng"><rect x="20" y="15" width="260" height="45" fill="#2563eb" opacity=".35"/><rect x="20" y="95" width="260" height="45" fill="#2563eb" opacity=".35"/><rect x="90" y="40" width="120" height="70" fill="#f97316" stroke="#d93025" stroke-width="2"/><text x="150" y="82" font-size="12" fill="#fff" text-anchor="middle">角が鋭く勾配なし</text></g><g class="v-ok"><rect x="20" y="15" width="260" height="45" fill="#2563eb" opacity=".35"/><rect x="20" y="95" width="260" height="45" fill="#2563eb" opacity=".35"/><path d="M100,44 Q100,40 104,40 H196 Q200,40 200,44 L208,77.5 L200,106 Q200,110 196,110 H104 Q100,110 100,106 L92,77.5 Z" fill="#f97316" stroke="#15803d" stroke-width="2"/><text x="150" y="82" font-size="12" fill="#fff" text-anchor="middle">勾配5〜7°＋R</text></g></svg>
         <div class="cap"><span class="v-ng">鋭い角や勾配のない壁は、材料が型のすみずみまで流れにくく、型から抜けにくくなります。型も割れやすくなります。</span><span class="v-ok">型から抜く方向の壁には抜き勾配（熱間鍛造では5〜7°程度が目安）を付け、角にはRを付けます。</span></div></div><div class="card" data-cmp>
         <div class="head"><h3>強い部品は削り出しより鍛造</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
         <svg viewBox="0 0 300 150"><g class="v-ng"><path d="M30,60 H140 V30 H180 V60 H270 V90 H180 V120 H140 V90 H30 Z" fill="#b8c0ca" stroke="#5b6472"/><line x1="30" y1="66" x2="270" y2="66" stroke="#d93025" stroke-width="1"/><line x1="30" y1="72" x2="270" y2="72" stroke="#d93025" stroke-width="1"/><line x1="30" y1="78" x2="270" y2="78" stroke="#d93025" stroke-width="1"/><line x1="30" y1="84" x2="270" y2="84" stroke="#d93025" stroke-width="1"/><line x1="140" y1="36" x2="180" y2="36" stroke="#d93025" stroke-width="1" stroke-dasharray="2 2"/><line x1="140" y1="42" x2="180" y2="42" stroke="#d93025" stroke-width="1" stroke-dasharray="2 2"/><line x1="140" y1="48" x2="180" y2="48" stroke="#d93025" stroke-width="1" stroke-dasharray="2 2"/><line x1="140" y1="54" x2="180" y2="54" stroke="#d93025" stroke-width="1" stroke-dasharray="2 2"/><line x1="140" y1="96" x2="180" y2="96" stroke="#d93025" stroke-width="1" stroke-dasharray="2 2"/><line x1="140" y1="102" x2="180" y2="102" stroke="#d93025" stroke-width="1" stroke-dasharray="2 2"/><line x1="140" y1="108" x2="180" y2="108" stroke="#d93025" stroke-width="1" stroke-dasharray="2 2"/><line x1="140" y1="114" x2="180" y2="114" stroke="#d93025" stroke-width="1" stroke-dasharray="2 2"/><text x="150" y="142" font-size="12" fill="#d93025" text-anchor="middle">丸棒から削ると鍛流線が切れる</text></g><g class="v-ok"><path d="M30,60 H140 V30 H180 V60 H270 V90 H180 V120 H140 V90 H30 Z" fill="#b8c0ca" stroke="#5b6472"/><path d="M30,66 H136 Q140,66 140,58 V34 H180 V58 Q180,66 184,66 H270" fill="none" stroke="#15803d" stroke-width="1"/><path d="M30,72 H133 Q138,72 138,60 V39 H182 V60 Q182,72 187,72 H270" fill="none" stroke="#15803d" stroke-width="1"/><path d="M30,78 H130 Q136,78 136,62 V44 H184 V62 Q184,78 190,78 H270" fill="none" stroke="#15803d" stroke-width="1"/><text x="150" y="142" font-size="12" fill="#15803d" text-anchor="middle">鍛造なら鍛流線が形に沿う</text></g></svg>
@@ -279,7 +280,7 @@ footer.site-foot .copy{color:#9aa5af}
     <div class="sec-head"><span class="no">06</span><h2>図面で決めておくこと</h2><span class="en">DRAWING NOTES</span></div>
     <div class="notes">
       <ul class="check"><li><b>熱間か冷間か</b><span>精度・形の自由度・コストが変わります。</span></li><li><b>抜き勾配と角R</b><span>注記でまとめて決めます。</span></li><li><b>パーティングラインの位置</b><span>バリの出る位置と型の形が決まります。</span></li><li><b>削り代</b><span>機械加工する面に必要な量を残します。</span></li><li><b>熱処理</b><span>鍛造後の調質・焼ならしなどを指示します。</span></li></ul>
-      <div class="titleblock"><div class="tb-h">注記の例</div><ol><li>指示なき抜き勾配は7°、指示なき角部はR3とする。<span class="why">← 熱間型鍛造の例</span></li><li>パーティングライン上のバリ残りは0.5mm以下とする。<span class="why">← バリ取り後の状態を決める</span></li><li>▽印以外の面は鍛造肌のままとする。<span class="why">← 削る面をはっきりさせる</span></li></ol></div>
+      <div class="titleblock"><div class="tb-h">注記の例</div><ol><li>指示なき抜き勾配は7°、指示なき角部はR3とする。<span class="why">← 熱間型鍛造の例</span></li><li>パーティングライン上のバリ残りは0.5mm以下とする。<span class="why">← バリ取り後の状態を決める</span></li><li>◎印以外の面は鍛造肌のままとする。<span class="why">← 削る面をはっきりさせる</span></li></ol></div>
     </div>
   </section>
 

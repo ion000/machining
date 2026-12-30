@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://vizmock.com/machining/og/thread-rolling.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root{
   --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
@@ -37,7 +38,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand b{color:var(--tool)}
 .brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline}
 /* 左上の vizmock の位置を vizmock.com のほかのページとそろえる（左右の余白・高さ・行の高さ） */
-header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}
+header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}.brand .gsep{margin:0 .45em;opacity:.6}
 @media (max-width:600px){header.site .wrap{height:auto;min-height:56px;align-items:flex-start;padding-top:10px}}
 .toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
 .toc a{color:var(--sub);text-decoration:none}
@@ -204,7 +205,7 @@ footer.site-foot .copy{color:#9aa5af}
 </defs></svg>
 <header class="site">
   <div class="wrap">
-    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a> / <a href="index.html">機械加工ビジュアル図鑑</a></span>
+    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a><span class="gsep">/</span><a href="index.html">機械加工ビジュアル図鑑</a></span>
     <nav class="toc">
       <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
     </nav>
@@ -267,7 +268,7 @@ footer.site-foot .copy{color:#9aa5af}
     <div class="sec-head"><span class="no">05</span><h2>設計 NG → OK</h2><span class="en">DESIGN FOR MANUFACTURING</span></div>
     <div class="cmp"><div class="card" data-cmp>
         <div class="head"><h3>転造前の素材は細くする</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
-        <svg viewBox="0 0 300 150"><g class="v-ng"><path d="M20,130 V40 H120 V40" fill="none"/><path d="M20,130 V40 H280 V130 Z" fill="#b8c0ca" stroke="#5b6472"/><polygon points="120,40 120.0,26 127.0,40 134.0,26 141.0,40 148.0,26 155.0,40 162.0,26 169.0,40 176.0,26 183.0,40 190.0,26 197.0,40 204.0,26 211.0,40 218.0,26 225.0,40 232.0,26 239.0,40 246.0,26 253.0,40 260.0,26 267.0,40 274.0,26 280,40" fill="none" stroke="#d93025" stroke-width="2" stroke-dasharray="4 2"/><text x="200" y="20" font-size="12" fill="#d93025" text-anchor="middle">外径の素材から転造 → 山が太りすぎる</text></g><g class="v-ok"><path d="M20,130 V40 H120 V52 H280 V130 Z" fill="#b8c0ca" stroke="#5b6472"/><polygon points="120,52 120.0,40 127.0,62 134.0,40 141.0,62 148.0,40 155.0,62 162.0,40 169.0,62 176.0,40 183.0,62 190.0,40 197.0,62 204.0,40 211.0,62 218.0,40 225.0,62 232.0,40 239.0,62 246.0,40 253.0,62 260.0,40 267.0,62 274.0,40 280,52" fill="none" stroke="#15803d" stroke-width="2"/><text x="200" y="20" font-size="12" fill="#15803d" text-anchor="middle">有効径くらいの素材から盛り上げる</text></g></svg>
+        <svg viewBox="0 0 300 150"><g class="v-ng"><path d="M20,130 V40 H120 V40" fill="none"/><path d="M20,130 V40 H280 V130 Z" fill="#b8c0ca" stroke="#5b6472"/><polygon points="120,40 120.0,26 127.0,40 134.0,26 141.0,40 148.0,26 155.0,40 162.0,26 169.0,40 176.0,26 183.0,40 190.0,26 197.0,40 204.0,26 211.0,40 218.0,26 225.0,40 232.0,26 239.0,40 246.0,26 253.0,40 260.0,26 267.0,40 274.0,26 280,40" fill="none" stroke="#d93025" stroke-width="2" stroke-dasharray="4 2"/><text x="185" y="20" font-size="12" fill="#d93025" text-anchor="middle">外径の素材から転造 → 山が太りすぎる</text></g><g class="v-ok"><path d="M20,130 V40 H120 V52 H280 V130 Z" fill="#b8c0ca" stroke="#5b6472"/><polygon points="120,52 120.0,40 127.0,62 134.0,40 141.0,62 148.0,40 155.0,62 162.0,40 169.0,62 176.0,40 183.0,62 190.0,40 197.0,62 204.0,40 211.0,62 218.0,40 225.0,62 232.0,40 239.0,62 246.0,40 253.0,62 260.0,40 267.0,62 274.0,40 280,52" fill="none" stroke="#15803d" stroke-width="2"/><text x="200" y="20" font-size="12" fill="#15803d" text-anchor="middle">有効径くらいの素材から盛り上げる</text></g></svg>
         <div class="cap"><span class="v-ng">切削ねじと同じ感覚で外径の太さの素材を転造すると、盛り上がった山が外径をこえてしまい、ねじが入りません。</span><span class="v-ok">ねじ部は、転造前に有効径に近い直径まで細くしておきます。図面に「転造前径」を指示するか、加工先に任せる旨を書きます。</span></div></div><div class="card" data-cmp>
         <div class="head"><h3>不完全ねじ部を見込む</h3><div class="tog"><button class="ng" aria-pressed="true">NG</button><button class="okb" aria-pressed="false">OK</button></div></div>
         <svg viewBox="0 0 300 150"><g class="v-ng"><path d="M20,130 V30 H90 V60 H280 V130 Z" fill="#b8c0ca" stroke="#5b6472"/><polyline points="90.0,52 96.0,60 102.0,52 108.0,60 114.0,52 120.0,60 126.0,52 132.0,60 138.0,52 144.0,60 150.0,52 156.0,60 162.0,52 168.0,60 174.0,52 180.0,60 186.0,52 192.0,60 198.0,52 204.0,60 210.0,52 216.0,60 222.0,52 228.0,60 234.0,52 240.0,60 246.0,52 252.0,60 258.0,52 264.0,60 270.0,52 276.0,60" fill="none" stroke="#d93025" stroke-width="2"/><circle cx="96" cy="58" r="12" fill="none" stroke="#d93025" stroke-width="2"/><text x="150" y="145" font-size="12" fill="#d93025" text-anchor="middle">肩までねじが必要な設計</text></g><g class="v-ok"><path d="M20,130 V30 H90 V60 H280 V130 Z" fill="#b8c0ca" stroke="#5b6472"/><polyline points="126.0,52 132.0,60 138.0,52 144.0,60 150.0,52 156.0,60 162.0,52 168.0,60 174.0,52 180.0,60 186.0,52 192.0,60 198.0,52 204.0,60 210.0,52 216.0,60 222.0,52 228.0,60 234.0,52 240.0,60 246.0,52 252.0,60 258.0,52 264.0,60 270.0,52 276.0,60" fill="none" stroke="#15803d" stroke-width="2"/><line x1="90" y1="44" x2="126" y2="44" stroke="#15803d" marker-start="url(#ah-ok)" marker-end="url(#ah-ok)"/><text x="150" y="145" font-size="12" fill="#15803d" text-anchor="middle">肩の手前に不完全ねじ部を確保</text></g></svg>

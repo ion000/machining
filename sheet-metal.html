@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://vizmock.com/machining/og/sheet-metal.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root{
   --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
@@ -37,7 +38,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand b{color:var(--tool)}
 .brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline}
 /* 左上の vizmock の位置を vizmock.com のほかのページとそろえる（左右の余白・高さ・行の高さ） */
-header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}
+header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}.brand .gsep{margin:0 .45em;opacity:.6}
 @media (max-width:600px){header.site .wrap{height:auto;min-height:56px;align-items:flex-start;padding-top:10px}}
 .toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
 .toc a{color:var(--sub);text-decoration:none}
@@ -204,7 +205,7 @@ footer.site-foot .copy{color:#9aa5af}
 </defs></svg>
 <header class="site">
   <div class="wrap">
-    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a> / <a href="index.html">機械加工ビジュアル図鑑</a></span>
+    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a><span class="gsep">/</span><a href="index.html">機械加工ビジュアル図鑑</a></span>
     <nav class="toc">
       <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
     </nav>
@@ -236,7 +237,7 @@ footer.site-foot .copy{color:#9aa5af}
 <rect x="40" y="290" width="150" height="20" fill="#4b5563"/><rect x="100" y="290" width="30" height="20" fill="#fff"/>
 <rect x="40" y="282" width="150" height="8" fill="#b8c0ca"/>
 <rect x="102" width="26" height="40" fill="#2563eb"><animate attributeName="y" values="232;232;250;232;232" dur="1s" keyTimes="0;.2;.25;.4;1" repeatCount="indefinite"/></rect>
-<text x="400" y="326" font-size="12" fill="#5b6472" text-anchor="middle">板を少しずつ動かし、パンチで打ち抜いて穴や外形を作る（タレットパンチプレス）</text></svg><svg class="scene" data-mode="bend" viewBox="0 0 800 340" role="img" aria-label="曲げ（プレスブレーキ）のアニメーション" hidden><text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">横から見た図</text>
+<text x="445" y="334" font-size="12" fill="#5b6472" text-anchor="middle">板を少しずつ動かし、パンチで打ち抜いて穴や外形を作る（タレットパンチプレス）</text></svg><svg class="scene" data-mode="bend" viewBox="0 0 800 340" role="img" aria-label="曲げ（プレスブレーキ）のアニメーション" hidden><text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">横から見た図</text>
 <polygon points="250,222 370,222 400,264 430,222 550,222 550,300 250,300" fill="#4b5563"/>
 <polyline fill="none" stroke="#8a94a0" stroke-width="8" stroke-linejoin="round" points="180,212 400,212 620,212"><animate attributeName="points" values="180,212 400,212 620,212;180,212 400,212 620,212;245,101 400,256 555,101;245,101 400,256 555,101;180,212 400,212 620,212" keyTimes="0;.25;.6;.85;1" dur="5s" repeatCount="indefinite"/></polyline>
 <g><animateTransform attributeName="transform" type="translate" values="400 150;400 208;400 252;400 252;400 150" dur="5s" keyTimes="0;.25;.6;.85;1" repeatCount="indefinite"/><polygon points="-16,-150 16,-150 16,-24 0,0 -16,-24" fill="#2563eb"/></g>

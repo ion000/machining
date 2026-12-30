@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://vizmock.com/machining/og/turning.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root{
   --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
@@ -37,7 +38,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand b{color:var(--tool)}
 .brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline}
 /* 左上の vizmock の位置を vizmock.com のほかのページとそろえる（左右の余白・高さ・行の高さ） */
-header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}
+header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}.brand .gsep{margin:0 .45em;opacity:.6}
 @media (max-width:600px){header.site .wrap{height:auto;min-height:56px;align-items:flex-start;padding-top:10px}}
 .toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
 .toc a{color:var(--sub);text-decoration:none}
@@ -188,7 +189,7 @@ footer.site-foot .copy{color:#9aa5af}
 <body>
 <header class="site">
   <div class="wrap">
-    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a> / <a href="index.html">機械加工ビジュアル図鑑</a></span>
+    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a><span class="gsep">/</span><a href="index.html">機械加工ビジュアル図鑑</a></span>
     <nav class="toc">
       <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
     </nav>
@@ -341,7 +342,7 @@ footer.site-foot .copy{color:#9aa5af}
             <path d="M20,132 V40 H150 V74 A6,6 0 0 0 156,80 H280 V132" fill="#b8c0ca" stroke="#5b6472"/>
             <rect x="150" y="28" width="70" height="52" fill="#dbe4f0" stroke="#5b6472" transform="translate(0,-6)"/>
             <circle cx="153" cy="77" r="13" fill="none" stroke="#d93025" stroke-width="2"/>
-            <text x="20" y="22" font-size="12" fill="#d93025">隅にノーズRが残り、相手部品が浮く</text>
+            <text x="20" y="15" font-size="12" fill="#d93025">隅にノーズRが残り、相手部品が浮く</text>
           </g>
           <g class="v-ok">
             <path d="M20,132 V40 H150 V64 A16,16 0 0 0 166,80 H280 V132" fill="#b8c0ca" stroke="#5b6472"/>
@@ -377,10 +378,10 @@ footer.site-foot .copy{color:#9aa5af}
           <rect x="10" y="30" width="34" height="90" rx="3" fill="#4b5563"/>
           <line x1="44" x2="295" y1="75" y2="75" stroke="#8a94a0" stroke-dasharray="10 3 2 3"/>
           <g class="v-ng">
-            <path d="M44,67 Q180,67 270,82 L270,98 Q180,83 44,83 Z" fill="#b8c0ca" stroke="#5b6472"/>
+            <path d="M44,67 Q180,67 270,52 L270,68 Q180,83 44,83 Z" fill="#b8c0ca" stroke="#5b6472"/>
             <rect x="44" y="67" width="226" height="16" fill="none" stroke="#5b6472" stroke-dasharray="3 3"/>
             <polygon points="200,105 212,92 222,105" fill="#2563eb"/>
-            <path d="M230,64 Q258,66 270,70" fill="none" stroke="#d93025" stroke-width="2" marker-end="url(#arrR)"/>
+            <path d="M280,88 Q285,74 280,58" fill="none" stroke="#d93025" stroke-width="2" marker-end="url(#arrR)"/>
             <text x="120" y="130" font-size="12" fill="#d93025">削る力で先端がたわむ</text>
           </g>
           <g class="v-ok">
@@ -388,7 +389,7 @@ footer.site-foot .copy{color:#9aa5af}
             <polygon points="270,75 290,63 290,87" fill="#4b5563"/>
             <rect x="290" y="58" width="10" height="34" fill="#4b5563"/>
             <polygon points="200,92 212,83 222,92" fill="#2563eb"/>
-            <text x="150" y="52" font-size="12" fill="#15803d">センタ穴＋心押し台で支える</text>
+            <text x="122" y="52" font-size="12" fill="#15803d">センタ穴＋心押し台で支える</text>
           </g>
           <defs><marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#d93025"/></marker></defs>
         </svg>
@@ -577,8 +578,8 @@ function draw(dt){
     feedTxt.setAttribute("x",s.x+ox+6);feedTxt.setAttribute("y",s.y-70);feedTxt.textContent="送り f";
     toolTxt.setAttribute("x",s.x+ox);toolTxt.setAttribute("y",s.y-28);}
   else{const bx=s.x+(mode==="groove"?30:52);feedLine.setAttribute("x1",bx);feedLine.setAttribute("x2",bx);feedLine.setAttribute("y1",s.y-70);feedLine.setAttribute("y2",s.y-24);
-    feedTxt.setAttribute("x",bx+8);feedTxt.setAttribute("y",s.y-48);feedTxt.textContent="送り f";
-    toolTxt.setAttribute("x",s.x+(mode==="groove"?22:44));toolTxt.setAttribute("y",s.y-100);}
+    feedTxt.setAttribute("x",bx+8);feedTxt.setAttribute("y",Math.max(s.y-48,36));feedTxt.textContent="送り f";
+    toolTxt.setAttribute("x",s.x+(mode==="groove"?22:44));toolTxt.setAttribute("y",Math.max(s.y-100,16));}
   toolTxt.textContent="バイト";
   // 切りくず
   if(s.contact&&dt>0){spawnAcc+=dt;while(spawnAcc>0.045){spawnAcc-=0.045;

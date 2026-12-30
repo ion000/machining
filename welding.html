@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://vizmock.com/machining/og/welding.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root{
   --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
@@ -37,7 +38,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand b{color:var(--tool)}
 .brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline}
 /* 左上の vizmock の位置を vizmock.com のほかのページとそろえる（左右の余白・高さ・行の高さ） */
-header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}
+header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}.brand .gsep{margin:0 .45em;opacity:.6}
 @media (max-width:600px){header.site .wrap{height:auto;min-height:56px;align-items:flex-start;padding-top:10px}}
 .toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
 .toc a{color:var(--sub);text-decoration:none}
@@ -204,7 +205,7 @@ footer.site-foot .copy{color:#9aa5af}
 </defs></svg>
 <header class="site">
   <div class="wrap">
-    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a> / <a href="index.html">機械加工ビジュアル図鑑</a></span>
+    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a><span class="gsep">/</span><a href="index.html">機械加工ビジュアル図鑑</a></span>
     <nav class="toc">
       <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
     </nav>
@@ -237,10 +238,10 @@ footer.site-foot .copy{color:#9aa5af}
 <text x="130" y="110" font-size="13" fill="#1c2330" text-anchor="start">母材</text><text x="560" y="270" font-size="13" fill="#1c2330" text-anchor="start">溶接ビード</text><text x="400" y="326" font-size="12" fill="#5b6472" text-anchor="middle">アークの熱で母材と溶接棒（ワイヤ）を溶かし、つなぎ目を一体にする</text></svg><svg class="scene" data-mode="spot" viewBox="0 0 800 340" role="img" aria-label="スポット溶接のアニメーション" hidden><text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">断面図（スポット溶接）</text>
 <rect x="160" y="160" width="340" height="14" fill="#b8c0ca" stroke="#8a94a0"/><rect x="300" y="174" width="340" height="14" fill="#b8c0ca" stroke="#8a94a0"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 -40;0 0;0 0;0 -40" dur="3s" keyTimes="0;.25;.75;1" repeatCount="indefinite"/><rect x="385" y="50" width="30" height="80" fill="#1e40af"/><polygon points="385,130 415,130 408,160 392,160" fill="#2563eb"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 40;0 0;0 0;0 40" dur="3s" keyTimes="0;.25;.75;1" repeatCount="indefinite"/><rect x="385" y="218" width="30" height="80" fill="#1e40af"/><polygon points="392,188 408,188 415,218 385,218" fill="#2563eb"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 40;0 0;0 0;0 40" dur="3s" keyTimes="0;.25;.75;1" repeatCount="indefinite"/><rect x="385" y="218" width="30" height="60" fill="#1e40af"/><polygon points="392,188 408,188 415,218 385,218" fill="#2563eb"/></g>
 <ellipse cx="400" cy="174" rx="0" ry="0"><animate attributeName="rx" values="0;0;16;16;16" dur="3s" keyTimes="0;.3;.55;.9;1" repeatCount="indefinite"/><animate attributeName="ry" values="0;0;9;9;9" dur="3s" keyTimes="0;.3;.55;.9;1" repeatCount="indefinite"/><animate attributeName="fill" values="#f97316;#f97316;#f97316;#7c2d12;#7c2d12" dur="3s" keyTimes="0;.3;.55;.75;1" repeatCount="indefinite"/></ellipse>
 <text x="440" y="110" font-size="13" fill="#1e40af" text-anchor="start">電極（はさんで電流を流す）</text><text x="440" y="214" font-size="13" fill="#1c2330" text-anchor="start">ナゲット（溶けて固まった部分）</text>
-<text x="400" y="326" font-size="12" fill="#5b6472" text-anchor="middle">2枚の板を電極ではさみ、大きな電流を流して接触部を溶かしてつなぐ。板金の箱や車体に使う</text></svg></div>
+<text x="400" y="334" font-size="12" fill="#5b6472" text-anchor="middle">2枚の板を電極ではさみ、大きな電流を流して接触部を溶かしてつなぐ。板金の箱や車体に使う</text></svg></div>
       <div class="mode-desc">
         <div><h3 id="mName"></h3><p id="mText"></p></div>
         <div><div class="pt-label">設計のポイント</div><p id="mPoint"></p></div>
@@ -280,7 +281,7 @@ footer.site-foot .copy{color:#9aa5af}
     <div class="sec-head"><span class="no">06</span><h2>図面で決めておくこと</h2><span class="en">DRAWING NOTES</span></div>
     <div class="notes">
       <ul class="check"><li><b>溶接記号</b><span>継手の形・脚長・溶接長さを記号で指示します。</span></li><li><b>溶接の範囲と長さ</b><span>全周か断続か、長さとピッチを示します。</span></li><li><b>ひずみ取り・応力除去</b><span>寸法安定性が必要なら指示します。</span></li><li><b>溶接後の加工面</b><span>削り代と加工面を示します。</span></li><li><b>ビードの仕上げ</b><span>外観面はグラインダー仕上げなどを指示します。</span></li></ul>
-      <div class="titleblock"><div class="tb-h">注記の例</div><ol><li>溶接記号はJIS Z 3021による。<span class="why">← 溶接の指示方法</span></li><li>溶接後、応力除去焼なましを行うこと。<span class="why">← 加工後の変形を防ぐ</span></li><li>▽印の面は溶接後に機械加工とする。<span class="why">← 精度が必要な面</span></li></ol></div>
+      <div class="titleblock"><div class="tb-h">注記の例</div><ol><li>溶接記号はJIS Z 3021による。<span class="why">← 溶接の指示方法</span></li><li>溶接後、応力除去焼なましを行うこと。<span class="why">← 加工後の変形を防ぐ</span></li><li>◎印の面は溶接後に機械加工とする。<span class="why">← 精度が必要な面</span></li></ol></div>
     </div>
   </section>
 

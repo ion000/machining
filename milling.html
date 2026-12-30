@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://vizmock.com/machining/og/milling.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root{
   --bg:#f4f1ea;--paper:#fffdf8;--ink:#1c2330;--sub:#5b6472;--line:#dcd6ca;
@@ -37,7 +38,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand b{color:var(--tool)}
 .brand a{color:inherit;text-decoration:none}.brand a:hover{text-decoration:underline}
 /* 左上の vizmock の位置を vizmock.com のほかのページとそろえる（左右の余白・高さ・行の高さ） */
-header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}
+header.site{padding-inline:max(5vw,16px)}header.site .wrap{max-width:1240px;padding:0;height:56px}.brand{line-height:1.7;display:inline-flex;align-items:center}.brand b{font-weight:inherit}.brand .gsep{margin:0 .45em;opacity:.6}
 @media (max-width:600px){header.site .wrap{height:auto;min-height:56px;align-items:flex-start;padding-top:10px}}
 .toc{display:flex;gap:14px;font-size:.82rem;overflow-x:auto;white-space:nowrap}
 .toc a{color:var(--sub);text-decoration:none}
@@ -204,7 +205,7 @@ footer.site-foot .copy{color:#9aa5af}
 </defs></svg>
 <header class="site">
   <div class="wrap">
-    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a> / <a href="index.html">機械加工ビジュアル図鑑</a></span>
+    <span class="brand"><a class="vz" href="/" aria-label="vizmock のトップへ">viz<b>mock</b></a><span class="gsep">/</span><a href="index.html">機械加工ビジュアル図鑑</a></span>
     <nav class="toc">
       <a href="#motion">動き</a><a href="#shapes">得意・苦手</a><a href="#accuracy">精度・粗さ</a><a href="#gdt">幾何公差</a><a href="#ngok">NG→OK</a><a href="#drawing">図面指示</a><a href="#cost">コスト</a>
     </nav>
@@ -237,7 +238,7 @@ footer.site-foot .copy{color:#9aa5af}
   <path d="M-46,86 A46,8 0 1 0 46,86" fill="none" stroke="#1c2330" stroke-width="2" marker-end="url(#ah-ink)"/>
   <rect y="175" width="12" height="10" fill="#1e40af"><animate attributeName="x" values="-58;46" dur=".5s" begin="-0.0s" repeatCount="indefinite"/></rect><rect y="175" width="12" height="10" fill="#1e40af"><animate attributeName="x" values="-58;46" dur=".5s" begin="-0.125s" repeatCount="indefinite"/></rect><rect y="175" width="12" height="10" fill="#1e40af"><animate attributeName="x" values="-58;46" dur=".5s" begin="-0.25s" repeatCount="indefinite"/></rect><rect y="175" width="12" height="10" fill="#1e40af"><animate attributeName="x" values="-58;46" dur=".5s" begin="-0.375s" repeatCount="indefinite"/></rect>
   <line x1="62" y1="180" x2="48.1" y2="172.0" stroke="#d97706" stroke-width="2" stroke-linecap="round"><animate attributeName="opacity" values="1;0;1" dur=".25s" begin="-0.00s" repeatCount="indefinite"/></line><line x1="62" y1="180" x2="62.0" y2="164.0" stroke="#d97706" stroke-width="2" stroke-linecap="round"><animate attributeName="opacity" values="1;0;1" dur=".25s" begin="-0.08s" repeatCount="indefinite"/></line><line x1="62" y1="180" x2="75.9" y2="172.0" stroke="#d97706" stroke-width="2" stroke-linecap="round"><animate attributeName="opacity" values="1;0;1" dur=".25s" begin="-0.16s" repeatCount="indefinite"/></line>
-  <line x1="-40" y1="18" x2="40" y2="18" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah-tool)" /><text x="-40" y="10" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">送り</text>
+  <line x1="-40" y1="20" x2="40" y2="20" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ah-tool)" /><text x="-40" y="13" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">送り</text>
   <text x="70" y="130" font-size="13" fill="#1e40af" text-anchor="start">正面フライス</text>
 </g></svg><svg class="scene" data-mode="pocket" viewBox="0 0 800 340" role="img" aria-label="エンドミル（ポケット）のアニメーション" hidden>
 <text x="20" y="28" font-size="13" fill="#5b6472" text-anchor="start">上から見た図</text>
